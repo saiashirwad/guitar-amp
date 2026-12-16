@@ -92,3 +92,16 @@ Use the [version 2 Mac results](benchmarks/apple-buffers.json) for the decision.
 Minimum produced a smaller median and maximum here as well as on Zo. The difference in medians on the Mac was below a single render quantum. This single paired run does not determine the exact improvement. A reported zero base latency does not imply instantaneous playback. For the next round, compare wired interface headphones with the Mac's normal output, then measure a physical loopback. Keep the input, playback level and interface sample rate identical between passes.
 
 The foreground run confirmed SIMD as fastest for one pitch frame (0.025 ms vs 0.300 ms for the faster GPU path), and CPU filtering as fastest for 128 samples (0.029 ms vs 0.200 ms). WebGPU won both batch medians (0.4 vs 0.7 ms for 32 pitch windows and 0.6 vs 3.8 ms for 16,384 samples). The 32-window GPU and SIMD p95 values tied at 0.8 ms. The JS single-frame median changed from 0.733 to 0.113 ms between runs, demonstrating why the hidden-tab run should not be the baseline.
+
+## Home on Apple Metal
+
+The [Home report](benchmarks/home-buffers.json) from the published version 2 benchmark recorded Chrome 152, ten logical cores and `apple metal-3`, with no warnings. Both 48 kHz passes confirmed all 16 synthetic pitches with 128-frame quanta.
+
+| Requested buffer | Median graph onset | Maximum | Reported base | Reported output |
+|---|---:|---:|---:|---:|
+| Minimum | 14.73 ms | 28.13 ms | 2.92 ms | 8 ms |
+| Interactive | 16.05 ms | 28.13 ms | 5.81 ms | 16 ms |
+
+The minimum hint reduced the median by 1.32 ms in this pair. Both settings reached the same worst case on low E. The browser output estimates differ substantially from the Chrome 159 run. The reports identify neither the audio route nor whether these runs used distinct physical Macs. Avoid attributing the difference to Chrome versions or treating these estimates as measured round-trip latency.
+
+SIMD took 0.025 ms per pitch frame against 0.200 ms for WebGPU reduction. JavaScript took 0.029 ms per 128-sample cabinet block against 0.300 ms for WebGPU. WebGPU won the 32-frame batch (0.400 ms against SIMD's 0.700 ms) and the 16,384-sample cabinet job (0.500 ms against JavaScript's 3.800 ms). These medians support keeping the live path on the CPU and testing GPU acceleration for offline session analysis.

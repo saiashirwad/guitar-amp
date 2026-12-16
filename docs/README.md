@@ -6,7 +6,7 @@
 
 | Question | Current choice | Evidence |
 |---|---|---|
-| Which audio buffer? | Request the minimum, then use the actual device rate. | [Foreground Mac](benchmarks/apple-buffers.json), [Zo](benchmarks/zo-buffers.json) |
+| Which audio buffer? | Request the minimum, then use the actual device rate. | [Foreground Mac](benchmarks/apple-buffers.json), [Home](benchmarks/home-buffers.json), [Zo](benchmarks/zo-buffers.json) |
 | Where should pitch detection run? | AudioWorklet with Wasm SIMD for Solo, JavaScript fallback. Keep GPU dispatch off the live path. | [Browser measurements and sources](webgpu-research.md), [detector measurements](tracking.md) |
 | When does WebGPU win? | On Apple Metal, batches of 32 pitch frames and 16,384 cabinet samples. Zo's adapter is software. | [Mac run with hidden-tab warning](benchmarks/apple-metal-3.json), [Zo SwiftShader run](benchmarks/zo-swiftshader.json), [foreground confirmation](benchmarks/apple-buffers.json) |
 | How are tones voiced? | Oversampled nonlinear stages, dynamic sag, speaker filters or a measured V30 response, shaped echoes. | [Amp references, listening notes and limits](tones.md), [IR provenance and rebuild](../scripts/ir/README.md) |
@@ -14,7 +14,9 @@
 
 ## Baseline at ce4694d
 
-The [Mac foreground run](benchmarks/apple-buffers.json) is the primary browser baseline. All 16 synthetic input notes were pitch-confirmed with both buffer settings. The minimum hint produced a median 15.385 ms processing delay, a 25.46 ms maximum and a separate 23 ms output estimate. This does not measure physical guitar-to-headphone latency. Home was not linked during this experiment. The Apple measurements were supplied by the player.
+The [Mac foreground run](benchmarks/apple-buffers.json) is the primary browser baseline. All 16 synthetic input notes were pitch-confirmed with both buffer settings. The minimum hint produced a median 15.385 ms processing delay, a 25.46 ms maximum and a separate 23 ms output estimate. This does not measure physical guitar-to-headphone latency. The player supplied this Chrome 159 run.
+
+A later [Home run](benchmarks/home-buffers.json) on Chrome 152 confirmed all 16 pitches in both passes. The minimum hint yielded a 14.73 ms median and an 8 ms output estimate. Both runs favored CPU processing for live blocks and WebGPU for the larger batches. See the [Home comparison](webgpu-research.md#home-on-apple-metal).
 
 The [tracking snapshot](measurements/tracking-ce4694d.json) uses scored synthetic phrases at 48 kHz. Matched Solo frames had median errors of 2.88 cents on the bend and 4.66 cents on vibrato. Solo recovered six of six alternating soft and hard picks. The Poly path recovered one of six repeated attacks and three of five attacks in the A-major strum. The strong-note filter prioritizes avoiding stray harmonics, at the cost of some overlapping octave notes. Poly is the most useful target for another round of work.
 
