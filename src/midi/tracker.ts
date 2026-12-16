@@ -60,7 +60,33 @@ class Spectrum {
   }
 }
 
+// A pick produces a brief burst of high-frequency energy even if the next
+// note is softer. Align this measurement with the centre of the FFT window.
+function pickTransient(samples: Float32Array, center: number) {
+  let previous = 0,
+    current = 0,
+    energy = 0;
+  for (let i = center - 1024; i < center + 512; i++) {
+    const d = samples[i] - 2 * samples[i - 1] + samples[i - 2];
+    if (i < center) previous += d * d;
+    else {
+      current += d * d;
+      energy += samples[i] * samples[i];
+    }
+  }
+  if (current <= Math.max(0.0001, previous * 5, energy * 0.0036)) return false;
+  // Reject quieter scrapes just before a much louder attack. These
+  // later samples already exist in the FFT buffer, so no extra wait.
+  let following = 0;
+  for (let i = center + 512; i < frame; i++) {
+    const d = samples[i] - 2 * samples[i - 1] + samples[i - 2];
+    following += d * d;
+  }
+  return following < current * 12;
+}
+
 export class Tracker {
+  private steady = 0;
   private fft = new Spectrum();
   private binHz: number;
   private last: Pitch[] = [];
@@ -98,6 +124,7 @@ export class Tracker {
     const peaks = this.peaks(samples);
     const loudest = peaks[0]?.strength ?? 0;
     if (loudest < 0.002) {
+      this.steady = 0;
       this.held = [];
       this.last = [];
       return [];
@@ -199,8 +226,34 @@ export class Tracker {
         current.push({ pitch, misses: misses + 1 });
       }
     }
+    // Require one previously held voice and a continuous dominant pitch.
+    // A hard repick can briefly add weak sidebands. Allow those, but veto
+    // a second comparably strong candidate or an established chord.
+    let repick = false;
+    if (
+      current.length >= 1 &&
+      !current.some(
+        (n, i) => i > 0 && n.pitch.velocity >= current[0].pitch.velocity * 0.8,
+      ) &&
+      this.held.length === 1 &&
+      !current[0].misses &&
+      Math.abs(current[0].pitch.midi - this.held[0].pitch.midi) < 0.35
+    ) {
+      // Seven hops (~75 ms at 48 kHz) separate attacks. Overlap the
+      // transient probes by half a hop to catch picks near a boundary.
+      if (
+        ++this.steady >= 7 &&
+        (pickTransient(samples, frame / 2) ||
+          pickTransient(samples, frame / 2 + 256))
+      ) {
+        repick = true;
+        this.steady = 0;
+      }
+    } else this.steady = 0;
     this.last = pitches;
     this.held = current;
-    return current.map((n) => n.pitch);
+    return current.map((n, i) =>
+      repick && i === 0 ? { ...n.pitch, attack: true } : n.pitch,
+    );
   }
 }
