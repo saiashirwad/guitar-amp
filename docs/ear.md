@@ -21,9 +21,11 @@ The lab reuses the Solo listener offline at 48 kHz. It groups stable pitch estim
 
 Use `npm run ear` to build only this page, `node --test tests/ear.test.ts` with FFmpeg to repeat the checks, or `npm run checkpoint -- 60f037e` to rebuild and measure the project in isolation.
 
+The **Find chords** link now opens [a separate harmony experiment](harmony.md) with the final pitch of the line. The comparison lets you search by ear before seeing the chord shapes.
+
 ## What would make the instrument worth returning to?
 
-These are proposals. The sketch above is the only new working exercise.
+These are proposals for further experiments. The harmony lab tests the first idea with chords.
 
 **Find a note you cannot sing.** Give the player two short endings with one audible difference. The player picks the one closer to the sound they imagined, or rejects both. First vary where the melody lands, then the bass, then the delay before the landing, then the bend into it. Let them go back one choice at any time. Reveal the fingering only when they want to play. Test with a melody the player knows well enough to recognize but struggles to sing. See if they can get closer in four choices than by hunting for it on one string.
 

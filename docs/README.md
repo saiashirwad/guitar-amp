@@ -6,6 +6,8 @@
 
 ## Musical experiments
 
+[Find a chord by ear](https://sustain-texoport.zocomputer.io/harmony/) compares two guitar chords with the same top or bass note. Choose by sound and then reveal the grips. [Listening exercise and evidence](harmony.md).
+
 [Hum to guitar](https://sustain-texoport.zocomputer.io/ear/) lets you try the same idea elsewhere on the neck or change how the last note feels. [Listening exercise, limitations and further ideas](ear.md).
 
 ## Latest tracking result

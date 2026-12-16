@@ -18,6 +18,8 @@ Each commit link resolves to the full SHA. Tags below use the `research/` prefix
 | [`17346c1`](https://github.com/saiashirwad/guitar-amp/commit/17346c1dca132f19f07c6a5ed8f78bdecb9a607d) | poly-picks | [Six of six repeated picks](poly-picks.md) in Poly. [Zo rebuild](measurements/17346c1dca13-1797411043477.json) passed 47 tests. Amp levels unchanged. |
 | [`d429f3d`](https://github.com/saiashirwad/guitar-amp/commit/d429f3da5d304442b381c26cb2afe97e890b1110) | — | Archives Poly findings and the timing sweep. Last revision before the ear experiment. |
 | [`60f037e`](https://github.com/saiashirwad/guitar-amp/commit/60f037e49c6e940d1e3b915f760a3c2709d2c168) | ear | [Hum to guitar and change the ending](ear.md). [Zo rebuild](measurements/60f037e49c6e-1797413338063.json) passed 51 tests and matched every earlier tracking metric and amp level from 17346c1. |
+| [`4b4b81f`](https://github.com/saiashirwad/guitar-amp/commit/4b4b81f810d47003c26f2c0a253404ecdd33ae5e) | — | Archives the first ear experiment. |
+| [`90e1a26`](https://github.com/saiashirwad/guitar-amp/commit/90e1a265f5c81e7ce67b6ee6bb0f05926d4cdc72) | harmony | [Choose guitar harmonies by ear](harmony.md) with a sung top or bass note. [Zo rebuild](measurements/90e1a265f5c8-1797414814534.json) passed 58 tests and preserved the tracking and amp measurements from 60f037e. |
 
 ## Recover a version
 
