@@ -1,6 +1,10 @@
+import { revision } from "./revision.ts";
 import { build } from "vite";
 import { resolve } from "node:path";
 await build({
+  define: {
+    "import.meta.env.VITE_SOURCE_REVISION": JSON.stringify(revision()),
+  },
   configFile: false,
   root: resolve("scripts/bench"),
   base: "./",

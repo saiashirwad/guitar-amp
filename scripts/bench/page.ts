@@ -55,6 +55,7 @@ run.onclick = async () => {
   };
   const report: Record<string, unknown> = {
     version: 2,
+    revision: import.meta.env.VITE_SOURCE_REVISION ?? "unknown",
     browser: navigator.userAgent,
     cores: navigator.hardwareConcurrency,
     rows,

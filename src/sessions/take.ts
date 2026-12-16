@@ -53,6 +53,7 @@ export class Take {
     this.start = rig.clock.currentTime;
     this.upload = request("sessions", {
       sampleRate: rig.clock.sampleRate,
+      revision: import.meta.env.VITE_SOURCE_REVISION ?? "unknown",
       ...settings(rig),
     })
       .then((r) => r.json())

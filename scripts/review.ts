@@ -140,6 +140,7 @@ if (import.meta.main) {
       JSON.stringify({
         id,
         created: meta.createdAt,
+        recordedRevision: meta.revision ?? "unknown",
         guitar: meta.guitar.name,
         durationMs: duration,
         markers: log.markers,

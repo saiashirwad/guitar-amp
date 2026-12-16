@@ -11,7 +11,8 @@
     "bench": "node scripts/build-bench.ts",
     "publish:lab": "npm run lab && mkdir -p dist/lab && cp lab/index.html lab/metrics.json dist/lab/",
     "review": "node scripts/review.ts",
-    "serve": "node server/index.ts"
+    "serve": "node server/index.ts",
+    "checkpoint": "node scripts/checkpoint.ts"
   },
   "devDependencies": {
     "@types/audioworklet": "^0.0.103",
