@@ -1,5 +1,28 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+# Sustain
 
-# guitar amp
+Open the built `dist/index.html` directly in Chrome, or run `npm ci && npm run dev` with Node 26. Use localhost or HTTPS for live input. The app processes audio locally.
 
-Created in [T3 Code](https://t3.codes).
+Use **Dry** to hear the unprocessed input and **Amp** to return to the selected tone during demo playback or live monitoring. The demo uses the original level for Dry and a 0.35 input trim for the amp. Both share the master volume.
+
+Press play to loop the [dry guitar recording](public/guitar.txt). Switch tones with the arrows or the preset name. Drag a knob up or down, hold Shift for fine adjustment, or use arrow keys. Double-click restores one knob. Save stores a copy in the current browser.
+
+For live playing, connect the guitar to a high-impedance instrument input. Use wired headphones, turn off interface direct monitoring and start with low output volume. Select **Connect guitar**, allow audio input, then select the interface and channel. For mono sources either channel uses the single available signal. Output follows the browser's default device. Use the same interface for playback when possible. Hardware, OS and browser buffers determine round-trip latency.
+
+## Playing instruments
+
+Open [MIDI mode](https://sustain-texoport.zocomputer.io/#midi) or select **MIDI** beside Dry and Amp. Use the arrows or the instrument name to change sounds. Try the keyboard, connect a guitar or choose one of the [example clips](docs/riffs.md). Serve the built directory over HTTP to use the additional clips. The original demo and [bowed strings](docs/strings.md) are embedded.
+
+- **Solo** follows one dominant pitch and suppresses brief jumps. Click it to switch to **Poly** for sustained chords. The tracker estimates up to six simultaneous pitches from one mono input. Distortion, overlapping octaves, string noise and very fast changes can cause errors. Use a clean direct signal when possible.
+- **Snap** rounds notes to semitones. **Bend** centers the attack and follows subsequent bends. **Exact** uses the fractional pitch estimate. The plus and minus keys shift the instrument by up to two octaves. Press the semitone value to reset. These controls change the instrument, leaving the guitar input untouched.
+- **MIDI out** optionally sends notes to a browser-visible port on channels 1–6 with independent pitch bends. Configure a ±2 semitone range on the receiver. Mute the internal playback if you only want the external instrument.
+- Tracking samples a 4096-sample analysis window every 20 ms while the page is active. Note confirmation trades some response time for fewer stray triggers. Keep the tab in the foreground. Run `npm test` with FFmpeg installed to include all recording checks.
+
+## Developing tones
+
+- Read [the lead references](docs/tones.md). Pick one recording or era and document the sources, what you hear, and what remains uncertain.
+- Add a named entry in [presets](src/amp/presets.ts). Knobs run from 0 to 100 in the declared control order. The voice sets pre-drive bass cutoff in Hz, mid gain in dB and center in Hz, speaker rolloff in Hz, delay in ms, clipping bias and output trim in dB.
+- For more than a voicing change, extend [the mono sample processor](src/amp/model.ts). Keep it independent of the DOM. It models asymmetric preamp saturation and power-stage drive at twice the input rate, followed by speaker filters, two short reflections and a damped echo. The speaker response is algorithmic. No measured cabinet impulses or amp captures are bundled. The [worklet](src/amp/processor.ts) crossfades changes over 18 ms. A change restarts the delay history.
+- Run `npm test` to check harmonics, spectral balance, decay and simulated plucks. Run `npm run render` with FFmpeg installed to export all presets from the same DI to `renders/`. Aim near −18 dBFS RMS on this clip, compare by ear at matched levels, and add a regression test for each distinctive behavior. The clip is a single pickup and performance. Also check a real interface before treating a tone as validated for stage use.
+- Run `npm run build` to type-check and bundle the standalone page with the demo and worklet embedded.
+
+[Toneword](https://github.com/Manzanita-Research/toneword) inspired the descriptive controls that affect several filters at once. [Finger Orchestra](https://github.com/saiashirwad/finger-orchestra) inspired the strike-position weighting in the synthetic test fixture. Live processing uses Web Audio to avoid GPU readback and scheduling buffers.

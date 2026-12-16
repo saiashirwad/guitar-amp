@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Guitar Amp</title>
+  </head>
+  <body>
+    <p id="startup">Open in a browser with JavaScript enabled.</p>
+    <div class="device">
+      <main>
+        <section class="toolbar">
+          <div class="bezel">
+            <div class="display">
+              <div class="meta">
+                <span id="number"></span><span class="signal">▂▄▆█</span>
+              </div>
+              <div class="choose">
+                <button id="choose" aria-expanded="false">
+                  <span></span><i data-lucide="chevron-down"></i>
+                </button>
+                <div id="menu" hidden></div>
+              </div>
+              <canvas
+                id="scene"
+                width="192"
+                height="90"
+                aria-hidden="true"
+              ></canvas>
+            </div>
+          </div>
+          <div class="keys">
+            <div class="arrows">
+              <button id="prev" aria-label="Previous tone">
+                <i data-lucide="chevron-left"></i></button
+              ><button id="next" aria-label="Next tone">
+                <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
+            <div class="actions amp-only">
+              <button id="reset"><i data-lucide="rotate-ccw"></i>Reset</button
+              ><button id="save"><i data-lucide="bookmark"></i>Save</button>
+            </div>
+            <div class="actions midi-only">
+              <button id="ports">MIDI out</button>
+              <button
+                id="poly"
+                title="Switch between chords and single-note tracking"
+                aria-pressed="true"
+              >
+                Solo
+              </button>
+            </div>
+          </div>
+        </section>
+        <article>
+          <div class="panel amp-only"><div id="knobs"></div></div>
+          <div class="midi-only midi-panel">
+            <div class="midi-row">
+              <div class="comparison" role="group" aria-label="Pitch mode">
+                <button
+                  id="snap"
+                  aria-pressed="false"
+                  title="Tune each pitch to the nearest semitone"
+                >
+                  Snap
+                </button>
+                <button
+                  id="bend"
+                  aria-pressed="true"
+                  title="Center the attack and follow string bends"
+                >
+                  Bend
+                </button>
+                <button
+                  id="exact"
+                  aria-pressed="false"
+                  title="Use measured pitch without correction"
+                >
+                  Exact
+                </button>
+              </div>
+              <div class="transpose" role="group" aria-label="Transpose">
+                <button id="lower" aria-label="Down one semitone">−</button>
+                <button id="shift" title="Reset transposition">0 st</button>
+                <button id="raise" aria-label="Up one semitone">+</button>
+              </div>
+            </div>
+            <div id="pitches" aria-label="Played notes"></div>
+            <div id="keyboard" aria-label="Play instrument"></div>
+            <div class="color">
+              <label>Tone<input id="color" type="range" value="50" /></label>
+              <label>Room<input id="space" type="range" value="22" /></label>
+            </div>
+          </div>
+        </article>
+        <section class="transport">
+          <button id="play" aria-label="Play demo">
+            <i data-lucide="play"></i></button
+          ><select aria-label="Guitar clip" id="track"></select
+          ><strong id="live" hidden>Live input</strong>
+          <canvas id="wave" height="84"></canvas><span id="time">0:00</span>
+          <div class="comparison" role="group" aria-label="Signal">
+            <button id="dry" aria-pressed="false">Dry</button
+            ><button id="amp" aria-pressed="true">Amp</button
+            ><button id="midi" aria-pressed="false">MIDI</button>
+          </div>
+          <div class="volume">
+            <button id="mute" aria-label="Mute">
+              <i data-lucide="volume-2"></i></button
+            ><input aria-label="Volume" type="range" value="55" />
+          </div>
+          <div class="hardware">
+            <button
+              id="touch"
+              aria-label="Guitar profiles"
+              title="Guitar profiles"
+            >
+              <i data-lucide="sliders-horizontal"></i>
+            </button>
+            <button id="connect">
+              <i data-lucide="cable"></i><span>Connect guitar</span>
+            </button>
+          </div>
+        </section>
+        <p role="alert" id="error"></p>
+      </main>
+    </div>
+    <dialog id="profiles">
+      <form>
+        <h2>Guitar profiles</h2>
+        <div class="profile-row">
+          <select id="guitars" aria-label="Guitar"></select>
+          <button type="button" id="add-guitar">+ New</button>
+        </div>
+        <input
+          id="guitar-name"
+          aria-label="Guitar name"
+          maxlength="32"
+          required
+        />
+        <div class="profile-row">
+          <meter
+            id="level"
+            aria-label="Input level"
+            min="0"
+            max="1"
+            high=".95"
+            optimum=".65"
+          ></meter>
+          <button type="button" id="learn">Calibrate</button>
+        </div>
+        <small id="instructions" role="status"></small>
+        <label
+          >Input gain <output></output
+          ><input type="range" id="gainDb" min="-18" max="24"
+        /></label>
+        <label
+          >Touch sensitivity <output></output
+          ><input type="range" id="sensitivity"
+        /></label>
+        <label
+          >Ignore faint notes <output></output
+          ><input type="range" id="threshold"
+        /></label>
+        <footer>
+          <button type="button">Cancel</button
+          ><button id="save-guitar">Save</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="outputs">
+      <form>
+        <h2>MIDI output</h2>
+        <select id="output" aria-label="MIDI output"></select>
+        <small id="port-info"></small>
+        <footer>
+          <button type="button">Cancel</button><button>Apply</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="input">
+      <form>
+        <h2>Guitar input</h2>
+        <select aria-label="Audio interface" id="device">
+          <option value="">Default input</option></select
+        ><select aria-label="Channel" id="channel">
+          <option value="0">Channel 1</option>
+          <option value="1">Channel 2</option></select
+        ><small>Use headphones to avoid feedback.</small>
+        <footer>
+          <button type="button">Cancel</button><button>Connect</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="store">
+      <form>
+        <h2>Save tone</h2>
+        <input
+          aria-label="Tone name"
+          maxlength="36"
+          required
+          placeholder="Tone name"
+        />
+        <footer>
+          <button type="button">Cancel</button><button>Save</button>
+        </footer>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

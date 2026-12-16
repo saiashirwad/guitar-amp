@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Guitar analysis</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font: 15px system-ui;
+        color: #f3f2e9;
+        background: #151718;
+        margin: 0 auto;
+        padding: 2.5vw;
+        max-width: 1500px;
+      }
+      h1 {
+        font-size: 26px;
+        margin: 0;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0 0 14px;
+      }
+      p {
+        color: #bebfba;
+        line-height: 1.5;
+        margin: 8px 0;
+        font-size: 14px;
+      }
+      header,
+      nav,
+      section,
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+      }
+      label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      select,
+      button {
+        font: inherit;
+        color: inherit;
+        background: #303436;
+        border: 1px solid #505456;
+        padding: 9px 13px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"],
+      #play {
+        background: #efefda;
+        color: #171818;
+      }
+      button:hover {
+        border-color: #efefda;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        padding: 15px 0;
+        background: #151718f7;
+        z-index: 2;
+        gap: 7px;
+      }
+      article {
+        padding: 18px;
+        background: #212426;
+        border: 1px solid #373b3c;
+        border-radius: 14px;
+        margin-bottom: 16px;
+        min-width: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      canvas {
+        width: 100%;
+        height: 180px;
+        display: block;
+      }
+      #pitch {
+        height: 266px;
+      }
+      figure {
+        position: relative;
+        margin: 0;
+      }
+      figure canvas {
+        cursor: crosshair;
+      }
+      figure:after {
+        content: "";
+        position: absolute;
+        left: var(--position, 0%);
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: #fff8;
+        pointer-events: none;
+      }
+      .a {
+        color: #80ddc2;
+      }
+      .b {
+        color: #ffb06a;
+      }
+      .label {
+        min-width: 100px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      output,
+      table {
+        font-variant-numeric: tabular-nums;
+      }
+      output {
+        font-family: monospace;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+      }
+      td,
+      th {
+        border-bottom: 1px solid #43494c;
+        padding: 9px 6px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      th {
+        color: #b6bfbe;
+        font-weight: 500;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      .controls {
+        margin: 8px 0 14px;
+      }
+      #scrub {
+        width: 100%;
+        margin: 0 0 15px;
+      }
+      input {
+        accent-color: #abe9cc;
+      }
+      @media (max-width: 790px) {
+        .grid {
+          display: block;
+        }
+        body {
+          padding: 12px;
+        }
+        nav button {
+          padding: 5px 7px;
+        }
+        article {
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Guitar analysis</h1>
+      <label
+        >Input
+        <select id="clip"></select
+      ></label>
+    </header>
+    <p id="description"></p>
+    <nav>
+      <button id="play">Play</button><button data-mode="dry">Dry</button
+      ><button data-mode="a" class="a">Amp A</button
+      ><button data-mode="b" class="b">Amp B</button
+      ><button data-mode="detected">Detected</button
+      ><button data-mode="reference">Reference</button
+      ><label><input type="checkbox" id="match" checked />Match RMS</label
+      ><output id="clock"></output>
+    </nav>
+    <input
+      type="range"
+      id="scrub"
+      aria-label="Seek"
+      value="0"
+      min="0"
+      step=".001"
+    />
+    <div class="controls">
+      <label class="a"
+        >A
+        <select id="a"></select></label
+      ><label class="b"
+        >B
+        <select id="b"></select
+      ></label>
+    </div>
+    <div class="grid">
+      <article>
+        <h2>Waveform · peak</h2>
+        <figure><canvas id="wave"></canvas></figure>
+      </article>
+      <article>
+        <h2>Dynamics · RMS dBFS</h2>
+        <figure><canvas id="level"></canvas></figure>
+      </article>
+    </div>
+    <div class="grid">
+      <article>
+        <h2>Spectrum · dBFS per bin</h2>
+        <canvas id="spectrum"></canvas>
+        <p>
+          Time-averaged 4096-point Hann spectrum, 48 kHz. The gray trace is the
+          dry input.
+        </p>
+      </article>
+      <article>
+        <h2>Output levels</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Signal</th>
+              <th>RMS</th>
+              <th>Peak</th>
+              <th>Crest</th>
+            </tr>
+          </thead>
+          <tbody id="levels"></tbody>
+        </table>
+        <p>
+          Plots and levels precede playback matching. Amp input uses the demo
+          trim of 0.35. Match RMS attenuates each comparison signal to the
+          quietest of Dry, Amp A and Amp B.
+        </p>
+      </article>
+    </div>
+    <article>
+      <section>
+        <h2>Pitch · MIDI</h2>
+        <label
+          >Tracker
+          <select id="tracker">
+            <option value="solo">Solo</option>
+            <option value="poly">Polyphonic</option>
+          </select></label
+        ><span class="a">● Detected</span
+        ><span class="b" id="legend">━ Reference</span>
+      </section>
+      <figure><canvas id="pitch"></canvas></figure>
+      <output id="notes"></output>
+      <p id="metrics"></p>
+      <p>
+        Detected and Reference play simple sine tones at each trajectory. Click
+        any time plot to seek. The time axis spans the input and one second of
+        trailing silence.
+      </p>
+    </article>
+    <article style="overflow: auto">
+      <h2>Synthetic benchmark</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Input</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>Pitch error</th>
+            <th>Attacks</th>
+            <th>Onset lag</th>
+          </tr>
+        </thead>
+        <tbody id="scores"></tbody>
+      </table>
+      <p>
+        Each frame of 48 kHz audio is scored at the end of its causal window.
+        Each detected pitch can match one expected pitch within 50 cents. Pitch
+        error is the median absolute pitch difference among matches. Onset lag
+        measures median delay for matched attacks within 180 ms, excluding audio
+        hardware and playback. Solo detects one pitch, so chord recall is
+        limited by design. Recorded clips have no time-aligned annotations and
+        are excluded from scoring.
+      </p>
+    </article>
+    <!--analysis-->
+    <script type="module" src="./view.ts"></script>
+  </body>
+</html>

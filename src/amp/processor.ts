@@ -1,0 +1,99 @@
+/// <reference types="@types/audioworklet" />
+import { Listener, type Tracking } from "../midi/listener.ts";
+import { amplifier } from "./model.ts";
+import type { Tone } from "./presets.ts";
+
+class AmpProcessor extends AudioWorkletProcessor {
+  active: (x: number) => number;
+  pending?: Tone;
+  next?: (x: number) => number;
+  fade = 0;
+  inputGain = 1;
+  gain = 1;
+  gainTarget = 1;
+  private listener?: Listener;
+  private epoch = 0;
+  private idleAfter = 0;
+  private monitor = false;
+  private peak = 0;
+  private measured = 0;
+  private listen({ mode, epoch }: Tracking) {
+    this.epoch = epoch;
+    this.listener = mode ? new Listener(sampleRate, mode) : undefined;
+    // Finish the monitor fade before freeing cycles for MIDI.
+    this.idleAfter = Math.round(0.035 * sampleRate);
+  }
+  dry: boolean;
+  mix: number;
+  step = 1 / (sampleRate * 0.012);
+  constructor(options: AudioWorkletNodeOptions) {
+    super();
+    const { tone, dry } = options.processorOptions;
+    this.active = amplifier(sampleRate, tone);
+    this.dry = dry;
+    this.mix = Number(dry);
+    this.port.onmessage = ({ data }) => {
+      if (data.tracking) this.listen(data.tracking);
+      if (data.gain !== undefined) this.gainTarget = data.gain;
+      if (data.monitor !== undefined) {
+        this.monitor = data.monitor;
+        this.peak = this.measured = 0;
+      }
+      if (data.tone) this.pending = data.tone;
+      if (data.dry !== undefined) this.dry = data.dry;
+      if (data.inputGain !== undefined) this.inputGain = data.inputGain;
+    };
+  }
+  process(inputs: Float32Array[][], outputs: Float32Array[][]) {
+    if (this.pending && !this.next) {
+      this.next = amplifier(sampleRate, this.pending);
+      this.pending = undefined;
+      this.fade = 0;
+    }
+    const out = outputs[0][0],
+      input = inputs[0]?.[0];
+    if (this.monitor && input) {
+      for (let i = 0; i < input.length; i++)
+        this.peak = Math.max(this.peak, Math.abs(input[i]));
+      this.measured += input.length;
+      if (this.measured >= sampleRate * 0.02) {
+        this.port.postMessage({ peak: this.peak });
+        this.peak = this.measured = 0;
+      }
+    }
+    if (this.listener && input) {
+      const pitches = this.listener.push(input, this.gainTarget);
+      if (pitches)
+        this.port.postMessage({
+          pitches,
+          epoch: this.epoch,
+          frame: currentFrame + input.length,
+        });
+      if (this.idleAfter <= 0) {
+        out.fill(0);
+        return true;
+      }
+      this.idleAfter -= out.length;
+    }
+    for (let i = 0; i < out.length; i++) {
+      const raw = input?.[i] ?? 0;
+      this.gain += (this.gainTarget - this.gain) * 0.003;
+      const x = raw * this.inputGain * this.gain;
+      let y = this.active(x);
+      if (this.next) {
+        this.fade += 1 / (sampleRate * 0.018);
+        y += (this.next(x) - y) * this.fade;
+        if (this.fade >= 1) {
+          this.active = this.next;
+          this.next = undefined;
+        }
+      }
+      this.mix = this.dry
+        ? Math.min(1, this.mix + this.step)
+        : Math.max(0, this.mix - this.step);
+      out[i] = y * (1 - this.mix) + raw * this.mix;
+    }
+    return true;
+  }
+}
+registerProcessor("sustain", AmpProcessor);

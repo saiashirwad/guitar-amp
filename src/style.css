@@ -1,0 +1,595 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px "DM Sans Variable",
+    sans-serif;
+  color: #262722;
+  background: #aeb1ac;
+  --black: #252621;
+
+  --gap: clamp(18px, 3.5vw, 70px);
+}
+body {
+  margin: 0;
+  padding: clamp(8px, 1.4vw, 26px);
+  background: linear-gradient(150deg, #ced1cb, #9ca09c);
+  min-height: 100dvh;
+}
+#startup {
+  padding: 24px;
+}
+.ready #startup,
+body:not(.ready) .device {
+  display: none;
+}
+.device {
+  min-height: calc(100dvh - clamp(16px, 2.8vw, 52px));
+  background: linear-gradient(135deg, #f4f3ed, #deddd5);
+  border-radius: clamp(22px, 3vw, 54px);
+  padding: clamp(22px, 4vh, 60px) 4vw;
+  box-shadow:
+    inset 0 3px 3px white,
+    inset 0 -5px 3px #aaa9a1,
+    0 6px 8px #1a1d1844;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 4vh, 64px);
+}
+button,
+.keys,
+.arrows,
+.actions,
+.transport,
+.volume,
+.meta,
+footer,
+.comparison {
+  display: flex;
+  align-items: center;
+}
+.meta,
+.keys {
+  justify-content: space-between;
+}
+button,
+input,
+select {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+button {
+  border: 0;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  padding: 0;
+  background: transparent;
+}
+button svg {
+  width: 1.3em;
+  height: 1.3em;
+  stroke-width: 2.3;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #4770ed;
+}
+#connect {
+  white-space: nowrap;
+  font-size: clamp(14px, 1.2vw, 22px);
+}
+#connect,
+.keys button,
+#play,
+footer button {
+  border-radius: 14px;
+  background: linear-gradient(#fffef9, #eae9e3);
+  padding: 0 1.25em;
+  height: clamp(45px, 6vh, 76px);
+  box-shadow:
+    0 0 0 1px #aaa99f,
+    inset 0 -2px 1px #cccac3,
+    0 4px #aaa99f,
+    0 6px 6px #33332a40;
+  transition: transform 0.1s;
+}
+#connect,
+#play,
+footer button:last-child {
+  background: linear-gradient(#424441, #262724);
+  color: white;
+  box-shadow:
+    inset 0 2px 1px #ffffff33,
+    0 4px #111,
+    0 7px 7px #2224;
+}
+button:hover {
+  filter: brightness(0.95);
+}
+#connect:active,
+.keys button:active,
+#play:active,
+footer button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 2px #3335;
+}
+#connect.live,
+#play {
+  background: linear-gradient(#ff8256, #ff5729);
+  color: #241e1a;
+  box-shadow:
+    inset 0 2px 1px #ffffff4a,
+    0 4px #b43814,
+    0 7px 8px #3324;
+}
+main {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  grid-template-rows: 1fr auto;
+  gap: clamp(28px, 5vh, 70px) var(--gap);
+  flex: 1;
+  align-items: center;
+}
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vh, 38px);
+  min-width: 0;
+}
+.bezel {
+  border-radius: 26px;
+  padding: clamp(12px, 1.4vw, 30px);
+  background: linear-gradient(140deg, #393c37, #20221e);
+  box-shadow:
+    inset 0 2px 4px #0009,
+    0 2px 2px white,
+    0 0 0 3px #b2b2a9;
+}
+.display {
+  background: #c4ed78;
+  color: #1d3021;
+  border-radius: 12px;
+  position: relative;
+  isolation: isolate;
+}
+.display:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 4px 12px #16260273;
+  background: repeating-linear-gradient(#27362007 0 1px, transparent 1px 3px);
+}
+.meta {
+  padding: 4% 5% 1%;
+  font: clamp(13px, 1.15vw, 22px) Silkscreen;
+}
+.signal {
+  letter-spacing: 2px;
+  font: 0.8em monospace;
+}
+#scene {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+  border-radius: 0 0 12px 12px;
+}
+.choose {
+  position: relative;
+}
+#choose {
+  width: 100%;
+  padding: 0 5% 2%;
+  justify-content: space-between;
+  font: 700 clamp(20px, 2.3vw, 50px) "Space Grotesk";
+  letter-spacing: -0.055em;
+}
+#choose span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#choose svg {
+  width: 0.95em;
+  flex: none;
+}
+#menu {
+  position: absolute;
+  top: 100%;
+  left: 3%;
+  width: 94%;
+  background: #f8f8f2;
+  border-radius: 12px;
+  box-shadow: 0 10px 32px #0004;
+  padding: 6px;
+  max-height: min(44vh, 360px);
+  overflow: auto;
+  z-index: 5;
+}
+#menu button {
+  border-radius: 7px;
+  width: 100%;
+  justify-content: start;
+  padding: 9px 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#menu button:hover,
+#menu .selected {
+  background: #c4ed78;
+}
+.keys,
+.actions,
+.arrows {
+  gap: clamp(8px, 1vw, 22px);
+}
+.keys button {
+  font-size: clamp(14px, 1.2vw, 22px);
+  padding: 0 1em;
+}
+.arrows button {
+  width: clamp(40px, 4.5vw, 95px);
+  padding: 0;
+}
+.arrows svg {
+  width: 1.6em;
+  height: 1.6em;
+}
+#knobs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(22px, 5vh, 72px) 1vw;
+}
+#knobs label {
+  display: grid;
+  justify-items: center;
+  cursor: ns-resize;
+  user-select: none;
+  --paint: #ff663d;
+}
+#knobs label:nth-child(2) {
+  --paint: #ffbd32;
+}
+#knobs label:nth-child(3) {
+  --paint: #b3a0f8;
+}
+#knobs label:nth-child(4) {
+  --paint: #f597bd;
+}
+#knobs label:nth-child(5) {
+  --paint: #78d6b0;
+}
+#knobs label:nth-child(6) {
+  --paint: #76b1ff;
+}
+.dial {
+  width: min(15vw, 23vh);
+  min-width: 110px;
+  aspect-ratio: 1;
+  position: relative;
+}
+.dial > * {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.scale,
+.arc {
+  transform: rotate(-135deg);
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 0 100%, 0 49%, 50% 50%);
+}
+.scale {
+  background: repeating-conic-gradient(
+    #41423c 0 1.45deg,
+    transparent 1.45deg 13.5deg
+  );
+  mask: radial-gradient(closest-side, transparent 89%, black 91%);
+}
+.arc {
+  inset: 7%;
+  background: conic-gradient(
+    #31322e var(--angle),
+    #c7c7be var(--angle) 270deg,
+    transparent 270deg
+  );
+  mask: radial-gradient(closest-side, transparent 94%, black 96%);
+}
+.cap {
+  inset: 15%;
+  background: linear-gradient(110deg, #ffffff40, transparent 70%), var(--paint);
+  box-shadow:
+    inset 0 3px 3px #ffffff9c,
+    inset 0 -3px 3px #0002,
+    0 6px 0 color-mix(in srgb, var(--paint) 70%, #372c25),
+    0 7px 1px #393932,
+    0 11px 13px #27251a55,
+    0 0 0 3px #0002;
+}
+.cap:after {
+  content: "";
+  position: absolute;
+  width: 6%;
+  left: 47%;
+  top: 5%;
+  height: 30%;
+  background: #242520;
+  border-radius: 5px;
+  transform-origin: 50% 150%;
+  transform: rotate(calc(var(--angle) - 135deg));
+}
+.dial input {
+  margin: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: ns-resize;
+}
+.dial:has(:focus-visible) {
+  outline: 2px solid #4770ed;
+}
+b {
+  font: 700 clamp(16px, 1.5vw, 32px) "Space Grotesk";
+  letter-spacing: -0.05em;
+}
+output,
+#time {
+  font: 500 clamp(14px, 1.25vw, 25px) "IBM Plex Mono";
+}
+output {
+  margin-top: 5px;
+  color: #565750;
+}
+.transport {
+  grid-column: 1/-1;
+  gap: clamp(12px, 1.6vw, 40px);
+  border-top: 2px solid #c2c2ba;
+  padding: clamp(20px, 3.6vh, 45px) 0 6px;
+  box-shadow: inset 0 1px white;
+  font-size: clamp(16px, 1.4vw, 25px);
+}
+#play {
+  width: 4em;
+  flex: none;
+}
+#play svg {
+  fill: currentColor;
+  width: 1.35em;
+}
+strong {
+  white-space: nowrap;
+}
+#wave {
+  min-width: 0;
+  flex: 1;
+  height: 48px;
+}
+.comparison {
+  background: #c4c5bd;
+  padding: 5px;
+  border-radius: 14px;
+  box-shadow: inset 0 2px 3px #0003;
+}
+.comparison button {
+  height: 2.3em;
+  border-radius: 10px;
+  width: 4em;
+  font-size: 0.9em;
+}
+.comparison [aria-pressed="true"] {
+  background: #343630;
+  color: #e0ff99;
+  box-shadow: 0 2px 2px #2227;
+}
+.volume {
+  gap: 12px;
+}
+.volume input {
+  appearance: none;
+  width: 11vw;
+  height: 8px;
+  background: linear-gradient(
+    to right,
+    #31332d var(--fill),
+    #c3c3bc var(--fill)
+  );
+  border-radius: 6px;
+}
+.volume input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 27px;
+  border-radius: 5px;
+  background: #343531;
+  box-shadow: 0 2px 3px #0004;
+}
+dialog {
+  border: none;
+  border-radius: 20px;
+  padding: 28px;
+  width: min(380px, 90%);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #15120d66;
+}
+form {
+  display: grid;
+  gap: 16px;
+}
+h2 {
+  margin: 0;
+}
+form input,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 8px;
+}
+footer {
+  justify-content: end;
+  gap: 20px;
+}
+#error {
+  grid-column: 1/-1;
+  margin: 0;
+  color: #992a0b;
+}
+#error:empty {
+  display: none;
+}
+@media (max-width: 880px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 26px;
+  }
+  .device {
+    padding: 20px 5vw 26px;
+    gap: 24px;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 490px;
+    align-self: center;
+  }
+  #connect {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    height: 38px;
+  }
+  #knobs {
+    gap: 14px 0;
+  }
+  .dial {
+    min-width: 0;
+    width: min(26vw, 140px);
+  }
+  output {
+    margin-top: 0;
+  }
+  .keys button {
+    height: 40px;
+  }
+  .actions button {
+    padding: 0 0.75em;
+  }
+  .transport {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: 18px 12px;
+  }
+  .comparison {
+    grid-column: 1/3;
+  }
+  .volume {
+    grid-column: 3/5;
+    justify-content: end;
+  }
+  .volume input {
+    width: 65%;
+  }
+  #wave {
+    width: 100%;
+  }
+  #play {
+    width: 48px;
+    padding: 0;
+  }
+}
+@media (max-width: 370px) {
+  .keys button {
+    font-size: 12px;
+  }
+  .actions button {
+    padding: 0 6px;
+  }
+  #connect svg {
+    display: none;
+  }
+}
+@media (min-width: 881px) {
+  .device {
+    padding-block: 3.5vh;
+    gap: 3vh;
+  }
+  main {
+    row-gap: 3.5vh;
+  }
+  #knobs {
+    row-gap: 3vh;
+  }
+  .dial {
+    width: min(15vw, 22vh);
+  }
+  .transport {
+    padding-top: 3vh;
+  }
+}
+@media (min-width: 881px) and (min-aspect-ratio: 19/10) {
+  .toolbar {
+    max-width: 66vh;
+    width: 100%;
+    justify-self: center;
+  }
+  #choose {
+    font-size: 4vh;
+  }
+  .device {
+    padding-block: 2.8vh;
+  }
+  .keys button,
+  #connect,
+  #play {
+    height: 6vh;
+    font-size: 2.2vh;
+  }
+  b {
+    font-size: 2.6vh;
+  }
+  output {
+    font-size: 2.2vh;
+  }
+  .dial {
+    width: 21vh;
+  }
+  .bezel {
+    padding: 2vh;
+  }
+}
+@media (max-width: 520px) {
+  .device {
+    padding-block: 14px 20px;
+    gap: 16px;
+  }
+  main {
+    gap: 18px;
+  }
+  .toolbar {
+    gap: 14px;
+  }
+  .transport {
+    padding-top: 14px;
+    row-gap: 12px;
+  }
+  #knobs {
+    row-gap: 10px;
+  }
+  .dial {
+    width: min(26vw, 11vh);
+  }
+  .bezel {
+    padding: 10px;
+  }
+  .comparison {
+    padding: 4px;
+  }
+}
