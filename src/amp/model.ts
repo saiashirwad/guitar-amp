@@ -1,3 +1,4 @@
+import { v30 } from "./v30.ts";
 import type { Tone } from "./presets.ts";
 
 // RBJ biquads in transposed direct form II.
@@ -91,14 +92,14 @@ export function amplifier(rate: number, { knobs: k, voice: v }: Tone) {
   const edge = filter(rate, "peak", 3380, 0.8, bright * 8 - gain);
 
   // Voiced approximations of speaker resonance, cone breakup and beaming.
-  const stack = v.cabinet === "stack",
+  const stack = v.cabinet === "stack" || v.cabinet === "v30",
     open = v.cabinet === "open";
   const cone = filter(
     rate,
     "peak",
     stack ? 98 : open ? 88 : 112,
     stack ? 1.4 : 1.15,
-    (stack ? 5 : open ? 1 : 3) + 2 * body,
+    (v.cabinet === "v30" ? 9.5 : stack ? 5 : open ? 1 : 3) + 2 * body,
   );
   const dip = filter(rate, "peak", open ? 1650 : stack ? 1880 : 2070, 3, -3);
   const breakup = filter(
@@ -118,6 +119,9 @@ export function amplifier(rate: number, { knobs: k, voice: v }: Tone) {
   const cutoff = v.cutoff * (1 + 0.19 * bright);
   const roll = filter(rate, "low", cutoff, 0.54),
     air = filter(rate, "low", cutoff, 1.1);
+  const captured = v.cabinet === "v30" ? v30(rate) : null;
+  // Recover part of the broad mid dip in the on-axis recording.
+  const presence = filter(rate, "peak", 1330, 1.35, 4.5);
   const scatter = diffuser(rate, 0.0077),
     spread = diffuser(rate, 0.0121);
   const echo = reflection(rate, v.echo, 0.24 + 0.23 * wet);
@@ -158,7 +162,11 @@ export function amplifier(rate: number, { knobs: k, voice: v }: Tone) {
     load += loadRate * (Math.abs(saturated) - load);
     const power = saturated / (1 + sag * load);
     const eq = edge(mid(chest(dc(power))));
-    let y = air(roll(notch(breakup(dip(cone(eq)))))) * level;
+    const resonant = cone(eq);
+    const cab = captured
+      ? captured(presence(resonant))
+      : notch(breakup(dip(resonant)));
+    let y = air(roll(cab)) * level;
     // Downward expansion before ambience lets echoes survive a palm mute.
     if (threshold) {
       peak = Math.max(Math.abs(sample), peak * gateRelease);

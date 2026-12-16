@@ -20,7 +20,7 @@ export interface Tone {
     echo: number;
     bias: number;
     attackDb?: number;
-    cabinet?: "open" | "stack" | "vintage";
+    cabinet?: "open" | "stack" | "vintage" | "v30";
     sag?: number;
     gateDb?: number;
     labels?: [string, string, string, string, string, string];
@@ -158,10 +158,10 @@ export const presets = [
   }),
 
   tone("Hetfield Thrash", [79, 62, 61, 63, 20, 3], {
-    cabinet: "stack",
+    cabinet: "v30",
     sag: 0.05,
     labels: ["Grind", "Punch", "Weight", "Cut", "Hold", "Room"],
-    trimDb: 0.1,
+    trimDb: -1.4,
     tight: 158,
     mids: -8,
     focus: 750,
@@ -172,10 +172,10 @@ export const presets = [
     gateDb: -60,
   }),
   tone("Gojira Rhythm", [86, 51, 66, 56, 26, 5], {
-    cabinet: "stack",
+    cabinet: "v30",
     sag: 0.13,
     labels: ["Roar", "Boost", "Mass", "Bite", "Sustain", "Room"],
-    trimDb: 0.5,
+    trimDb: -0.2,
     tight: 130,
     mids: -2,
     focus: 540,
@@ -186,10 +186,10 @@ export const presets = [
     gateDb: -61,
   }),
   tone("Modern Djent", [68, 74, 43, 73, 14, 2], {
-    cabinet: "stack",
+    cabinet: "v30",
     sag: 0.03,
     labels: ["Grind", "Punch", "Weight", "Clank", "Hold", "Room"],
-    trimDb: -0.7,
+    trimDb: -1.7,
     tight: 172,
     mids: 3,
     focus: 1510,
