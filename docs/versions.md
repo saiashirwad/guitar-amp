@@ -14,6 +14,8 @@ Each commit link resolves to the full SHA. Tags below use the `research/` prefix
 | [`42d9fd6`](https://github.com/saiashirwad/guitar-amp/commit/42d9fd6f80325141ebb1c5ef5d8af6c4a665f9a9) | — | Archives the [Home benchmark](benchmarks/home-buffers.json). Last commit before the session backend. |
 | [`c915804`](https://github.com/saiashirwad/guitar-amp/commit/c915804362cfd718986946990e20b8f748a1d24f) | sessions | [Session capture, replay and calibration](sessions.md). [Isolated rebuild](measurements/c915804362cf-1797410931650.json) passed 46 tests. Every saved lab metric and all 14 amp level lines matched ce4694d exactly. |
 | [`6afd22e`](https://github.com/saiashirwad/guitar-amp/commit/6afd22ecea2594dc4688d63a830050a14755b5df) | — | First build with source revisions in browser reports and private take metadata. Adds the isolated checkpoint command. |
+| [`e38b4e6`](https://github.com/saiashirwad/guitar-amp/commit/e38b4e639ec4e905b31ae2aac13646b708d2207a) | — | Archives the c915804 rebuild and indexes the earlier experiments. |
+| [`17346c1`](https://github.com/saiashirwad/guitar-amp/commit/17346c1dca132f19f07c6a5ed8f78bdecb9a607d) | poly-picks | [Six of six repeated picks](poly-picks.md) in Poly. [Zo rebuild](measurements/17346c1dca13-1797411043477.json) passed 47 tests. Amp levels unchanged. |
 
 ## Recover a version
 

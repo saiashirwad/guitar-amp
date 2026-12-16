@@ -4,6 +4,10 @@
 
 [Live amp](https://sustain-texoport.zocomputer.io/) · [MIDI instruments](https://sustain-texoport.zocomputer.io/#midi) · [Metal comparison](https://sustain-texoport.zocomputer.io/#metal) · [Listening lab](https://sustain-texoport.zocomputer.io/lab/) · [Hardware benchmark](https://sustain-texoport.zocomputer.io/bench/)
 
+## Latest tracking result
+
+[Repeated picking in Poly](poly-picks.md) improved from 1/6 to 6/6 on the alternating-pick fixture. The [new checkpoint](measurements/17346c1dca13-1797411043477.json) preserves the earlier pitch metrics. A-major chord attack recovery remains at 3/5.
+
 ## Decisions and evidence
 
 | Question | Current choice | Evidence |
