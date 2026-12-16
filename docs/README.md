@@ -10,6 +10,7 @@
 | Where should pitch detection run? | AudioWorklet with Wasm SIMD for Solo, JavaScript fallback. Keep GPU dispatch off the live path. | [Browser measurements and sources](webgpu-research.md), [detector measurements](tracking.md) |
 | When does WebGPU win? | On Apple Metal, batches of 32 pitch frames and 16,384 cabinet samples. Zo's adapter is software. | [Mac run with hidden-tab warning](benchmarks/apple-metal-3.json), [Zo SwiftShader run](benchmarks/zo-swiftshader.json), [foreground confirmation](benchmarks/apple-buffers.json) |
 | How are tones voiced? | Oversampled nonlinear stages, dynamic sag, speaker filters or a measured V30 response, shaped echoes. | [Amp references, listening notes and limits](tones.md), [IR provenance and rebuild](../scripts/ir/README.md) |
+| How can I check a suspected misfire? | Compare captured MIDI with a replay of the dry signal and inspect marked passages. | [Session review and limitations](sessions.md) |
 | Which test material? | Real guitar for listening and note landmarks. Synthetic plucks for known pitches, timing and expression. | [Guitar recordings](riffs.md), [bowed samples](strings.md), [synthetic generator](../scripts/lab/fixtures.ts) |
 
 ## Baseline at ce4694d

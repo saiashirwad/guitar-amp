@@ -4,16 +4,30 @@ import { MidiEngine } from "../midi/engine.ts";
 import { gain, type Guitar } from "../midi/touch.ts";
 import { createAmpNode } from "./node.ts";
 export class Rig {
-  onPeak: (peak: number) => void = () => {};
+  onSettings = () => {};
+  onLive = (_live: boolean) => {};
+  onCapture = (_message: import("../sessions/take.ts").Block) => {};
+  get clock() {
+    return this.context!;
+  }
+  capture(id: number) {
+    this.amp?.port.postMessage({ capture: id });
+  }
+  onPeak: (
+    peak: number,
+    samples: Float32Array | undefined,
+    rate: number,
+  ) => void = () => {};
   get connected() {
     return !!this.stream;
   }
   configure(guitar: Guitar) {
     this.midi.guitar = { ...guitar };
+    this.onSettings();
     this.amp?.port.postMessage({ gain: this.connected ? gain(guitar) : 1 });
   }
-  monitor(enable: boolean) {
-    this.amp?.port.postMessage({ monitor: enable });
+  monitor(enable: boolean, calibrate = false) {
+    this.amp?.port.postMessage({ monitor: enable, calibrate });
   }
   readonly midi = new MidiEngine();
   private input?: GainNode;
@@ -52,7 +66,9 @@ export class Rig {
         this.guitar.gain.value = this.midiEnabled ? 0 : 1;
         this.midi.init(ctx, this.amp.port, this.meter);
         this.amp.port.onmessage = ({ data }) => {
-          if ("peak" in data) this.onPeak(data.peak);
+          if ("capture" in data) return this.onCapture(data);
+          if ("peak" in data)
+            this.onPeak(data.peak, data.samples, data.sampleRate);
           else this.midi.detect(data);
         };
         this.input
@@ -80,6 +96,7 @@ export class Rig {
   }
   setTone(tone: Tone) {
     this.tone = tone;
+    this.onSettings();
     this.amp?.port.postMessage({ tone });
   }
   setDry(dry: boolean) {
@@ -129,9 +146,11 @@ export class Rig {
         track.getSettings().channelCount === 1 ? 0 : channel,
       );
     this.midi.source(true);
+    this.onLive(true);
     return track.label;
   }
   stop() {
+    if (this.connected) this.onLive(false);
     this.midi.source(false);
     this.loop?.stop();
     this.loop?.disconnect();

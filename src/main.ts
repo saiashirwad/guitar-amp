@@ -1,3 +1,4 @@
+import { sessions } from "./sessions/panel.ts";
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource/silkscreen/latin-400.css";
 import "@fontsource/space-grotesk/latin-700.css";
@@ -193,6 +194,7 @@ function select(i: number) {
 select(0);
 midiPanel(rig);
 profiles(rig);
+sessions(rig);
 transport(rig, icons, (enabled) => {
   isMidi = enabled;
   document.body.classList.toggle("midi", enabled);

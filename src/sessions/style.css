@@ -1,0 +1,66 @@
+#sessions {
+  width: min(560px, 94%);
+  background: #f5f4ee;
+}
+#sessions header,
+#takes > div,
+#pair:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+#sessions small {
+  display: block;
+  margin: 14px 0;
+  line-height: 1.45;
+}
+#pair[hidden],
+#sessions [hidden] {
+  display: none;
+}
+#sessions button,
+#history {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #deded6;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#history {
+  font-size: 0.84em;
+  box-shadow: 0 3px #aaa99f;
+  background: #fbfaf5;
+}
+#history.recording,
+#sessions #record {
+  color: white;
+  background: #b32e24;
+}
+#sessions audio {
+  width: 100%;
+}
+#takes > div {
+  padding: 10px 0;
+  border-top: 1px solid #cecec6;
+  font-size: 14px;
+}
+#takes span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#pair input {
+  min-width: 0;
+  flex: 1;
+}
+@media (min-width: 881px) and (max-width: 1280px) {
+  .transport .hardware {
+    gap: 6px;
+  }
+  .transport #wave {
+    min-width: 0;
+  }
+  .transport #connect {
+    padding: 0 0.65em;
+  }
+}

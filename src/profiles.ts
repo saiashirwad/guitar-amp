@@ -1,5 +1,7 @@
 import type { Rig } from "./amp/audio.ts";
-import { type Guitar, defaultGuitar, learnGain } from "./midi/touch.ts";
+import { calibrate, duration, stages } from "./midi/calibration.ts";
+import { label } from "./midi/notes.ts";
+import { type Guitar, defaultGuitar } from "./midi/touch.ts";
 
 const $ = <T extends HTMLElement = HTMLButtonElement>(s: string) =>
   document.querySelector<T>(s)!;
@@ -34,7 +36,8 @@ export function profiles(rig: Rig) {
     learn = $("#learn");
   const message = $("#instructions");
   let learning: number | undefined,
-    peaks: number[] = [];
+    samples: Float32Array | undefined,
+    position = 0;
   const current = () => draft.list[draft.selected];
   function apply() {
     for (const k of params) {
@@ -46,7 +49,10 @@ export function profiles(rig: Rig) {
     rig.configure(current());
   }
   function stopLearn() {
-    clearInterval(learning);
+    if (learning !== undefined) rig.monitor(rig.connected);
+    clearTimeout(learning);
+    samples = undefined;
+    position = 0;
     learning = undefined;
     learn.disabled = !rig.connected;
     $("#save-guitar").disabled = false;
@@ -54,9 +60,12 @@ export function profiles(rig: Rig) {
   }
   function show() {
     stopLearn();
-    message.textContent = rig.connected
-      ? "Play your hardest notes during calibration."
-      : "Connect a guitar to calibrate its input level.";
+    const pitches = current().calibration?.pitches;
+    message.textContent = Array.isArray(pitches)
+      ? "Calibrated · " + pitches.map(label).join(" ")
+      : rig.connected
+        ? "8 seconds · Mute, then pick softly, then hard."
+        : "Connect a guitar to calibrate.";
     guitars.replaceChildren(
       ...draft.list.map((g, i) => new Option(g.name, String(i))),
     );
@@ -85,32 +94,48 @@ export function profiles(rig: Rig) {
     show();
     name.select();
   };
-  rig.onPeak = (peak) => {
+  rig.onPeak = (peak, block, rate) => {
     level.value = Math.max(level.value * 0.88, Math.sqrt(peak));
-    if (learning !== undefined) peaks.push(peak);
+    if (!block || learning === undefined) return;
+    samples ??= new Float32Array(rate * duration);
+    const count = Math.min(samples.length - position, block.length);
+    samples.set(block.subarray(0, count), position);
+    position += count;
+    const seconds = position / rate;
+    const stage = stages.find((s) => seconds < s.end);
+    if (stage) {
+      if (message.textContent !== stage.prompt)
+        message.textContent = stage.prompt;
+      learn.textContent = Math.ceil(stage.end - seconds) + " s";
+      return;
+    }
+    const recording = samples;
+    stopLearn();
+    try {
+      const settings = calibrate(recording, rate);
+      Object.assign(current(), settings);
+      apply();
+      message.textContent =
+        "Detected " +
+        settings.calibration.pitches.map(label).join(" ") +
+        " · Try it, then save.";
+    } catch (e) {
+      message.textContent = (e as Error).message;
+    }
   };
   learn.onclick = () => {
-    peaks = [];
-    const start = performance.now();
-    message.textContent = "Play a few hard notes now.";
+    message.textContent = stages[0].prompt;
     learn.disabled = true;
     $("#save-guitar").disabled = true;
-    learn.textContent = "4 s";
-    learning = window.setInterval(() => {
-      const left = Math.ceil(4 - (performance.now() - start) / 1000);
-      if (left > 0) {
-        learn.textContent = left + " s";
-        return;
-      }
-      stopLearn();
-      try {
-        current().gainDb = learnGain(peaks);
-        apply();
-        message.textContent = "Level set. Try soft and hard notes.";
-      } catch (e) {
-        message.textContent = (e as Error).message;
-      }
-    }, 100);
+    learn.textContent = stages[0].end + " s";
+    learning = window.setTimeout(
+      () => {
+        stopLearn();
+        message.textContent = "Input interrupted. Reconnect and try again.";
+      },
+      (duration + 2) * 1000,
+    );
+    rig.monitor(true, true);
   };
   $("#touch").onclick = () => {
     draft = structuredClone(saved);
@@ -126,6 +151,7 @@ export function profiles(rig: Rig) {
   };
   $("#profiles form").onsubmit = (e) => {
     e.preventDefault();
+    if (learning !== undefined) return;
     if (!current().name.trim()) {
       name.focus();
       return;

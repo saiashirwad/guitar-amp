@@ -111,6 +111,7 @@
             ><input aria-label="Volume" type="range" value="55" />
           </div>
           <div class="hardware">
+            <button id="history">Sessions</button>
             <button
               id="touch"
               aria-label="Guitar profiles"
@@ -126,6 +127,32 @@
         <p role="alert" id="error"></p>
       </main>
     </div>
+    <dialog id="sessions">
+      <header>
+        <h2>Sessions</h2>
+        <button id="close-sessions">Close</button>
+      </header>
+      <small
+        >Recording saves your selected live input and MIDI activity privately on
+        Zo until deleted. ~11 MB/min at 48 kHz.</small
+      >
+      <form id="pair" hidden>
+        <input
+          id="pair-code"
+          type="password"
+          autocomplete="off"
+          aria-label="Pairing code"
+          placeholder="Pairing code"
+          required
+        />
+        <button>Pair</button>
+      </form>
+      <button id="record" hidden>Record live sessions</button>
+      <button id="mark" hidden>Mark misfire (M)</button>
+      <small id="session-status" role="status"></small>
+      <audio id="replay" controls hidden></audio>
+      <div id="takes"></div>
+    </dialog>
     <dialog id="profiles">
       <form>
         <h2>Guitar profiles</h2>

@@ -54,12 +54,25 @@ export class MidiEngine {
   }
   set solo(value: boolean) {
     this.single = value;
+    this.onSettings();
     this.restart();
   }
   onNotes: (raw: Pitch[], played: Pitch[]) => void = () => {};
   onDisconnect = () => {};
   private port?: MIDIOutput;
+  snapshot() {
+    return {
+      tracking: this.enabled ? (this.single ? "solo" : "poly") : null,
+      instrument: this.instrument,
+      mode: this.mode,
+      transpose: this.transpose,
+      guitar: this.guitar,
+    };
+  }
+  onSettings = () => {};
+  onMessage = (_bytes: number[]) => {};
   private readonly notes = new Notes((bytes) => {
+    this.onMessage(bytes);
     if (this.port)
       try {
         this.port.send(bytes);
@@ -92,6 +105,7 @@ export class MidiEngine {
   }
   select(index: number) {
     this.instrument = index;
+    this.onSettings();
     this.bank?.select(index);
     this.render(this.last);
   }
@@ -100,6 +114,7 @@ export class MidiEngine {
     this.bank?.stop();
     this.mode = mode;
     this.transpose = transpose;
+    this.onSettings();
     this.render(this.last);
   }
   private render(raw: Pitch[]) {
@@ -124,6 +139,7 @@ export class MidiEngine {
   enable(enabled: boolean) {
     if (this.enabled === enabled) return;
     this.enabled = enabled;
+    this.onSettings();
     this.restart();
   }
   source(playing: boolean) {

@@ -1,4 +1,5 @@
 /// <reference types="@types/audioworklet" />
+import { Capture } from "../sessions/capture.ts";
 import { Listener, type Tracking } from "../midi/listener.ts";
 import { amplifier } from "./model.ts";
 import type { Tone } from "./presets.ts";
@@ -13,9 +14,11 @@ class AmpProcessor extends AudioWorkletProcessor {
   gainTarget = 1;
   private kernel?: WebAssembly.Module;
   private listener?: Listener;
+  private recorder?: Capture;
   private epoch = 0;
   private idleAfter = 0;
   private monitor = false;
+  private calibrationBlock?: Float32Array;
   private peak = 0;
   private measured = 0;
   private listen({ mode, epoch }: Tracking) {
@@ -37,10 +40,19 @@ class AmpProcessor extends AudioWorkletProcessor {
     this.dry = dry;
     this.mix = Number(dry);
     this.port.onmessage = ({ data }) => {
+      if (data.capture !== undefined) {
+        this.recorder?.flush(true);
+        this.recorder = data.capture
+          ? new Capture(this.port, data.capture, currentFrame)
+          : undefined;
+      }
       if (data.tracking) this.listen(data.tracking);
       if (data.gain !== undefined) this.gainTarget = data.gain;
       if (data.monitor !== undefined) {
         this.monitor = data.monitor;
+        this.calibrationBlock = data.calibrate
+          ? new Float32Array(Math.ceil(sampleRate * 0.02) + 128)
+          : undefined;
         this.peak = this.measured = 0;
       }
       if (data.tone) this.pending = data.tone;
@@ -56,12 +68,26 @@ class AmpProcessor extends AudioWorkletProcessor {
     }
     const out = outputs[0][0],
       input = inputs[0]?.[0];
+    this.recorder?.push(input, out.length);
     if (this.monitor && input) {
       for (let i = 0; i < input.length; i++)
         this.peak = Math.max(this.peak, Math.abs(input[i]));
+      // Calibration needs the unscaled waveform, independent of amp/MIDI mode.
+      if (this.calibrationBlock) {
+        if (this.measured + input.length > this.calibrationBlock.length) {
+          const larger = new Float32Array(this.measured + input.length);
+          larger.set(this.calibrationBlock);
+          this.calibrationBlock = larger;
+        }
+        this.calibrationBlock.set(input, this.measured);
+      }
       this.measured += input.length;
       if (this.measured >= sampleRate * 0.02) {
-        this.port.postMessage({ peak: this.peak });
+        this.port.postMessage({
+          peak: this.peak,
+          samples: this.calibrationBlock?.subarray(0, this.measured),
+          sampleRate,
+        });
         this.peak = this.measured = 0;
       }
     }

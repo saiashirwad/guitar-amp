@@ -3,11 +3,17 @@ export interface Guitar {
   gainDb: number;
   sensitivity: number;
   threshold: number;
+  calibration?: {
+    pitches: number[];
+    noise: number;
+    light: number;
+    strong: number;
+  };
 }
 export function defaultGuitar(name = "Guitar 1"): Guitar {
   return { name, gainDb: 0, sensitivity: 50, threshold: 0 };
 }
-export function gain(guitar: Guitar) {
+export function gain(guitar: Pick<Guitar, "gainDb">) {
   return 10 ** (guitar.gainDb / 20);
 }
 // Keep the top of the range available to harder attacks, even on a light curve.

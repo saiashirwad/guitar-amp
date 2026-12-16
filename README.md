@@ -2,7 +2,7 @@
 
 [Research archive and reproducible comparisons](docs/README.md)
 
-Open the built `dist/index.html` directly in Chrome, or run `npm ci && npm run dev` with Node 26. Use localhost or HTTPS for live input. The app processes audio locally.
+Open the built `dist/index.html` directly in Chrome, or run `npm ci && npm run dev` with Node 26. Use localhost or HTTPS for live input. The app processes audio locally. Optional session recording uploads the selected input to the paired Zo server.
 
 Use **Dry** to hear the unprocessed input and **Amp** to return to the selected tone during demo playback or live monitoring. The demo uses the original level for Dry and a 0.35 input trim for the amp. Both share the master volume.
 
@@ -10,7 +10,11 @@ Press play to loop the [dry guitar recording](public/guitar.txt). Switch tones w
 
 For live playing, connect the guitar to a high-impedance instrument input. Use wired headphones, turn off interface direct monitoring and start with low output volume. Select **Connect guitar**, allow audio input, then select the interface and channel. For mono sources either channel uses the single available signal. Output follows the browser's default device. Use the same interface for playback when possible. Hardware, OS and browser buffers determine round-trip latency.
 
-For each guitar, click the sliders beside **Connect guitar**, add a profile and play hard for four seconds during **Calibrate**. Set **Touch sensitivity** higher to get more instrument response from soft playing. Increase **Ignore faint notes** if unused strings still trigger notes. Save, then select your profile from the same panel when you switch guitars. Calibration only changes live input gain. Both MIDI sensitivity controls can be auditioned with the demo.
+For each guitar, click the sliders beside **Connect guitar**, add a profile and click **Calibrate**. Mute for two seconds, pick soft single notes for three seconds, then pick hard single notes for three seconds. Let each note ring. The solo tracker checks sustained pitches and sets gain, touch and the faint-note threshold. Set **Touch sensitivity** higher to get more instrument response from soft playing. Increase **Ignore faint notes** if unused strings still trigger notes. Save, then select your profile from the same panel when you switch guitars. Profiles and measured pitch and velocity summaries are saved in this browser. The calibration itself keeps no audio. A running session recorder can still capture those eight seconds. Input gain affects live input only. Both MIDI sensitivity controls can be auditioned with the demo.
+
+## Saving sessions
+
+Open **Sessions**, pair using the private code from `node server/index.ts pair` on the host, then choose **Record live sessions**. This browser will automatically save the selected live input whenever connected until you turn recording off. Press **M** while playing to mark a suspected misfire. Stop and wait for **Saving…** to clear. Use **Sessions** to play the dry signal or delete takes. See [session review](docs/sessions.md) for replay, privacy and storage details.
 
 ## Playing instruments
 
