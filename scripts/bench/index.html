@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Guitar audio benchmark</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: clamp(18px, 5vw, 64px) 5%;
+        max-width: 1024px;
+        background: #f4f3ed;
+        color: #272922;
+        font: 16px/1.45 system-ui;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 56px);
+        letter-spacing: -0.06em;
+        margin: 0.4em 0 0;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.03em;
+        margin: 24px 0 8px;
+      }
+      a {
+        color: inherit;
+      }
+      p {
+        max-width: 660px;
+        color: #52564b;
+      }
+      button {
+        padding: 13px 20px;
+        background: #30312d;
+        color: white;
+        border: 0;
+        border-radius: 12px;
+        font: 600 15px system-ui;
+        cursor: pointer;
+        box-shadow: 0 3px #0d0f09;
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      #run {
+        background: #ff7041;
+        color: #201e18;
+        box-shadow: 0 3px #ad401b;
+      }
+      header {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 22px 0;
+      }
+      #status {
+        background: #ddf4ac;
+        padding: 14px;
+        border-radius: 10px;
+        display: block;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+      }
+      table {
+        width: 100%;
+        border-spacing: 0;
+        text-align: right;
+        font: 14px/1.6 monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        padding: 5px 3px;
+        border-bottom: 1px solid #d4d5ca;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        width: 38%;
+      }
+      td:nth-child(2) {
+        width: 24%;
+      }
+      i {
+        height: 10px;
+        display: block;
+        border-radius: 5px;
+        background: #8a9381;
+      }
+      tr.best i {
+        background: #ff7041;
+      }
+      tr.best {
+        font-weight: bold;
+      }
+      #warnings {
+        color: #a13714;
+      }
+      @media (max-width: 540px) {
+        table {
+          font-size: 12px;
+        }
+        td:nth-child(2) {
+          width: 10%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="/">← Guitar amp</a>
+    <h1>Audio benchmark</h1>
+    <p>
+      Run this in the foreground with power saving off. The test uses synthetic
+      notes and stays silent. No microphone access or uploads.
+    </p>
+    <header>
+      <button id="run">Run benchmark</button
+      ><button id="copy" hidden>Copy results</button
+      ><button id="download" hidden>Save JSON</button>
+    </header>
+    <output id="status">Ready</output>
+    <pre id="info"></pre>
+    <pre id="warnings"></pre>
+    <div id="graph"></div>
+    <p>
+      Lower is faster. Each row reports the median and 95th percentile for the
+      full job, including GPU transfers. Graph onset excludes physical input and
+      speaker buffers.
+    </p>
+    <script type="module" src="./page.ts"></script>
+    <details>
+      <summary>Sound credits</summary>
+      <small
+        ><a href="https://freesound.org/people/jesterdyne/sounds/116735/"
+          >Engl Celestion V30 SM57 center-01.wav</a
+        >
+        by jesterdyne,
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Converted to minimum phase, trimmed, tapered, rescaled and
+        resampled.</small
+      >
+    </details>
+  </body>
+</html>

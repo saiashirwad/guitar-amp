@@ -1,0 +1,186 @@
+{
+  "adapter": "google swiftshader (software)",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+  "cores": 4,
+  "errors": [],
+  "onset": {
+    "base": 0.010020833333333331,
+    "detected": 16,
+    "keys": [
+      40,
+      45,
+      50,
+      55,
+      59,
+      64,
+      69,
+      76,
+      40,
+      45,
+      50,
+      55,
+      59,
+      64,
+      69,
+      76
+    ],
+    "max": 30.71,
+    "median": 17.71,
+    "output": 0.032,
+    "pitchConfirmed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "quantum": 128,
+    "rate": 48000,
+    "threshold": 0.001,
+    "times": [
+      30.71,
+      20.75,
+      21.35,
+      22.02,
+      14.71,
+      15.35,
+      16.04,
+      16.67,
+      28.13,
+      25.96,
+      18.75,
+      22.02,
+      12.06,
+      12.73,
+      13.38,
+      14.02
+    ],
+    "units": "Graph onset in ms. AudioContext base and output latency in seconds, excluded from graph onset."
+  },
+  "rows": [
+    {
+      "error": 0,
+      "median": 0.17916666654249033,
+      "method": "JavaScript",
+      "p95": 0.183333333581686,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 1.8477439880371096e-6,
+      "median": 0.154166666790843,
+      "method": "WASM scalar",
+      "p95": 0.158333333209157,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 2.980232238769531e-7,
+      "median": 0.03750000024835269,
+      "method": "WASM SIMD128",
+      "p95": 0.041666666666666664,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 0,
+      "median": 0.29999999701976776,
+      "method": "JS worker",
+      "p95": 0.5,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 1.8477439880371096e-6,
+      "median": 2.6000000089406967,
+      "method": "WebGPU per lag",
+      "p95": 3.200000002980232,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 1.1920928955078125e-7,
+      "median": 11.200000002980232,
+      "method": "WebGPU reduction",
+      "p95": 16.099999994039536,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 0,
+      "median": 5.700000002980232,
+      "method": "JavaScript",
+      "p95": 5.800000011920929,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 1.8477439880371096e-6,
+      "median": 4.9000000059604645,
+      "method": "WASM scalar",
+      "p95": 5,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 4.172325134277344e-7,
+      "median": 1.2999999970197678,
+      "method": "WASM SIMD128",
+      "p95": 1.2999999970197678,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 0,
+      "median": 6.600000008940697,
+      "method": "JS worker",
+      "p95": 6.800000011920929,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 1.8477439880371096e-6,
+      "median": 17.700000002980232,
+      "method": "WebGPU per lag",
+      "p95": 18.200000002980232,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 1.788139343261719e-7,
+      "median": 263.8999999910593,
+      "method": "WebGPU reduction",
+      "p95": 315.59999999403954,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 0,
+      "median": 0.054166666542490326,
+      "method": "JavaScript",
+      "p95": 0.05833333358168602,
+      "task": "Cab · 128 samples"
+    },
+    {
+      "error": 3.8743019104003906e-7,
+      "median": 2.5,
+      "method": "WebGPU",
+      "p95": 3.299999997019768,
+      "task": "Cab · 128 samples"
+    },
+    {
+      "error": 0,
+      "median": 7.0999999940395355,
+      "method": "JavaScript",
+      "p95": 7.200000002980232,
+      "task": "Cab · 16384 samples"
+    },
+    {
+      "error": 5.364418029785156e-7,
+      "median": 15.200000002980232,
+      "method": "WebGPU",
+      "p95": 15.5,
+      "task": "Cab · 16384 samples"
+    }
+  ],
+  "version": 1
+}

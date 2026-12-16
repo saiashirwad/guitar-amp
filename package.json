@@ -4,10 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/inline.ts",
+    "build": "tsc && vite build && node scripts/inline.ts && npm run bench",
     "test": "node --test tests/*.test.ts",
     "render": "node scripts/render.ts",
-    "lab": "node scripts/lab.ts"
+    "lab": "node scripts/lab.ts",
+    "bench": "node scripts/build-bench.ts"
   },
   "devDependencies": {
     "@types/audioworklet": "^0.0.103",
