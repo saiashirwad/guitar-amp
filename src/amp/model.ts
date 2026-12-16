@@ -44,6 +44,34 @@ function reflection(rate: number, ms: number, feedback: number) {
   };
 }
 
+// Two modulation rates shape a darkening, gently saturated repeat.
+// The direct path stays sample-synchronous so pick attacks stay intact.
+function tape(rate: number, ms: number, feedback: number) {
+  const delay = (rate * ms) / 1000;
+  const memory = new Float32Array(Math.ceil(delay + 0.005 * rate));
+  const alpha = 1 - Math.exp((-2 * Math.PI * 1950) / rate);
+  let i = 0,
+    t = 0,
+    damped = 0;
+  return (sample: number) => {
+    t += (2 * Math.PI) / rate;
+    const pos =
+      i +
+      memory.length -
+      delay +
+      rate * (0.00135 * Math.sin(t * 0.39) + 0.00012 * Math.sin(t * 3.17));
+    const a = Math.floor(pos),
+      fraction = pos - a;
+    const read =
+      memory[a % memory.length] * (1 - fraction) +
+      memory[(a + 1) % memory.length] * fraction;
+    damped += alpha * (read - damped);
+    memory[i] = Math.tanh(2.5 * (sample + feedback * damped)) * 0.4;
+    if (++i === memory.length) i = 0;
+    return damped;
+  };
+}
+
 // Sixth-order Butterworth. The useful guitar band ends well below Nyquist,
 // leaving transition width on both sides of the oversampled stages.
 function resampler(rate: number) {
@@ -124,7 +152,15 @@ export function amplifier(rate: number, { knobs: k, voice: v }: Tone) {
   const presence = filter(rate, "peak", 1330, 1.35, 4.5);
   const scatter = diffuser(rate, 0.0077),
     spread = diffuser(rate, 0.0121);
-  const echo = reflection(rate, v.echo, 0.24 + 0.23 * wet);
+  const echo =
+    v.echoStyle === "tape"
+      ? tape(rate, v.echo, 0.29 + 0.22 * wet)
+      : reflection(rate, v.echo, 0.24 + 0.23 * wet);
+  const second =
+    v.echoStyle === "dual" ? reflection(rate, 0.75 * v.echo, 0.28) : null;
+  const fuzzTone = v.fuzz
+    ? filter(rate * 4, "low", 3600 + bright * 1100, 0.65)
+    : null;
   const wall = reflection(rate, 37, 0.49),
     room = reflection(rate, 53, 0.52);
   const release = Math.exp(-1 / (rate * 0.11));
@@ -146,7 +182,9 @@ export function amplifier(rate: number, { knobs: k, voice: v }: Tone) {
   const gateRelease = Math.exp(-1 / (rate * 0.018));
   const smoothing = 1 - Math.exp(-1 / (rate * 0.0006));
   function tube(x: number) {
-    const pre = interstage(Math.tanh(up(x) + v.bias) - bias);
+    let stage = up(x);
+    if (fuzzTone) stage = fuzzTone(Math.tanh(stage * (1 + 3 * gain))) * 1.5;
+    const pre = interstage(Math.tanh(stage + v.bias) - bias);
     return down(Math.tanh(coupling(pre) * (1 + gain * 1.7)));
   }
   return (sample: number) => {
@@ -179,7 +217,12 @@ export function amplifier(rate: number, { knobs: k, voice: v }: Tone) {
       slow += slowRate * (Math.abs(y) - slow);
       y *= 1 + (attackGain * Math.max(0, fast - slow)) / (fast + 0.001);
     }
-    const space = echo(y) * 0.65 + 0.32 * spread(scatter(room(y) + wall(y)));
+    const repeats = second?.(y);
+    const space =
+      (repeats === undefined
+        ? echo(y) * (v.echoStyle === "tape" ? 0.81 : 0.65)
+        : echo(y) * 0.44 + repeats * 0.38) +
+      0.32 * spread(scatter(room(y) + wall(y)));
     const output = (y + wet * space) * 1.26;
     const over = Math.abs(output) - 0.4;
     return over <= 0

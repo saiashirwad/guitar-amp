@@ -202,6 +202,10 @@ transport(rig, icons, (enabled) => {
 icons();
 function followLink() {
   if (location.hash === "#midi") $("#midi").click();
+  if (location.hash === "#metal") {
+    $("#amp").click();
+    select(tones.findIndex((t) => t.name === "Hetfield Thrash"));
+  }
 }
 window.addEventListener("hashchange", followLink);
 followLink();

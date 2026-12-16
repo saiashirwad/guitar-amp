@@ -25,6 +25,16 @@ export function transport(
   const track = $<HTMLSelectElement>("#track");
   const clips = [{ name: "Demo riff", url: riff }, ...riffs];
   clips.forEach((clip, i) => track.add(new Option(clip.name, String(i))));
+  const requested =
+    location.hash === "#metal"
+      ? "Palm mutes"
+      : location.hash === "#midi"
+        ? "Blues lead"
+        : "Demo riff";
+  track.selectedIndex = Math.max(
+    0,
+    clips.findIndex((c) => c.name === requested),
+  );
   function load() {
     return fetch(clips[track.selectedIndex].url).then((r) => {
       if (!r.ok) throw Error("Clip unavailable");

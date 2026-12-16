@@ -153,15 +153,20 @@
         <small id="instructions" role="status"></small>
         <label
           >Input gain <output></output
-          ><input type="range" id="gainDb" min="-18" max="24"
+          ><input
+            type="range"
+            id="gainDb"
+            aria-label="Input gain"
+            min="-18"
+            max="24"
         /></label>
         <label
           >Touch sensitivity <output></output
-          ><input type="range" id="sensitivity"
+          ><input type="range" id="sensitivity" aria-label="Touch sensitivity"
         /></label>
         <label
           >Ignore faint notes <output></output
-          ><input type="range" id="threshold"
+          ><input type="range" id="threshold" aria-label="Ignore faint notes"
         /></label>
         <footer>
           <button type="button">Cancel</button
@@ -178,6 +183,16 @@
             >. Converted to minimum phase, trimmed, tapered, rescaled and
             resampled.</small
           >
+          <p>
+            <small
+              >Palm mutes arranged and trimmed from
+              <a href="https://zenodo.org/records/14963133">Guitar-TECHS</a> by
+              Hegel Pedroza, Wallace Abreu, Ryan M. Corey and Iran R. Roman,
+              <a href="https://creativecommons.org/licenses/by/4.0/"
+                >CC BY 4.0</a
+              >.</small
+            >
+          </p>
         </details>
       </form>
     </dialog>

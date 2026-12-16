@@ -21,6 +21,8 @@ export interface Tone {
     bias: number;
     attackDb?: number;
     cabinet?: "open" | "stack" | "vintage" | "v30";
+    echoStyle?: "tape" | "dual";
+    fuzz?: boolean;
     sag?: number;
     gateDb?: number;
     labels?: [string, string, string, string, string, string];
@@ -47,9 +49,10 @@ function tone(
 }
 export const presets = [
   tone("Guthrie Govan Lead", [62, 38, 56, 68, 55, 27], {
+    gateDb: -65,
     cabinet: "stack",
     sag: 0.17,
-    labels: ["Drive", "Boost", "Body", "Clarity", "Sustain", "Space"],
+    labels: ["Growl", "Push", "Body", "Clarity", "Sing", "Space"],
     trimDb: -1.4,
     tight: 145,
     mids: 3,
@@ -59,14 +62,16 @@ export const presets = [
     bias: 0.13,
   }),
   tone("Eric Johnson Lead", [74, 54, 67, 32, 78, 44], {
+    gateDb: -65,
     cabinet: "vintage",
     sag: 0.33,
-    labels: ["Drive", "Push", "Warmth", "Shine", "Bloom", "Echo"],
+    labels: ["Grit", "Push", "Warmth", "Shine", "Bloom", "Echo"],
     trimDb: -1.1,
     tight: 108,
     mids: 6,
     focus: 880,
     cutoff: 3450,
+    echoStyle: "tape",
     echo: 395,
     bias: 0.22,
   }),
@@ -96,9 +101,10 @@ export const presets = [
     attackDb: 5,
   }),
   tone("Allan Holdsworth Lead", [68, 43, 63, 25, 91, 52], {
+    gateDb: -65,
     cabinet: "vintage",
     sag: 0.24,
-    labels: ["Drive", "Push", "Body", "Air", "Sustain", "Space"],
+    labels: ["Heat", "Push", "Body", "Air", "Hang", "Space"],
     trimDb: -1.4,
     tight: 119,
     mids: 5,
@@ -147,7 +153,7 @@ export const presets = [
   tone("Heavy Rhythm", [88, 64, 58, 58, 35, 4], {
     cabinet: "stack",
     sag: 0.09,
-    labels: ["Distortion", "Boost", "Thickness", "Bite", "Sustain", "Room"],
+    labels: ["Crunch", "Punch", "Weight", "Bite", "Hang", "Room"],
     trimDb: 1.8,
     tight: 196,
     mids: -4,
@@ -174,7 +180,7 @@ export const presets = [
   tone("Gojira Rhythm", [86, 51, 66, 56, 26, 5], {
     cabinet: "v30",
     sag: 0.13,
-    labels: ["Roar", "Boost", "Mass", "Bite", "Sustain", "Room"],
+    labels: ["Roar", "Slam", "Mass", "Bite", "Sustain", "Room"],
     trimDb: -0.2,
     tight: 130,
     mids: -2,
@@ -199,11 +205,13 @@ export const presets = [
     attackDb: 4,
     gateDb: -56,
   }),
-  tone("Petrucci Lead", [76, 53, 61, 58, 78, 35], {
-    cabinet: "stack",
+  tone("Petrucci Lead", [72, 48, 55, 57, 77, 38], {
+    gateDb: -65,
+    echoStyle: "dual",
+    cabinet: "v30",
     sag: 0.12,
-    labels: ["Drive", "Boost", "Body", "Edge", "Sustain", "Delay"],
-    trimDb: -1.4,
+    labels: ["Heat", "Focus", "Body", "Edge", "Sing", "Trails"],
+    trimDb: -2.2,
     tight: 143,
     mids: 4,
     focus: 1270,
@@ -212,11 +220,14 @@ export const presets = [
     bias: 0.11,
     attackDb: -1,
   }),
-  tone("Gilmour Lead", [65, 35, 72, 46, 80, 55], {
+  tone("Gilmour Lead", [59, 26, 70, 44, 74, 55], {
+    gateDb: -65,
+    echoStyle: "tape",
+    fuzz: true,
     cabinet: "vintage",
     sag: 0.3,
     labels: ["Fuzz", "Push", "Warmth", "Shine", "Bloom", "Echo"],
-    trimDb: -1.8,
+    trimDb: -3.7,
     tight: 82,
     mids: -2,
     focus: 760,
