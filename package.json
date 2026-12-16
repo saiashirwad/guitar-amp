@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/inline.ts && npm run bench",
+    "build": "tsc && vite build && node scripts/inline.ts && npm run bench && npm run ear",
     "test": "node --test tests/*.test.ts",
     "render": "node scripts/render.ts",
     "lab": "node scripts/lab.ts",
@@ -12,7 +12,8 @@
     "publish:lab": "npm run lab && mkdir -p dist/lab && cp lab/index.html lab/metrics.json dist/lab/",
     "review": "node scripts/review.ts",
     "serve": "node server/index.ts",
-    "checkpoint": "node scripts/checkpoint.ts"
+    "checkpoint": "node scripts/checkpoint.ts",
+    "ear": "node scripts/build-ear.ts"
   },
   "devDependencies": {
     "@types/audioworklet": "^0.0.103",

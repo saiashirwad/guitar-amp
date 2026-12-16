@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hum to guitar</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="source">
+          <button id="mic">
+            <span class="dot"></span><span>Hum a phrase</span>
+          </button>
+          <button id="load">Open audio</button
+          ><input hidden type="file" accept="audio/*" id="file" />
+        </div>
+        <button id="demo">Blues lead <span>↺</span></button>
+      </header>
+      <section>
+        <div class="controls">
+          <button id="play" aria-label="Play">
+            <svg viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z" /></svg>
+          </button>
+          <div class="switch" aria-label="Sound" id="source">
+            <button aria-pressed="true">Original</button
+            ><button aria-pressed="false">Guitar</button>
+          </div>
+          <output id="time">0:00</output>
+          <button id="speed" aria-label="Playback speed">1×</button>
+        </div>
+        <div id="scroll">
+          <div id="score">
+            <canvas id="pitch"></canvas>
+            <div id="tab"></div>
+            <div id="head"></div>
+          </div>
+        </div>
+        <div id="labels" aria-hidden="true"></div>
+        <footer>
+          <label
+            >Hand position<input
+              id="hand"
+              aria-label="Preferred fret"
+              min="1"
+              max="20"
+              value="15"
+              type="range" /><output id="fret"></output
+          ></label>
+          <div id="octave">
+            <button aria-label="Octave down">−</button
+            ><span>Original octave</span
+            ><button aria-label="Octave up">+</button>
+          </div>
+        </footer>
+      </section>
+      <div class="ending">
+        <span>Last note</span>
+        <div class="switch" id="colors" aria-label="Harmony on last note">
+          <button aria-pressed="true">Bare</button><button>Home</button
+          ><button>Glow</button><button>Ache</button>
+        </div>
+        <button id="end">Play ending ↗</button>
+      </div>
+      <output id="shape" hidden></output>
+      <p id="message" role="status"></p>
+    </main>
+    <script type="module" src="./page.ts"></script>
+  </body>
+</html>
