@@ -27,3 +27,11 @@ Run `node --test tests/solo.test.ts`. With FFmpeg on PATH, the tests decode five
 A short drop in level followed by a burst of high-frequency energy can mark a softer pick on a ringing note. Solo mode uses that pattern alongside abrupt increases in level. Requiring a confident pitch match and a gap between attacks limits false triggers during vibrato.
 
 In the lab's six-pick alternating-dynamics fixture the level-only trigger detected three attacks. Adding the damping and treble check brought that to six and reduced the median detected attack delay from 16 to 10.7 ms on the lab's 256-sample reference grid. Frame-by-frame comparison showed identical pitch tracks across all fifteen lab fixtures, including nine recordings. The three additional attack flags occurred only on the repeated-pick fixture. This compares two detector versions and does not establish how many attacks were present in the unannotated recordings.
+
+## SIMD correlation
+
+The page compiles the embedded WebAssembly module asynchronously. Each solo tracker instantiates it with independent memory and writes the filtered waveform directly into that memory. The Rust kernel evaluates eight lags at a time using four pairs of 64-bit lanes. Within each lag, products are added in the same order as the JavaScript path. Hosts that block compilation, lack SIMD128 or reject module instantiation use the JavaScript implementation.
+
+Run `node scripts/correlator/benchmark.ts` with FFmpeg installed. This checks all synthetic and recorded lab frames first and then alternates five timed sweeps through the complete solo detector. On Node 26 in the development environment, the median time per 256-sample hop was 44.80 µs in JavaScript and 16.61 µs with SIMD (2.70× faster). All 17,378 hops in the 15 fixtures returned identical notes, velocities and attack flags. These measurements describe CPU work per call. The audio window, hop timing and interface latency are unchanged.
+
+To regenerate the embedded bytes, install Rust 1.93.1 with `rustup target add wasm32-unknown-unknown`, then run `scripts/correlator/build.sh` and `node --test tests/correlator.test.ts`. Normal builds do not need Rust.

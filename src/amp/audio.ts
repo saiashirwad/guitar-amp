@@ -1,8 +1,8 @@
-import processor from "./processor.ts?worker&url";
 import type { Tone } from "./presets.ts";
 
 import { MidiEngine } from "../midi/engine.ts";
 import { gain, type Guitar } from "../midi/touch.ts";
+import { createAmpNode } from "./node.ts";
 export class Rig {
   onPeak: (peak: number) => void = () => {};
   get connected() {
@@ -35,16 +35,14 @@ export class Rig {
   }
   async start() {
     const ctx = (this.context ??= new AudioContext({
-      latencyHint: "interactive",
+      latencyHint: 0,
     }));
     const resumed = ctx.resume();
-    this.ready ??= ctx.audioWorklet
-      .addModule(processor)
-      .then(() => {
-        this.amp = new AudioWorkletNode(ctx, "sustain", {
-          processorOptions: { tone: this.tone, dry: this.dry },
-          outputChannelCount: [1],
-        });
+    this.ready ??= createAmpNode(ctx, this.tone, this.dry)
+      .then((node) => {
+        this.amp = node;
+        this.setTone(this.tone);
+        this.setDry(this.dry);
         this.output = ctx.createGain();
         this.output.gain.value = this.volume;
         this.meter = ctx.createAnalyser();

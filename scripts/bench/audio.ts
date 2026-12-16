@@ -1,4 +1,4 @@
-import processor from "../../src/amp/processor.ts?worker&url";
+import { createAmpNode } from "../../src/amp/node.ts";
 import { presets } from "../../src/amp/presets.ts";
 import { instruments } from "../../src/midi/bank.ts";
 import { MidiEngine } from "../../src/midi/engine.ts";
@@ -69,9 +69,11 @@ function plucks(audio: AudioContext, keys: number[], gap: number) {
 }
 
 /** Synthetic input to first audible-level synth sample. Excludes device I/O. */
-export async function audioProbe(): Promise<Record<string, unknown>> {
+export async function audioProbe(
+  latencyHint: AudioContextLatencyCategory | number = 0,
+): Promise<Record<string, unknown>> {
   const audio = new AudioContext({
-    latencyHint: "interactive",
+    latencyHint,
     sampleRate: 48000,
   });
   const midi = new MidiEngine();
@@ -90,7 +92,9 @@ export async function audioProbe(): Promise<Record<string, unknown>> {
       timeout,
       Promise.all([
         audio.resume(),
-        audio.audioWorklet.addModule(processor),
+        createAmpNode(audio, presets[0], false).then((node) => {
+          amp = node;
+        }),
         audio.audioWorklet.addModule(
           "data:text/javascript;base64," + btoa(monitor),
         ),
@@ -104,10 +108,7 @@ export async function audioProbe(): Promise<Record<string, unknown>> {
       threshold = 0.001;
     source = audio.createBufferSource();
     source.buffer = plucks(audio, keys, gap);
-    amp = new AudioWorkletNode(audio, "sustain", {
-      processorOptions: { tone: presets[0], dry: false },
-      outputChannelCount: [1],
-    });
+    if (!amp) throw Error("Processor failed to load");
     const piano = instruments.indexOf("Electric Piano");
     if (piano < 0) throw Error("Electric Piano patch unavailable");
     const rendered = audio.createGain();
@@ -162,6 +163,7 @@ export async function audioProbe(): Promise<Record<string, unknown>> {
       ? (sorted[middle] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2
       : null;
     return {
+      latencyHint,
       rate,
       quantum,
       keys,

@@ -58,3 +58,37 @@ The pitch microbenchmark evaluates 571 normalized correlation coefficients, lags
 The cabinet test uses 384 taps from the app's V30 kernel and validates its outputs against streaming convolution. Even though GPU median for a short block fell slightly below the 2.67 ms audio quantum, its p95 exceeded that budget on this adapter. The app keeps convolution synchronous. For a future hardware run, check the tail alongside the median and report adapter identity. Avoid extrapolating this software result to GPUs with dedicated compute units.
 
 The graph probe plays a synthetic phrase at 48 kHz through the real worklet and Electric Piano with ambience off, recording threshold crossings at the graph input and instrument output. The output is muted. The Zo run found 16/16 onsets, median 17.7 ms. This measures processing and scheduling inside the graph. Interface capture, converter delay, speaker buffers, and physical round trip remain unmeasured. See [the probe](../scripts/bench/audio.ts) for the timing implementation.
+
+## Apple Metal hardware run
+
+The [Mac report](benchmarks/apple-metal-3.json) came from Chrome 159 with adapter `apple metal-3`. The tab was hidden for part of this run. Treat it as directional evidence. In particular the JS single frame took much longer per item than the JS batch, which could reflect scheduling or warm-up. Repeat in the foreground before making a hardware-specific default.
+
+| Workload | Fastest tested CPU median / p95 (ms) | Fastest tested GPU median / p95 (ms) |
+|---|---:|---:|
+| Single pitch frame | SIMD 0.025 / 0.029 | Reduction 0.300 / 0.400 |
+| 32 pitch frames | SIMD 0.700 / 0.800 | Reduction 0.400 / 0.700 |
+| 128-sample cabinet | JS 0.025 / 0.033 | 0.400 / 0.700 |
+| 16,384-sample cabinet | JS 3.800 / 4.000 | 0.400 / 0.500 |
+
+For individual events SIMD beat the faster shader by 12× and direct CPU filtering beat GPU filtering by 16×. WebGPU won both batches (1.75× and 9.5× respectively). At 48 kHz collecting 32 successive 256-sample hops would delay the earliest by about 165 ms. Large batches make sense for offline rendering or independent tracks. They are a poor choice for live guitar.
+
+All sixteen notes crossed the onset threshold and reached their intended pitch. The median graph onset was 16.05 ms, with the low E taking 25.46–28.13 ms and E5 taking 8.73–11.40 ms. The browser reported base latency of 10 ms and output latency of 28 ms. These are estimates with different boundaries. Direct recording of a loopback is needed for a reliable total. No claim about the Mac's input latency follows from this benchmark.
+
+The production optimization uses a smaller, double-precision [SIMD correlator](tracking.md#simd-correlation) validated against JS rather than substituting the benchmark's float32 shader. Speedup in the numerical kernel does not translate proportionally into faster note onset.
+
+## Buffer experiment
+
+[Version 2 on Zo](benchmarks/zo-buffers.json) runs the graph test twice, first requesting a zero-second latency hint and then requesting `interactive`. Both 48 kHz passes detected all 16 notes. The minimum hint produced a 14.73 ms graph median and a browser-reported 8 ms output estimate. Interactive produced 18.01 ms and 32 ms respectively. An initial 44.1 kHz check with hints of 0, 1 and 2.67 ms returned a 2.90 ms base and 8 ms output. Hints of 5 ms, 10 ms and interactive returned 10 ms base and 32 ms output. These are observations on this host. Browsers can choose different buffers, and smaller buffers leave less time for the audio graph on a busy machine. The Mac's version 1 report did not test the minimum hint.
+
+## Foreground confirmation on Apple Metal
+
+Use the [version 2 Mac results](benchmarks/apple-buffers.json) for the decision. No warnings were reported. Both passes identified 16 of 16 notes at 48 kHz with a 128-frame render quantum.
+
+| Requested buffer | Median graph onset | Maximum | Reported base | Reported output |
+|---|---:|---:|---:|---:|
+| Minimum | 15.385 ms | 25.46 ms | 0 ms | 23 ms |
+| Interactive | 16.06 ms | 28.04 ms | 10 ms | 26 ms |
+
+Minimum produced a smaller median and maximum here as well as on Zo. The difference in medians on the Mac was below a single render quantum. This single paired run does not determine the exact improvement. A reported zero base latency does not imply instantaneous playback. For the next round, compare wired interface headphones with the Mac's normal output, then measure a physical loopback. Keep the input, playback level and interface sample rate identical between passes.
+
+The foreground run confirmed SIMD as fastest for one pitch frame (0.025 ms vs 0.300 ms for the faster GPU path), and CPU filtering as fastest for 128 samples (0.029 ms vs 0.200 ms). WebGPU won both batch medians (0.4 vs 0.7 ms for 32 pitch windows and 0.6 vs 3.8 ms for 16,384 samples). The 32-window GPU and SIMD p95 values tied at 0.8 ms. The JS single-frame median changed from 0.733 to 0.113 ms between runs, demonstrating why the hidden-tab run should not be the baseline.

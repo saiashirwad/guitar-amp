@@ -26,12 +26,12 @@ export class Listener {
   private tracker: Tracker | SoloTracker;
   private focus?: Focus;
   private audible = false;
-  constructor(rate: number, mode: ListenMode) {
+  constructor(rate: number, mode: ListenMode, kernel?: WebAssembly.Module) {
     this.decimation = Math.max(1, Math.round(rate / 48000));
     const native = rate / this.decimation;
     const solo = mode === "solo";
     this.ring = new Float32Array(solo ? 4096 : 8192);
-    this.tracker = solo ? new SoloTracker(native) : new Tracker(native);
+    this.tracker = solo ? new SoloTracker(native, kernel) : new Tracker(native);
     if (!solo) this.focus = new Focus();
     this.until = this.stride = solo ? 256 : 512;
   }

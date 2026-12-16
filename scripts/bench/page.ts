@@ -54,7 +54,7 @@ run.onclick = async () => {
     warnings.textContent = errors.join("\n");
   };
   const report: Record<string, unknown> = {
-    version: 1,
+    version: 2,
     browser: navigator.userAgent,
     cores: navigator.hardwareConcurrency,
     rows,
@@ -67,22 +67,31 @@ run.onclick = async () => {
   };
   document.addEventListener("visibilitychange", change);
   try {
-    status.textContent = "1 / 3 · Measuring 16 guitar notes…";
-    try {
-      const onset = await audioProbe();
-      report.onset = onset;
-      info.textContent =
-        "Graph onset · " +
-        (onset.median === null
-          ? "no reading"
-          : Number(onset.median).toFixed(1) + " ms median") +
-        " · " +
-        onset.detected +
-        "/16 notes\n";
-    } catch (e) {
-      warn(e);
+    for (const hint of [0, "interactive"] as const) {
+      const name = hint === 0 ? "Minimum" : "Interactive";
+      status.textContent =
+        (hint === 0 ? "1" : "2") + " / 4 · " + name + " buffer · 16 notes…";
+      try {
+        const onset = await audioProbe(hint);
+        report[hint === 0 ? "onset" : "interactive"] = onset;
+        const display = (value: unknown, scale = 1) =>
+          typeof value === "number"
+            ? (value * scale).toFixed(1) + " ms"
+            : "unavailable";
+        info.textContent +=
+          name +
+          " · " +
+          onset.detected +
+          "/16 notes · median " +
+          display(onset.median) +
+          " · output " +
+          display(onset.output, 1000) +
+          "\n";
+      } catch (e) {
+        warn(e);
+      }
     }
-    status.textContent = "2 / 3 · Comparing pitch calculations…";
+    status.textContent = "3 / 4 · Comparing pitch calculations…";
     try {
       const adapter = await navigator.gpu?.requestAdapter({
         powerPreference: "high-performance",
@@ -107,7 +116,7 @@ run.onclick = async () => {
       warn(e);
     }
     await pitch(device, row, warn);
-    status.textContent = "3 / 3 · Comparing cabinet filters…";
+    status.textContent = "4 / 4 · Comparing cabinet filters…";
     for (const r of await fir(device)) row(r);
   } catch (e) {
     warn(e);

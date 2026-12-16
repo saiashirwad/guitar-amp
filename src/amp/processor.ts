@@ -11,6 +11,7 @@ class AmpProcessor extends AudioWorkletProcessor {
   inputGain = 1;
   gain = 1;
   gainTarget = 1;
+  private kernel?: WebAssembly.Module;
   private listener?: Listener;
   private epoch = 0;
   private idleAfter = 0;
@@ -19,7 +20,9 @@ class AmpProcessor extends AudioWorkletProcessor {
   private measured = 0;
   private listen({ mode, epoch }: Tracking) {
     this.epoch = epoch;
-    this.listener = mode ? new Listener(sampleRate, mode) : undefined;
+    this.listener = mode
+      ? new Listener(sampleRate, mode, this.kernel)
+      : undefined;
     // Finish the monitor fade before freeing cycles for MIDI.
     this.idleAfter = Math.round(0.035 * sampleRate);
   }
@@ -29,6 +32,7 @@ class AmpProcessor extends AudioWorkletProcessor {
   constructor(options: AudioWorkletNodeOptions) {
     super();
     const { tone, dry } = options.processorOptions;
+    this.kernel = options.processorOptions.kernel;
     this.active = amplifier(sampleRate, tone);
     this.dry = dry;
     this.mix = Number(dry);

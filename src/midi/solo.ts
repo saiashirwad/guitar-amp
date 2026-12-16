@@ -1,3 +1,4 @@
+import { createCorrelator } from "./correlator.ts";
 import type { Pitch } from "./tracker.ts";
 
 /**
@@ -7,8 +8,7 @@ import type { Pitch } from "./tracker.ts";
 export class SoloTracker {
   private readonly rate: number;
   private readonly stride: number;
-  private readonly wave = new Float64Array(2048);
-  private readonly score = new Float64Array(1024);
+  private readonly correlator;
   private readonly minimum: number;
   private readonly maximum: number;
   private readonly overlap: number;
@@ -23,7 +23,8 @@ export class SoloTracker {
   private sincePick = 0;
   private pickAge = Infinity;
 
-  constructor(sampleRate: number) {
+  constructor(sampleRate: number, module?: WebAssembly.Module) {
+    this.correlator = createCorrelator(module);
     this.stride = Math.max(1, Math.floor(sampleRate / 14500));
     this.rate = sampleRate / this.stride;
     this.minimum = Math.floor(this.rate / 1460);
@@ -37,6 +38,7 @@ export class SoloTracker {
   // Measure local spectral support without fitting a whole FFT. The recursive
   // oscillator avoids trigonometric functions in the per-sample loop.
   private power(hz: number, n: number) {
+    const { wave } = this.correlator;
     const step = (2 * Math.PI * hz) / this.rate;
     const c = Math.cos(step),
       s = Math.sin(step);
@@ -45,8 +47,8 @@ export class SoloTracker {
       re = 0,
       im = 0;
     for (let i = 0; i < n; i++) {
-      re += x * this.wave[i];
-      im += y * this.wave[i];
+      re += x * wave[i];
+      im += y * wave[i];
       const next = x * c - y * s;
       y = x * s + y * c;
       x = next;
@@ -87,7 +89,8 @@ export class SoloTracker {
   }
 
   private measure(samples: Float32Array) {
-    const { stride, wave, minimum, maximum, score, overlap, rate } = this;
+    const { stride, minimum, maximum, overlap, rate } = this;
+    const { wave, score, evaluate } = this.correlator;
     // Filter before decimation. Read backwards so the endpoint stays fixed;
     // warm up the filter outside of the compared section.
     let a = 0,
@@ -108,18 +111,9 @@ export class SoloTracker {
     // McLeod normalized square difference, with at least one full period
     // compared. The window grows with lag instead of making a treble string
     // wait for two complete periods of the lowest string.
+    evaluate(minimum - 1, maximum + 1, overlap);
     let maxScore = 0;
     for (let lag = minimum - 1; lag <= maximum + 1; lag++) {
-      const n = Math.max(overlap, lag);
-      let product = 0,
-        energy = 0;
-      for (let i = 0; i < n; i++) {
-        const x = wave[i],
-          y = wave[i + lag];
-        product += x * y;
-        energy += x * x + y * y;
-      }
-      score[lag] = (2 * product) / (energy + 1e-12);
       if (
         lag > minimum &&
         score[lag - 1] > score[lag] &&
