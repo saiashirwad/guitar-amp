@@ -222,6 +222,7 @@ async function read(data: ArrayBuffer, demo = false) {
     shift = choices.sort((a, b) => Math.abs(a) - Math.abs(b))[0];
     length = start.length / rate;
     notes = melody;
+    $<HTMLAnchorElement>("find").href = "/harmony/#note=" + notes.at(-1)!.key;
     clip = start;
     hand.value = String(
       Math.min(

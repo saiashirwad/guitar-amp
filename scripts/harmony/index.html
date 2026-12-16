@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Find a chord by ear</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="source">
+          <button id="hum">
+            <i data-lucide="mic"></i><span>Hum a note</span>
+          </button>
+          <div class="pitch">
+            <button aria-label="Lower note" id="lower">−</button
+            ><button id="note" aria-label="Play fixed note">
+              <i data-lucide="audio-lines"></i></button
+            ><button aria-label="Raise note" id="raise">+</button>
+          </div>
+        </div>
+        <div class="mode">
+          <div class="switch" aria-label="Hold this note" role="group">
+            <button id="top" aria-pressed="true">Top note</button
+            ><button id="bass" aria-pressed="false">Bass</button>
+          </div>
+          <button id="reveal" aria-pressed="false">
+            <i data-lucide="eye"></i><span>Show chords</span>
+          </button>
+        </div>
+      </header>
+      <section class="screen">
+        <div id="duo">
+          <div class="choice">
+            <button class="pad" aria-label="Play A">
+              <span class="letter">A</span
+              ><span class="play"><i data-lucide="play"></i></span>
+              <span class="drawing"></span><span class="caption"></span>
+            </button>
+            <div class="actions">
+              <button class="closer">Closer to A</button
+              ><button class="add"><i data-lucide="plus"></i>Add A</button>
+            </div>
+          </div>
+          <div class="choice">
+            <button class="pad" aria-label="Play B">
+              <span class="letter">B</span
+              ><span class="play"><i data-lucide="play"></i></span>
+              <span class="drawing"></span><span class="caption"></span>
+            </button>
+            <div class="actions">
+              <button class="closer">Closer to B</button
+              ><button class="add"><i data-lucide="plus"></i>Add B</button>
+            </div>
+          </div>
+        </div>
+        <div class="compare">
+          <button id="undo" disabled><i data-lucide="undo-2"></i>Back</button>
+          <button id="both">
+            <i data-lucide="play"></i><span>Play both</span>
+          </button>
+          <button id="neither">Neither<i data-lucide="shuffle"></i></button>
+        </div>
+      </section>
+      <footer>
+        <div class="transport">
+          <button id="loop" aria-pressed="false">
+            <i data-lucide="repeat"></i><span>Loop</span>
+          </button>
+          <button
+            id="context"
+            aria-pressed="true"
+            title="Play the last saved chord before each choice"
+          >
+            <i data-lucide="step-forward"></i>Lead-in
+          </button>
+          <label
+            ><input
+              type="range"
+              id="tempo"
+              min="50"
+              max="150"
+              value="80"
+              aria-label="Loop tempo"
+            /><output id="bpm">80 bpm</output></label
+          >
+        </div>
+        <div id="slots"></div>
+      </footer>
+      <div id="status" role="status"></div>
+    </main>
+    <script type="module" src="./page.ts"></script>
+  </body>
+</html>
