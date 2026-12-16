@@ -1,5 +1,7 @@
 # Guitar amp
 
+[Research archive and reproducible comparisons](docs/README.md)
+
 Open the built `dist/index.html` directly in Chrome, or run `npm ci && npm run dev` with Node 26. Use localhost or HTTPS for live input. The app processes audio locally.
 
 Use **Dry** to hear the unprocessed input and **Amp** to return to the selected tone during demo playback or live monitoring. The demo uses the original level for Dry and a 0.35 input trim for the amp. Both share the master volume.

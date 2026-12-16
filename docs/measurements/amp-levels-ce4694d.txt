@@ -1,0 +1,14 @@
+Guthrie Govan Lead -18.5 dBFS RMS 0.349 peak
+Eric Johnson Lead -18.4 dBFS RMS 0.353 peak
+Mateus Asato Clean -18.5 dBFS RMS 0.596 peak
+Tosin Abasi Thump -18.5 dBFS RMS 0.706 peak
+Allan Holdsworth Lead -18.5 dBFS RMS 0.356 peak
+Glass Clean -18.5 dBFS RMS 0.765 peak
+Blues Breakup -18.5 dBFS RMS 0.417 peak
+Velvet Jazz -18.5 dBFS RMS 0.764 peak
+Heavy Rhythm -18.5 dBFS RMS 0.301 peak
+Hetfield Thrash -18.5 dBFS RMS 0.571 peak
+Gojira Rhythm -18.5 dBFS RMS 0.463 peak
+Modern Djent -18.5 dBFS RMS 0.526 peak
+Petrucci Lead -18.5 dBFS RMS 0.428 peak
+Gilmour Lead -18.6 dBFS RMS 0.362 peak
