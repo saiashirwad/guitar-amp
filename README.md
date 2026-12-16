@@ -1,5 +1,7 @@
 # Guitar amp
 
+[Version history, evidence and recovery instructions](docs/versions.md)
+
 [Research archive and reproducible comparisons](docs/README.md)
 
 Open the built `dist/index.html` directly in Chrome, or run `npm ci && npm run dev` with Node 26. Use localhost or HTTPS for live input. The app processes audio locally. Optional session recording uploads the selected input to the paired Zo server.

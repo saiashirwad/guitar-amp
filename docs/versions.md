@@ -1,0 +1,39 @@
+# Research history
+
+Each commit link resolves to the full SHA. Tags below use the `research/` prefix. A measurement can be archived later than the code it describes. The first browser reports did not record a build SHA. Their version identifies a compatible harness, and the linked archive commits establish when the files entered Git. Compare buffer hints within a v2 run because v1 also used an earlier detector.
+
+| Commit | Tag suffix | What changed and where to check it |
+|---|---|---|
+| [`b4b8fde`](https://github.com/saiashirwad/guitar-amp/commit/b4b8fde99b801557674c75752f47e4d086bd5056) | — | Initial README and icon. No playable build. |
+| [`e8523f6`](https://github.com/saiashirwad/guitar-amp/commit/e8523f6c9ad7d7a189862a05233c8c89b6ceb817) | first-rig | First playable amp, instruments, tracking, lab and [Solo notes](tracking.md). |
+| [`af73160`](https://github.com/saiashirwad/guitar-amp/commit/af731600e2939b31d0e3014a92205d283ff027e3) | v30 | [Measured speaker response](../scripts/ir/README.md) for heavy sounds. |
+| [`1349d7c`](https://github.com/saiashirwad/guitar-amp/commit/1349d7ce740b9b0556da9f6779475e71dc734a46) | benchmark-v1 | First [Zo browser report](benchmarks/zo-swiftshader.json), interactive buffer only. |
+| [`9c2329a`](https://github.com/saiashirwad/guitar-amp/commit/9c2329a0509039979827681694c3e7b9ced5dd3e) | simd | SIMD in Solo, minimum buffer and benchmark v2. [Mac](benchmarks/apple-buffers.json) and [Zo](benchmarks/zo-buffers.json) comparisons. Also archives the [interrupted Mac v1 run](benchmarks/apple-metal-3.json). |
+| [`ce4694d`](https://github.com/saiashirwad/guitar-amp/commit/ce4694dac96c7bb275f5aadad37ccf1c236893dd) | lead-baseline | [Lead voicings](tones.md), [palm mutes](riffs.md) and reference sound for the next three entries. |
+| [`f9fad4b`](https://github.com/saiashirwad/guitar-amp/commit/f9fad4bc3349466f23818fdce97ef18aaa1d054b) | — | Archives the [tracking](measurements/tracking-ce4694d.json) and [loudness](measurements/amp-levels-ce4694d.txt) results for ce4694d. |
+| [`42d9fd6`](https://github.com/saiashirwad/guitar-amp/commit/42d9fd6f80325141ebb1c5ef5d8af6c4a665f9a9) | — | Archives the [Home benchmark](benchmarks/home-buffers.json). Last commit before the session backend. |
+| [`c915804`](https://github.com/saiashirwad/guitar-amp/commit/c915804362cfd718986946990e20b8f748a1d24f) | sessions | [Session capture, replay and calibration](sessions.md). [Isolated rebuild](measurements/c915804362cf-1797410931650.json) passed 46 tests. Every saved lab metric and all 14 amp level lines matched ce4694d exactly. |
+| [`6afd22e`](https://github.com/saiashirwad/guitar-amp/commit/6afd22ecea2594dc4688d63a830050a14755b5df) | — | First build with source revisions in browser reports and private take metadata. Adds the isolated checkpoint command. |
+
+## Recover a version
+
+Use a separate directory to keep the live Zo process and any work in progress intact. This example restores the first session-capable version. Replace the tag with any commit from the table.
+
+```sh
+git clone https://github.com/saiashirwad/guitar-amp.git guitar-review
+cd guitar-review
+git switch --detach research/sessions
+npm ci
+npm test
+npm run build
+```
+
+For the amp alone, run `npm run dev`. To try the backend in that copy, use `PORT=18767 SITE_ORIGIN=http://127.0.0.1:18767 SESSION_DIR="$(mktemp -d)" node server/index.ts` with an unused port. Earlier versions have no session server. Never point an older build at the live recording directory. Git restores source and tracked fixtures. It does not restore private takes, browser profiles, external services or audio hardware.
+
+## Record the next experiment
+
+1. Commit the code and regression tests. From a checkout with the checkpoint tool, run `npm run checkpoint -- <trusted-commit-or-tag>`. An omitted target means HEAD. Uncommitted changes are excluded. Use Node 26, npm, tar and FFmpeg.
+2. The command extracts that commit to temporary storage, installs locked dependencies, builds, runs every test, analyzes the lab and renders all tones. It writes a fresh JSON file in [measurements](measurements/) only after success. It records the full commit, tree, lockfile hash, tools, test counts and results. It leaves the deployed app untouched. Only run trusted code since the build runs under the current account.
+3. Compare the same fixtures, scorer and sample rate. Document the hypothesis, alternatives tried, changes in both directions and remaining uncertainty. Link both result files and the tested SHA here in a follow-up commit. Keep old reports intact.
+4. Save browser exports separately under [benchmarks](benchmarks/). Preserve warnings. A revision ending in `-dirty` indicates local changes. Repeat on a clean build before treating it as a release baseline. Keep personal recordings, raw session logs, credentials and device labels out of public commits.
+5. Push the code and evidence to main. For a useful recovery point, create an annotated tag on the tested code SHA and push that individual tag. Never move an existing research tag.

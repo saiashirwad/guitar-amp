@@ -3,3 +3,9 @@ dist/
 renders/
 /lab/
 .check/
+
+# Private recorder data if a local SESSION_DIR is inside the checkout
+pairing-code
+**/sessions/*/input.f32
+**/sessions/*/meta.json
+**/sessions/*/finish.json

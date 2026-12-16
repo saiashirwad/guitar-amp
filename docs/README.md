@@ -1,5 +1,7 @@
 # Guitar audio research
 
+[Version history, evidence and recovery instructions](versions.md)
+
 [Live amp](https://sustain-texoport.zocomputer.io/) · [MIDI instruments](https://sustain-texoport.zocomputer.io/#midi) · [Metal comparison](https://sustain-texoport.zocomputer.io/#metal) · [Listening lab](https://sustain-texoport.zocomputer.io/lab/) · [Hardware benchmark](https://sustain-texoport.zocomputer.io/bench/)
 
 ## Decisions and evidence
@@ -13,11 +15,13 @@
 | How can I check a suspected misfire? | Compare captured MIDI with a replay of the dry signal and inspect marked passages. | [Session review and limitations](sessions.md) |
 | Which test material? | Real guitar for listening and note landmarks. Synthetic plucks for known pitches, timing and expression. | [Guitar recordings](riffs.md), [bowed samples](strings.md), [synthetic generator](../scripts/lab/fixtures.ts) |
 
-## Baseline at ce4694d
+## Browser measurements
 
 The [Mac foreground run](benchmarks/apple-buffers.json) is the primary browser baseline. All 16 synthetic input notes were pitch-confirmed with both buffer settings. The minimum hint produced a median 15.385 ms processing delay, a 25.46 ms maximum and a separate 23 ms output estimate. This does not measure physical guitar-to-headphone latency. The player supplied this Chrome 159 run.
 
 A later [Home run](benchmarks/home-buffers.json) on Chrome 152 confirmed all 16 pitches in both passes. The minimum hint yielded a 14.73 ms median and an 8 ms output estimate. Both runs favored CPU processing for live blocks and WebGPU for the larger batches. See the [Home comparison](webgpu-research.md#home-on-apple-metal).
+
+## Audio baseline at ce4694d
 
 The [tracking snapshot](measurements/tracking-ce4694d.json) uses scored synthetic phrases at 48 kHz. Matched Solo frames had median errors of 2.88 cents on the bend and 4.66 cents on vibrato. Solo recovered six of six alternating soft and hard picks. The Poly path recovered one of six repeated attacks and three of five attacks in the A-major strum. The strong-note filter prioritizes avoiding stray harmonics, at the cost of some overlapping octave notes. Poly is the most useful target for another round of work.
 

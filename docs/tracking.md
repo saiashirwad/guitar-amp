@@ -6,6 +6,8 @@ The detector consumes 2,048 samples of rolling, unprocessed audio every 256 samp
 
 ## Measurements
 
+The original onset sweep and SIMD speed comparison below survive as summaries only. The [version history](versions.md) links the later machine-readable runs. The historical 10.7 ms repeated-pick result used a reference grid. Use **15.17 ms** for comparisons with the [ce4694d snapshot](measurements/tracking-ce4694d.json), which measures delay from the exact synthetic onset sample. Both counted six of six Solo picks.
+
 These are **detector-only** timings measured from the first synthetic signal sample to the first reported note. Interface buffers, browser scheduling, synthesis and playback contribute additional delay. An abrupt, nearly periodic synthetic pluck is easier to recognize than a muted or noisy attack.
 
 | Note | 44.1 kHz mean / worst (ms) | 48 kHz mean / worst (ms) |
