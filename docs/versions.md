@@ -16,6 +16,8 @@ Each commit link resolves to the full SHA. Tags below use the `research/` prefix
 | [`6afd22e`](https://github.com/saiashirwad/guitar-amp/commit/6afd22ecea2594dc4688d63a830050a14755b5df) | — | First build with source revisions in browser reports and private take metadata. Adds the isolated checkpoint command. |
 | [`e38b4e6`](https://github.com/saiashirwad/guitar-amp/commit/e38b4e639ec4e905b31ae2aac13646b708d2207a) | — | Archives the c915804 rebuild and indexes the earlier experiments. |
 | [`17346c1`](https://github.com/saiashirwad/guitar-amp/commit/17346c1dca132f19f07c6a5ed8f78bdecb9a607d) | poly-picks | [Six of six repeated picks](poly-picks.md) in Poly. [Zo rebuild](measurements/17346c1dca13-1797411043477.json) passed 47 tests. Amp levels unchanged. |
+| [`d429f3d`](https://github.com/saiashirwad/guitar-amp/commit/d429f3da5d304442b381c26cb2afe97e890b1110) | — | Archives Poly findings and the timing sweep. Last revision before the ear experiment. |
+| [`60f037e`](https://github.com/saiashirwad/guitar-amp/commit/60f037e49c6e940d1e3b915f760a3c2709d2c168) | ear | [Hum to guitar and change the ending](ear.md). [Zo rebuild](measurements/60f037e49c6e-1797413338063.json) passed 51 tests and matched every earlier tracking metric and amp level from 17346c1. |
 
 ## Recover a version
 
