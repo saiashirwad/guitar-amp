@@ -104,6 +104,15 @@ export class LiveFrets {
         position: null,
       };
     });
+    // Chord voices can pass confirmation a few hops apart. A fit made
+    // while only the first voice was confirmed may already contain the
+    // other strings' partials. Keep older, isolated arpeggio fits intact.
+    if (picked && this.active.length > 1) {
+      for (const note of this.active) {
+        if (note.stiffness && frame - note.start < 0.08 * this.rate)
+          note.stiffness = undefined;
+      }
+    }
     // Lifting another finger doesn't move a held note to an easier fret.
     if (
       picked ||

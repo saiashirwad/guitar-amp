@@ -152,3 +152,30 @@ test("All open fourths pitches reach both listeners at device sample rates", () 
       }
     }
 });
+
+test("Only an isolated pick can anchor a later arpeggio to the calibrated string", () => {
+  const setup = {
+    ...fourths(),
+    stiffness: [0.0007, 0.0004, 0.0003, 0.00017, 0.00007, 0.000021],
+  };
+  const pitch = (midi: number) => ({ midi, velocity: 0.6 });
+  for (const delay of [48, 150]) {
+    const board = new LiveFrets(setup, 48000);
+    const pick = board.update([pitch(65)], 1024)!;
+    // A fit pointing to the C string at fret five can be contaminated by
+    // partials from a strum that has yet to confirm all three notes.
+    board.refine({
+      id: pick.id,
+      frame: 1024,
+      stiffness: setup.stiffness[4] * 2 ** (5 / 6),
+    });
+    assert.equal(board.current.notes[0].position?.best.string, 2);
+    board.update([65, 60, 55].map(pitch), 1024 + delay * 48);
+    const placement = board.current.notes[0].position!;
+    assert.equal(placement.confident, delay === 150);
+    assert.deepEqual(
+      placement.best,
+      delay === 150 ? { string: 2, fret: 5 } : { string: 1, fret: 0 },
+    );
+  }
+});
