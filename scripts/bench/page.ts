@@ -1,3 +1,4 @@
+import { stretchBench } from "./stretch.ts";
 import { audioProbe } from "./audio.ts";
 import { fir } from "./fir.ts";
 import { pitch, type Row } from "./pitch.ts";
@@ -54,7 +55,7 @@ run.onclick = async () => {
     warnings.textContent = errors.join("\n");
   };
   const report: Record<string, unknown> = {
-    version: 2,
+    version: 3,
     revision: import.meta.env.VITE_SOURCE_REVISION ?? "unknown",
     browser: navigator.userAgent,
     cores: navigator.hardwareConcurrency,
@@ -71,7 +72,7 @@ run.onclick = async () => {
     for (const hint of [0, "interactive"] as const) {
       const name = hint === 0 ? "Minimum" : "Interactive";
       status.textContent =
-        (hint === 0 ? "1" : "2") + " / 4 · " + name + " buffer · 16 notes…";
+        (hint === 0 ? "1" : "2") + " / 5 · " + name + " buffer · 16 notes…";
       try {
         const onset = await audioProbe(hint);
         report[hint === 0 ? "onset" : "interactive"] = onset;
@@ -92,7 +93,7 @@ run.onclick = async () => {
         warn(e);
       }
     }
-    status.textContent = "3 / 4 · Comparing pitch calculations…";
+    status.textContent = "3 / 5 · Comparing pitch calculations…";
     try {
       const adapter = await navigator.gpu?.requestAdapter({
         powerPreference: "high-performance",
@@ -117,7 +118,9 @@ run.onclick = async () => {
       warn(e);
     }
     await pitch(device, row, warn);
-    status.textContent = "4 / 4 · Comparing cabinet filters…";
+    status.textContent = "4 / 5 · Comparing string analysis…";
+    report.stretch = await stretchBench(device, row, warn);
+    status.textContent = "5 / 5 · Comparing cabinet filters…";
     for (const r of await fir(device)) row(r);
   } catch (e) {
     warn(e);
