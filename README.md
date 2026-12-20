@@ -22,9 +22,11 @@ Open **Sessions**, pair using the private code from `node server/index.ts pair` 
 
 Open [MIDI mode](https://sustain-texoport.zocomputer.io/#midi) or select **MIDI** beside Dry and Amp. Use the arrows or the instrument name to change sounds. Try the keyboard, connect a guitar or choose one of the [example clips](docs/riffs.md). Serve the built directory over HTTP to use the additional clips. The original demo and [bowed strings](docs/strings.md) are embedded.
 
-- **Solo** follows one dominant pitch and suppresses brief jumps. Click it to switch to **Poly** for sustained chords. The tracker estimates up to six simultaneous pitches from one mono input. Distortion, overlapping octaves, string noise and very fast changes can cause errors. Use a clean direct signal when possible.
+- **Solo** follows one dominant pitch and suppresses brief jumps. Click it to switch to **Poly** for sustained chords. The tracker estimates up to one pitch per string from a mono input, with six to eight strings. Distortion, overlapping octaves, string noise and very fast changes can cause errors. Use a clean direct signal when possible.
+- **Frets** shows the incoming notes on the neck. **Tab** lets you inspect the last 64 columns. **Keys** shows the playable keyboard. Solid dots mark confident positions, outlines show possible fingerings and amber notes are additional chord estimates that only appear in the transcription.
+- Select **Standard** above the neck to change tuning, capo, fret count and pickup. For better string identification, connect a clean guitar, choose **Learn strings**, mute briefly, pick each indicated open string and **Save**. Use a separate profile for each guitar, tuning and pickup. [Instructions and accuracy checks](docs/live-frets.md).
 - **Snap** rounds notes to semitones. **Bend** centers the attack and follows subsequent bends. **Exact** uses the fractional pitch estimate. The plus and minus keys shift the instrument by up to two octaves. Press the semitone value to reset. These controls change the instrument, leaving the guitar input untouched.
-- **MIDI out** optionally sends notes to a browser-visible port on channels 1–6 with independent pitch bends. Configure a ±2 semitone range on the receiver. Mute the internal playback if you only want the external instrument.
+- **MIDI out** optionally sends notes to a browser-visible port on channels 1–8 with independent pitch bends. Configure a ±2 semitone range on the receiver. Mute the internal playback if you only want the external instrument.
 - Solo checks the latest input every 256 samples. Poly uses a 4,096-sample window at 512-sample steps. Both run in the AudioWorklet. Note confirmation trades some response time for fewer stray triggers. Keep the tab in the foreground. Run `npm test` with FFmpeg installed to include all recording checks.
 
 ## Developing tones
@@ -40,6 +42,6 @@ Open [MIDI mode](https://sustain-texoport.zocomputer.io/#midi) or select **MIDI*
 
 ## Research and listening tools
 
-- [Browser benchmark](https://sustain-texoport.zocomputer.io/bench/) compares two audio buffers, JavaScript, workers, scalar and SIMD WebAssembly, and two WebGPU pitch shaders. [Results and methodology](docs/webgpu-research.md) include the Apple Metal hardware run and a software-rendered comparison.
+- [Browser benchmark](https://sustain-texoport.zocomputer.io/bench/) compares two audio buffers, JavaScript, workers, scalar and SIMD WebAssembly, two WebGPU pitch shaders and [TypeGPU string identification](docs/typegpu.md). [Results and methodology](docs/webgpu-research.md) include the Apple Metal hardware run and a software-rendered comparison.
 - `npm run lab` with FFmpeg generates a self-contained `lab/index.html` and `lab/metrics.json`. Open it directly to hear recorded and synthetic guitar, switch between amps, and inspect spectra, waveforms, timing and pitch. `npm run build` serves the benchmark under `dist/bench/` and builds the amp. Use `npm run publish:lab` after building to include the lab under `dist/lab/`.
 - [Solo tracking notes](docs/tracking.md) cover pick detection, vibrato, benchmark conditions and how to regenerate the SIMD kernel. Set an audio interface to clean direct output for testing.

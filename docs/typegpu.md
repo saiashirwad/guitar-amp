@@ -33,3 +33,7 @@ Headless Chromium 156 on four virtual cores with Google SwiftShader, measured du
 The largest raw score difference was 0.00000124 or less. Disabling WebGPU returned both CPU rows and the expected adapter warning. The software adapter uses the CPU to emulate GPU work. These timings cannot predict performance on Apple Metal or a discrete graphics card.
 
 Run [the benchmark](https://sustain-texoport.zocomputer.io/bench/) in the foreground and save the JSON. For local builds use `npm run bench` and serve the resulting `dist/bench/` over localhost or HTTPS. Repeat on the target machine. Only consider live offload if the validated spectrum-plus-grid result improves median and p95 including readback, and the audio graph stays on time under load.
+
+## Release retest
+
+On [4226ce4](benchmarks/zo-frets-typegpu.json) the validated spectrum plus grid took 1.3 ms median and 1.4 ms p95 in JavaScript, and 6.1 ms median and 6.7 ms p95 in TypeGPU on SwiftShader. All 16 synthetic attacks were pitch-confirmed for each audio buffer. [With no GPU adapter](benchmarks/zo-frets-cpu.json), CPU analysis and both audio passes completed as well.

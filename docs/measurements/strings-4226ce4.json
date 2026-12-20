@@ -1,0 +1,428 @@
+{
+  "node": "v26.15.1",
+  "rate": 48000,
+  "simd": true,
+  "checkpointMs": 80,
+  "results": [
+    {
+      "pickup": "Neck",
+      "frets": 19,
+      "offset": 0,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 103,
+      "confident": 45,
+      "confidentExact": 45,
+      "firstCorrectMs": {
+        "n": 106,
+        "p50": 40.792,
+        "p95": 50.042
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 0,
+        "p95": 0.083
+      }
+    },
+    {
+      "pickup": "Neck",
+      "frets": 22,
+      "offset": 0,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 101,
+      "confident": 41,
+      "confidentExact": 41,
+      "firstCorrectMs": {
+        "n": 104,
+        "p50": 40.792,
+        "p95": 50.042
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 0,
+        "p95": 0.083
+      }
+    },
+    {
+      "pickup": "Neck",
+      "frets": 22,
+      "offset": 128,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 101,
+      "confident": 41,
+      "confidentExact": 41,
+      "firstCorrectMs": {
+        "n": 104,
+        "p50": 46.354,
+        "p95": 49.771
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 0,
+        "p95": 0.063
+      }
+    },
+    {
+      "pickup": "Neck",
+      "frets": 22,
+      "offset": 257,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 101,
+      "confident": 41,
+      "confidentExact": 41,
+      "firstCorrectMs": {
+        "n": 104,
+        "p50": 43.667,
+        "p95": 47.083
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 0,
+        "p95": 0.125
+      }
+    },
+    {
+      "pickup": "Neck",
+      "frets": 22,
+      "offset": 0,
+      "noise": true,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 101,
+      "confident": 40,
+      "confidentExact": 40,
+      "firstCorrectMs": {
+        "n": 104,
+        "p50": 40.771,
+        "p95": 50.042
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 0.021,
+        "p95": 1.375
+      }
+    },
+    {
+      "pickup": "Bridge",
+      "frets": 19,
+      "offset": 0,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 110,
+      "confident": 76,
+      "confidentExact": 76,
+      "firstCorrectMs": {
+        "n": 110,
+        "p50": 40.875,
+        "p95": 50.146
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 0,
+        "p95": 0.021
+      }
+    },
+    {
+      "pickup": "Bridge",
+      "frets": 22,
+      "offset": 0,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 109,
+      "confident": 71,
+      "confidentExact": 71,
+      "firstCorrectMs": {
+        "n": 109,
+        "p50": 40.875,
+        "p95": 50.146
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 0,
+        "p95": 0.021
+      }
+    },
+    {
+      "pickup": "Bridge",
+      "frets": 22,
+      "offset": 128,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 112,
+      "exact": 108,
+      "confident": 70,
+      "confidentExact": 70,
+      "firstCorrectMs": {
+        "n": 108,
+        "p50": 47.063,
+        "p95": 50.042
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 0,
+        "p95": 0.021
+      }
+    },
+    {
+      "pickup": "Bridge",
+      "frets": 22,
+      "offset": 257,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 109,
+      "confident": 71,
+      "confidentExact": 71,
+      "firstCorrectMs": {
+        "n": 109,
+        "p50": 44.208,
+        "p95": 47.354
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 0,
+        "p95": 0.063
+      }
+    },
+    {
+      "pickup": "Bridge",
+      "frets": 22,
+      "offset": 0,
+      "noise": true,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 109,
+      "confident": 70,
+      "confidentExact": 70,
+      "firstCorrectMs": {
+        "n": 109,
+        "p50": 40.792,
+        "p95": 50.146
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 0.021,
+        "p95": 0.542
+      }
+    },
+    {
+      "pickup": "P1",
+      "frets": 19,
+      "offset": 0,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 114,
+      "exact": 90,
+      "confident": 56,
+      "confidentExact": 56,
+      "firstCorrectMs": {
+        "n": 90,
+        "p50": 37.667,
+        "p95": 48.333
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 2.083,
+        "p95": 5
+      }
+    },
+    {
+      "pickup": "P1",
+      "frets": 22,
+      "offset": 0,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 114,
+      "exact": 90,
+      "confident": 50,
+      "confidentExact": 50,
+      "firstCorrectMs": {
+        "n": 90,
+        "p50": 37.667,
+        "p95": 48.333
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 2.083,
+        "p95": 5
+      }
+    },
+    {
+      "pickup": "P1",
+      "frets": 22,
+      "offset": 128,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 114,
+      "exact": 90,
+      "confident": 50,
+      "confidentExact": 50,
+      "firstCorrectMs": {
+        "n": 90,
+        "p50": 35,
+        "p95": 45.667
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 2.042,
+        "p95": 5
+      }
+    },
+    {
+      "pickup": "P1",
+      "frets": 22,
+      "offset": 257,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 114,
+      "exact": 90,
+      "confident": 50,
+      "confidentExact": 50,
+      "firstCorrectMs": {
+        "n": 90,
+        "p50": 42.979,
+        "p95": 42.979
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 2.042,
+        "p95": 5
+      }
+    },
+    {
+      "pickup": "P1",
+      "frets": 22,
+      "offset": 0,
+      "noise": true,
+      "n": 114,
+      "exactPitch": 114,
+      "exact": 84,
+      "confident": 42,
+      "confidentExact": 41,
+      "firstCorrectMs": {
+        "n": 84,
+        "p50": 37.667,
+        "p95": 48.333
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 1.875,
+        "p95": 4.958
+      }
+    },
+    {
+      "pickup": "P2",
+      "frets": 19,
+      "offset": 0,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 99,
+      "confident": 71,
+      "confidentExact": 71,
+      "firstCorrectMs": {
+        "n": 100,
+        "p50": 37.667,
+        "p95": 48.333
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 5,
+        "p95": 5
+      }
+    },
+    {
+      "pickup": "P2",
+      "frets": 22,
+      "offset": 0,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 98,
+      "confident": 68,
+      "confidentExact": 68,
+      "firstCorrectMs": {
+        "n": 99,
+        "p50": 37.667,
+        "p95": 48.333
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 5,
+        "p95": 5
+      }
+    },
+    {
+      "pickup": "P2",
+      "frets": 22,
+      "offset": 128,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 114,
+      "exact": 98,
+      "confident": 68,
+      "confidentExact": 68,
+      "firstCorrectMs": {
+        "n": 99,
+        "p50": 35,
+        "p95": 45.667
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 5,
+        "p95": 5
+      }
+    },
+    {
+      "pickup": "P2",
+      "frets": 22,
+      "offset": 257,
+      "noise": false,
+      "n": 114,
+      "exactPitch": 113,
+      "exact": 98,
+      "confident": 68,
+      "confidentExact": 68,
+      "firstCorrectMs": {
+        "n": 99,
+        "p50": 42.979,
+        "p95": 42.979
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 5,
+        "p95": 5
+      }
+    },
+    {
+      "pickup": "P2",
+      "frets": 22,
+      "offset": 0,
+      "noise": true,
+      "n": 114,
+      "exactPitch": 114,
+      "exact": 48,
+      "confident": 13,
+      "confidentExact": 13,
+      "firstCorrectMs": {
+        "n": 48,
+        "p50": 27,
+        "p95": 48.333
+      },
+      "onsetErrorMs": {
+        "n": 114,
+        "p50": 2.708,
+        "p95": 5
+      }
+    }
+  ]
+}

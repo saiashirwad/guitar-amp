@@ -1,0 +1,304 @@
+{
+  "adapter": "google swiftshader (software)",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+  "cores": 4,
+  "errors": [],
+  "interactive": {
+    "base": 0.010020833333333331,
+    "detected": 16,
+    "keys": [
+      40,
+      45,
+      50,
+      55,
+      59,
+      64,
+      69,
+      76,
+      40,
+      45,
+      50,
+      55,
+      59,
+      64,
+      69,
+      76
+    ],
+    "latencyHint": "interactive",
+    "max": 30.71,
+    "median": 17.68,
+    "output": 0.032,
+    "pitchConfirmed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "quantum": 128,
+    "rate": 48000,
+    "threshold": 0.001,
+    "times": [
+      30.71,
+      20.69,
+      21.35,
+      19.42,
+      14.73,
+      15.35,
+      16.02,
+      16.67,
+      28.13,
+      28.63,
+      18.69,
+      21.98,
+      12.06,
+      12.73,
+      13.38,
+      14
+    ],
+    "units": "Graph onset in ms. AudioContext base and output latency in seconds, excluded from graph onset."
+  },
+  "onset": {
+    "base": 0.0026666666666666666,
+    "detected": 16,
+    "keys": [
+      40,
+      45,
+      50,
+      55,
+      59,
+      64,
+      69,
+      76,
+      40,
+      45,
+      50,
+      55,
+      59,
+      64,
+      69,
+      76
+    ],
+    "latencyHint": 0,
+    "max": 25.46,
+    "median": 14.73,
+    "output": 0.008,
+    "pitchConfirmed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "quantum": 128,
+    "rate": 48000,
+    "threshold": 0.001,
+    "times": [
+      25.46,
+      20.75,
+      16.08,
+      16.75,
+      12.06,
+      12.69,
+      13.38,
+      8.73,
+      25.46,
+      20.75,
+      16.08,
+      16.75,
+      12.06,
+      12.73,
+      13.38,
+      8.73
+    ],
+    "units": "Graph onset in ms. AudioContext base and output latency in seconds, excluded from graph onset."
+  },
+  "revision": "4226ce4e4f55057458bcafd49ead4446eaca67f9",
+  "rows": [
+    {
+      "error": 0,
+      "median": 0.11250000012417634,
+      "method": "JavaScript",
+      "p95": 0.11666666716337204,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 1.8477439880371096e-6,
+      "median": 0.08333333333333333,
+      "method": "WASM scalar",
+      "p95": 0.08749999975164731,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 2.980232238769531e-7,
+      "median": 0.020833333333333332,
+      "method": "WASM SIMD128",
+      "p95": 0.02500000037252903,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 0,
+      "median": 0.20000000298023224,
+      "method": "JS worker",
+      "p95": 0.4000000059604645,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 1.8477439880371096e-6,
+      "median": 2.700000002980232,
+      "method": "WebGPU per lag",
+      "p95": 2.8999999910593033,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 1.1920928955078125e-7,
+      "median": 9.400000005960464,
+      "method": "WebGPU reduction",
+      "p95": 12.599999994039536,
+      "task": "Pitch · single"
+    },
+    {
+      "error": 0,
+      "median": 3.6000000089406967,
+      "method": "JavaScript",
+      "p95": 3.700000002980232,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 1.8477439880371096e-6,
+      "median": 2.5999999940395355,
+      "method": "WASM scalar",
+      "p95": 2.699999988079071,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 4.172325134277344e-7,
+      "median": 0.7000000029802322,
+      "method": "WASM SIMD128",
+      "p95": 0.7999999970197678,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 0,
+      "median": 4.200000002980232,
+      "method": "JS worker",
+      "p95": 4.4000000059604645,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 1.8477439880371096e-6,
+      "median": 10.299999997019768,
+      "method": "WebGPU per lag",
+      "p95": 14.199999988079073,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 1.788139343261719e-7,
+      "median": 252.5999999940395,
+      "method": "WebGPU reduction",
+      "p95": 289.79999999701977,
+      "task": "Pitch · batch of 32"
+    },
+    {
+      "error": 0,
+      "median": 0.4000000059604645,
+      "method": "JavaScript",
+      "p95": 1.199999988079071,
+      "task": "String · grid"
+    },
+    {
+      "error": 0,
+      "median": 1.300000011920929,
+      "method": "JavaScript",
+      "p95": 1.4000000059604645,
+      "task": "String · spectrum + grid"
+    },
+    {
+      "error": 1.230412046915319e-6,
+      "median": 5.5,
+      "method": "TypeGPU",
+      "p95": 6.200000002980232,
+      "task": "String · grid"
+    },
+    {
+      "error": 1.230412046915319e-6,
+      "median": 6.0999999940395355,
+      "method": "TypeGPU",
+      "p95": 6.700000002980232,
+      "task": "String · spectrum + grid"
+    },
+    {
+      "error": 0,
+      "median": 0.04583333308498064,
+      "method": "JavaScript",
+      "p95": 0.045833333705862365,
+      "task": "Cab · 128 samples"
+    },
+    {
+      "error": 3.8743019104003906e-7,
+      "median": 3.0999999940395355,
+      "method": "WebGPU",
+      "p95": 3.4000000059604645,
+      "task": "Cab · 128 samples"
+    },
+    {
+      "error": 0,
+      "median": 4.4000000059604645,
+      "method": "JavaScript",
+      "p95": 4.800000011920929,
+      "task": "Cab · 16384 samples"
+    },
+    {
+      "error": 5.364418029785156e-7,
+      "median": 11.099999994039536,
+      "method": "WebGPU",
+      "p95": 11.599999994039536,
+      "task": "Cab · 16384 samples"
+    }
+  ],
+  "stretch": {
+    "measuredPerRow": 42,
+    "notes": [
+      36,
+      38,
+      40,
+      45,
+      50,
+      55,
+      59,
+      64,
+      64,
+      64,
+      64,
+      64,
+      76,
+      83
+    ],
+    "rate": 48000,
+    "samples": 1920,
+    "validated": true
+  },
+  "version": 3
+}

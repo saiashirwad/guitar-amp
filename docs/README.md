@@ -12,11 +12,13 @@
 
 ## MIDI transcription
 
+[Live frets and MIDI guitar](live-frets.md) covers tuning, calibration, tab, recorded pitch curves and accuracy on real guitars. [Poly tracking](poly-recovery.md) explains the audible changes. The [TypeGPU comparison](typegpu.md) includes readback and a CPU baseline.
+
 [Can MIDI guitar tell where a note was played?](transcription.md) compares a six-note calibration, the live detector and a browser tablature model. Includes [real-note and chord measurements](measurements/positions-633d4dd.json), alternate-tuning tests and [reproduction steps](../scripts/transcription/README.md).
 
 ## Latest live tracking result
 
-[Repeated picking in Poly](poly-picks.md) improved from 1/6 to 6/6 on the alternating-pick fixture. The [new checkpoint](measurements/17346c1dca13-1797411043477.json) preserves the earlier pitch metrics. A-major chord attack recovery remains at 3/5.
+The [4226ce4 checkpoint](measurements/4226ce4e4f55-1797743871373.json) preserved [6/6 repeated picks](poly-picks.md) and recovered 5/5 attacks on the synthetic A major strum, up from [3/5](measurements/17346c1dca13-1797411043477.json). The [real recordings](live-frets.md#chords) show how the separate transcription model refines sustained chords.
 
 ## Decisions and evidence
 

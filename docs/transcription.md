@@ -2,6 +2,8 @@
 
 20 December 2026 · Zo · [live detector 633d4dd](https://github.com/saiashirwad/guitar-amp/tree/633d4dde6beb871b715b40de61dc3a0c9e0773c3/src/midi) · [probe 2b59f8d](https://github.com/saiashirwad/guitar-amp/commit/2b59f8d316d09915ed6dba17f32c165ec46a4513) · [repeat the runs](../scripts/transcription/README.md) · [measurements](measurements/positions-633d4dd.json)
 
+The [live implementation](live-frets.md) follows this earlier study. It includes a [new Poly detector](poly-recovery.md), a separately trained chord model and a [TypeGPU benchmark](typegpu.md). The observations below apply to the original revisions.
+
 **Keep note attacks on the current fast path.** Use the next few tens of milliseconds to estimate a string on isolated notes. Use longer context to recover quiet chord voices and refine the recorded performance. Revising a position must never restart the sound. This is an offline research checkpoint. It changes nothing in the live app.
 
 ## A six-note calibration worked surprisingly well

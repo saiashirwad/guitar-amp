@@ -2,11 +2,11 @@
 
 [Question, results and limits](../../docs/transcription.md) · [Detector at measurement time](https://github.com/saiashirwad/guitar-amp/tree/633d4dde6beb871b715b40de61dc3a0c9e0773c3/src/midi)
 
-These scripts run outside the shipped app. They never open a guitar or read a saved session. Run commands from the repository root with Node 26.15.1 and FFmpeg. The real-audio study also used Linux x86-64, Python 3.12.1, curl and ONNX Runtime Web 1.21.0. All downloads and intermediates belong in a private scratch directory. Review upstream licenses before reuse. No training weights, recordings or third-party source files are included.
+These scripts run outside the shipped app. They never open a guitar or read a saved session. Run commands from the repository root with Node 26.15.1 and FFmpeg. The real-audio study also used Linux x86-64, Python 3.12.1, curl and ONNX Runtime Web 1.21.0. All downloads and intermediates belong in a private scratch directory. Review upstream licenses before reuse. The app includes our trained chord model. The probe data, third-party weights and external model code stay outside the repository.
 
 ## Detector floor
 
-The standard test is self-contained after `npm ci`. The second command changes only the frequency floors loaded by this Node process. A source mismatch aborts the probe. Also accepts 59 Hz.
+For the original experiment, check out `research/transcription` in a separate directory. The standard test is self-contained after `npm ci`. The second command changes only the frequency floors loaded by this Node process. A source mismatch aborts the probe. Also accepts 59 Hz.
 
 ```sh
 node scripts/transcription/probe.ts > /tmp/tuning-base.json
@@ -64,3 +64,24 @@ done
 ```
 
 Compare with [recorded aggregates](../../docs/measurements/positions-633d4dd.json). Latencies vary by host. Each model call gets two seconds ending at the checkpoint, padded on the left, with no previous decoder state. Every pitch-set match requires the complete set of integer pitches, octave included, with no extras. Unisons count once in a set and twice in the string comparison. The exact tab check includes unused strings. In the isolated-note rows, `exactFirst` counts the first non-empty detector report and `firstExactMs` is conditional on the detector ever reaching the target by 240 ms. `kept` counts positions passing the exploratory confidence rule. The score script checks the expected populations before writing the report.
+
+## Live implementation at 4226ce4
+
+Prepare the EGFxSet and Guitar-TECHS folders above through the four Python preparation commands. The live studies have no v9 dependency. Keep the working directory at the scratch root. The classifier weights are already included for inference.
+
+```sh
+node "$code/evaluate-position.ts" . > position.json
+node "$code/poly-audit.ts" . > poly.json
+node "$code/evaluate-chords.ts" > chords.json
+node "$code/check-chord.ts" > classifier.jsonl
+```
+
+The current detector sets the frequency floor from the guitar setup. For a repeat of the training experiment use the same scratch folder with the original `techs/manifest.json` order. This generates a local candidate file without touching the source tree.
+
+```sh
+"$py" -m pip install scikit-learn==1.10.0 scipy==1.18.1
+OPENBLAS_NUM_THREADS=1 "$py" "$code/train_chord.py"
+cmp chord-model.json "$code/../../src/midi/chord-model.json"
+```
+
+Floating point libraries can yield different trained parameters. Use a separate checkout to evaluate new weights before replacing the shipped model. See [method, credits and limitations](../../docs/live-frets.md).

@@ -1,0 +1,72 @@
+[
+  {
+    "group": ".",
+    "n": 240,
+    "synth": {
+      "hits": 239,
+      "miss": 1,
+      "extra": 1,
+      "exact": 239
+    },
+    "tab": {
+      "hits": 239,
+      "miss": 1,
+      "extra": 1,
+      "exact": 239
+    },
+    "falseInferredAtAnyTime": 0
+  },
+  {
+    "group": "techs",
+    "n": 240,
+    "synth": {
+      "hits": 240,
+      "miss": 0,
+      "extra": 0,
+      "exact": 240
+    },
+    "tab": {
+      "hits": 240,
+      "miss": 0,
+      "extra": 1,
+      "exact": 239
+    },
+    "falseInferredAtAnyTime": 0
+  },
+  {
+    "group": "chords",
+    "n": 56,
+    "synth": {
+      "hits": 160,
+      "miss": 48,
+      "extra": 2,
+      "exact": 25
+    },
+    "tab": {
+      "hits": 174,
+      "miss": 34,
+      "extra": 2,
+      "exact": 29
+    },
+    "falseInferredAtAnyTime": 0,
+    "exactTab": 11
+  },
+  {
+    "group": "triads",
+    "n": 69,
+    "synth": {
+      "hits": 204,
+      "miss": 3,
+      "extra": 0,
+      "exact": 66
+    },
+    "tab": {
+      "hits": 207,
+      "miss": 0,
+      "extra": 1,
+      "exact": 68
+    },
+    "falseInferredAtAnyTime": 2,
+    "exactTab": 68
+  }
+]

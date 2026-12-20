@@ -21,7 +21,13 @@ Each commit link resolves to the full SHA. Tags below use the `research/` prefix
 | [`4b4b81f`](https://github.com/saiashirwad/guitar-amp/commit/4b4b81f810d47003c26f2c0a253404ecdd33ae5e) | — | Archives the first ear experiment. |
 | [`90e1a26`](https://github.com/saiashirwad/guitar-amp/commit/90e1a265f5c81e7ce67b6ee6bb0f05926d4cdc72) | harmony | [Choose guitar harmonies by ear](harmony.md) with a sung top or bass note. [Zo rebuild](measurements/90e1a265f5c8-1797414814534.json) passed 58 tests and preserved the tracking and amp measurements from 60f037e. |
 | [`633d4dd`](https://github.com/saiashirwad/guitar-amp/commit/633d4dde6beb871b715b40de61dc3a0c9e0773c3) | — | Harmony exercise notes. MIDI detector baseline for the transcription study. |
-| [`2b59f8d`](https://github.com/saiashirwad/guitar-amp/commit/2b59f8d316d09915ed6dba17f32c165ec46a4513) | transcription | [MIDI position and chord study](transcription.md), [scripts](../scripts/transcription/README.md) and [Zo results](measurements/positions-633d4dd.json). Research only. |
+| [`2b59f8d`](https://github.com/saiashirwad/guitar-amp/commit/2b59f8d316d09915ed6dba17f32c165ec46a4513) | — | [MIDI position and chord study](transcription.md), [scripts](../scripts/transcription/README.md) and [Zo results](measurements/positions-633d4dd.json). Research only. |
+| [`f6b4d33`](https://github.com/saiashirwad/guitar-amp/commit/f6b4d33788f78dd5a3abf57cc41e951b030c37a0) | transcription | [Research findings](transcription.md) and [baseline Poly audit](measurements/poly-f6b4d33.json) before the live changes. |
+| [`4ea41af`](https://github.com/saiashirwad/guitar-amp/commit/4ea41aff1751cd320993504faaf5738394f376d0) | — | [String model](../src/midi/stretch.ts), custom tunings, extended range and capo. |
+| [`48cadc7`](https://github.com/saiashirwad/guitar-amp/commit/48cadc73e49c5d3552d158790d0d189364fd81b0) | — | [TypeGPU benchmark](typegpu.md) with full spectrum, fit and readback. |
+| [`d1831fd`](https://github.com/saiashirwad/guitar-amp/commit/d1831fd16f552486f87297bd47e5334aa5c3fcff) | — | [Low tunings and Poly](poly-recovery.md) with harmonic rejection, quiet chord tones and octave recovery. |
+| [`1584acc`](https://github.com/saiashirwad/guitar-amp/commit/1584acc298091e1cc102b339db488535a3e10444) | — | [Transcription worker](../src/midi/transcription.ts), guided calibration, string assignment and a [trained chord classifier](../scripts/transcription/train_chord.py). |
+| [`4226ce4`](https://github.com/saiashirwad/guitar-amp/commit/4226ce4e4f55057458bcafd49ead4446eaca67f9) | live-frets | [Live frets, tab and string lessons](live-frets.md), [recorded pitch curves](sessions.md#fret-estimates-since-4226ce4), [75 checks](measurements/4226ce4e4f55-1797743871373.json) and [Zo browser results](benchmarks/zo-frets-typegpu.json). |
 
 ## Recover a version
 

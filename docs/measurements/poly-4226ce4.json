@@ -1,0 +1,326 @@
+{
+  "simd": true,
+  "rows": [
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "lowest": 28,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 55.15
+    },
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "lowest": 30,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 49.34
+    },
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "lowest": 33,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 42.09
+    },
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "lowest": 35,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 37.73
+    },
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "lowest": 36,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 36.28
+    },
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "lowest": 38,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 33.38
+    },
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "lowest": 40,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 30.48
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "lowest": 28,
+      "firstCorrect": 42,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 81.27
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "lowest": 30,
+      "firstCorrect": 42,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 81.27
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "lowest": 33,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 76.92
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "lowest": 35,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 69.66
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "lowest": 36,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 53.7
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "lowest": 38,
+      "firstCorrect": 47,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 55.15
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "lowest": 40,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 46.44
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "lowest": 28,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 54.67
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "lowest": 30,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 49.33
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "lowest": 33,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 41.33
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "lowest": 35,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 37.33
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "lowest": 36,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 36
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "lowest": 38,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 33.33
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "lowest": 40,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 29.33
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "lowest": 28,
+      "firstCorrect": 42,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 81.33
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "lowest": 30,
+      "firstCorrect": 41,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 74.67
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "lowest": 33,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 73.33
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "lowest": 35,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 64
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "lowest": 36,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 50.67
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "lowest": 38,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 53.33
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "lowest": 40,
+      "firstCorrect": 48,
+      "lastCorrect": 48,
+      "trials": 48,
+      "maxFirstMs": 49.33
+    }
+  ],
+  "recordings": [
+    {
+      "folder": ".",
+      "ms": 80,
+      "count": 240,
+      "exact": 239,
+      "hits": 239,
+      "extra": 1,
+      "missing": 1,
+      "anyWrongPitch": 5
+    },
+    {
+      "folder": ".",
+      "ms": 240,
+      "count": 240,
+      "exact": 239,
+      "hits": 239,
+      "extra": 1,
+      "missing": 1,
+      "anyWrongPitch": 5
+    },
+    {
+      "folder": "techs",
+      "ms": 80,
+      "count": 240,
+      "exact": 240,
+      "hits": 240,
+      "extra": 0,
+      "missing": 0,
+      "anyWrongPitch": 0
+    },
+    {
+      "folder": "techs",
+      "ms": 240,
+      "count": 240,
+      "exact": 240,
+      "hits": 240,
+      "extra": 0,
+      "missing": 0,
+      "anyWrongPitch": 1
+    },
+    {
+      "folder": "chords",
+      "ms": 80,
+      "count": 56,
+      "exact": 9,
+      "hits": 81,
+      "extra": 4,
+      "missing": 127
+    },
+    {
+      "folder": "chords",
+      "ms": 240,
+      "count": 56,
+      "exact": 25,
+      "hits": 160,
+      "extra": 2,
+      "missing": 48
+    },
+    {
+      "folder": "triads",
+      "ms": 500,
+      "count": 69,
+      "exact": 66,
+      "hits": 204,
+      "extra": 0,
+      "missing": 3
+    }
+  ]
+}
