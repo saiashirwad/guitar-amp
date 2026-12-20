@@ -86,9 +86,27 @@ export class ChordVerifier {
       }
       const score = this.score(magnitudes, level, key);
       p.uncertain = score < (harmonic ? 1 : -2.5);
-      p.verified = score > 2.5 && hop >= 6;
+      const stable = held.some(
+        (n) =>
+          n.age >= 3 &&
+          Math.abs(n.pitch.midi - p.midi) < 0.6 &&
+          n.pitch.verified,
+      );
+      p.verified = score > (stable ? -1.5 : 2.5) && hop >= 6;
     }
     if (hop < 6) return;
+    // A likely overtone can occupy the last slot and block a real string.
+    // Keep the dominant voice and pitches already present for two hops.
+    if (pitches.length >= 4) {
+      for (let i = pitches.length - 1; i > 0; i--) {
+        const p = pitches[i];
+        if (
+          p.uncertain &&
+          !held.some((n) => n.age >= 2 && Math.abs(n.pitch.midi - p.midi) < 0.6)
+        )
+          pitches.splice(i, 1);
+      }
+    }
 
     // Greedy subtraction can remove a second string at an octave or a
     // fifth. Reconsider measured peaks only near changes in the chord.
