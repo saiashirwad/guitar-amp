@@ -1,5 +1,4 @@
 import { createAmpNode } from "../../src/amp/node.ts";
-import { presets } from "../../src/amp/presets.ts";
 import { instruments } from "../../src/midi/bank.ts";
 import { MidiEngine } from "../../src/midi/engine.ts";
 import type { Detection } from "../../src/midi/listener.ts";
@@ -92,7 +91,7 @@ export async function audioProbe(
       timeout,
       Promise.all([
         audio.resume(),
-        createAmpNode(audio, presets[0], false).then((node) => {
+        createAmpNode(audio).then((node) => {
           amp = node;
         }),
         audio.audioWorklet.addModule(

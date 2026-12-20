@@ -47,7 +47,7 @@
       40, 45, 50, 55, 59, 64, 69, 76, 40, 45, 50, 55, 59, 64, 69, 76,
     ];
     const start = Math.ceil(audio.currentTime * rate) + Math.round(rate * 0.12);
-    const gap = Math.round(rate * 0.49);
+    const gap = Math.round(rate * 1.0);
     const data = audio.createBuffer(1, gap * tests.length, rate);
     const samples = data.getChannelData(0);
     tests.forEach((key, j) => {
@@ -69,8 +69,12 @@
     src.connect(input);
     src.start(start / rate);
     await new Promise((resolve) => (src.onended = resolve));
+    // A sustained patch or room tail may already be audible at the next
+    // attack. Refuse to count this as an instant response.
     const times = tests.map((key, i) => {
       const first = start + i * gap;
+      if (frames.some(([n]) => n >= first - 0.02 * rate && n < first))
+        return null;
       const match = frames.find(([n]) => n >= first && n < first + gap * 0.6);
       return match ? Math.round(((match[0] - first) * 1000) / rate) : null;
     });
@@ -84,5 +88,5 @@
       base: audio.baseLatency,
     };
   };
-  return "Select MIDI, Electric Piano, Exact and Solo. Set Room to zero, connect Probe and run await probe()";
+  return "Select Electric Piano, Exact and Solo. Connect Probe and run await probe(). Audible tails invalidate affected timings.";
 })();

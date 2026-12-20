@@ -79,7 +79,12 @@ export function replay(
   });
   const create = (s: State) =>
     s.tracking
-      ? new Listener(rate, s.tracking, kernel, detectorTuning(s.guitar.setup))
+      ? new Listener(
+          rate,
+          s.tracking,
+          kernel,
+          detectorTuning(s.guitar.setup ?? standard()),
+        )
       : undefined;
   let listener = create(state);
   for (let i = 0; i < samples.length; i += 128) {

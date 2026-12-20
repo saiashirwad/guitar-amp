@@ -77,19 +77,24 @@ class AmpProcessor extends AudioWorkletProcessor {
     const out = outputs[0][0],
       input = inputs[0]?.[0];
     this.recorder?.push(input, out.length);
-    if (this.monitor && input) {
-      for (let i = 0; i < input.length; i++)
-        this.peak = Math.max(this.peak, Math.abs(input[i]));
+    // A disconnected or silent graph can give us zero channels. A mute
+    // must advance both the string lesson and the detector release clock.
+    if (!input && this.blockSilence.length !== out.length)
+      this.blockSilence = new Float32Array(out.length);
+    const samples = input ?? this.blockSilence;
+    if (this.monitor) {
+      for (let i = 0; i < samples.length; i++)
+        this.peak = Math.max(this.peak, Math.abs(samples[i]));
       // Calibration needs the unscaled waveform, independent of amp/MIDI mode.
       if (this.calibrationBlock) {
-        if (this.measured + input.length > this.calibrationBlock.length) {
-          const larger = new Float32Array(this.measured + input.length);
+        if (this.measured + samples.length > this.calibrationBlock.length) {
+          const larger = new Float32Array(this.measured + samples.length);
           larger.set(this.calibrationBlock);
           this.calibrationBlock = larger;
         }
-        this.calibrationBlock.set(input, this.measured);
+        this.calibrationBlock.set(samples, this.measured);
       }
-      this.measured += input.length;
+      this.measured += samples.length;
       if (this.measured >= sampleRate * 0.02) {
         this.port.postMessage({
           peak: this.peak,
@@ -100,11 +105,6 @@ class AmpProcessor extends AudioWorkletProcessor {
       }
     }
     if (this.listener) {
-      // A graph can lose all channels before its disconnect event arrives.
-      // Keep advancing the listener so held notes receive their release.
-      if (!input && this.blockSilence.length !== out.length)
-        this.blockSilence = new Float32Array(out.length);
-      const samples = input ?? this.blockSilence;
       const pitches = this.listener.push(samples, this.gainTarget);
       if (pitches)
         this.port.postMessage({

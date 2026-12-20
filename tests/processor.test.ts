@@ -47,10 +47,12 @@ test("Dry passes untouched samples, even when switching presets, and Amp resumes
 
 test("MIDI-only worklet never monitors the dry input and releases a disconnected string", async () => {
   const heard: number[][] = [];
+  const levels: number[] = [];
   class Node {
     port = {
       onmessage: (_e: { data: unknown }) => {},
-      postMessage: (msg: { pitches?: { midi: number }[] }) => {
+      postMessage: (msg: { pitches?: { midi: number }[]; peak?: number }) => {
+        if (msg.peak !== undefined) levels.push(msg.peak);
         if (msg.pitches) heard.push(msg.pitches.map((p) => Math.round(p.midi)));
       },
     };
@@ -83,6 +85,8 @@ test("MIDI-only worklet never monitors the dry input and releases a disconnected
   tracker.port.onmessage({ data: { tracking: { mode: "solo", epoch: 1 } } });
   for (let i = 1; i <= 70; i++) render(i, true);
   assert.deepEqual(heard.at(-1), [57]);
+  tracker.port.onmessage({ data: { monitor: true, calibrate: true } });
   for (let i = 71; i <= 150; i++) render(i, false);
+  assert.deepEqual(levels, Array(10).fill(0));
   assert.deepEqual(heard.at(-1), []);
 });
