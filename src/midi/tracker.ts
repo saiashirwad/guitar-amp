@@ -145,7 +145,15 @@ export class Tracker {
     const samples = full.length === frame ? full : full.subarray(-frame);
     const peaks = this.peaks(samples, full);
     const loudest = peaks[0]?.strength ?? 0;
-    if (loudest < 0.002) {
+    // The FFT can still contain a loud chord for several hops after
+    // a mute. Check the newest 8 ms before accepting its fading partials.
+    let tailEnergy = 0;
+    for (let i = frame - 384; i < frame; i++)
+      tailEnergy += samples[i] * samples[i];
+    if (
+      loudest < 0.002 ||
+      tailEnergy < 384 * Math.max(0.0007, 0.025 * loudest) ** 2
+    ) {
       this.steady = 0;
       this.start = 0;
       this.octaves.reset();

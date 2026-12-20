@@ -98,3 +98,11 @@
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
 }
+/* Keep calibration actions within reach on short screens. */
+#profiles footer {
+  position: sticky;
+  bottom: 0;
+  background: #f5f4ee;
+  padding-block: 8px;
+  box-shadow: 0 24px #f5f4ee;
+}

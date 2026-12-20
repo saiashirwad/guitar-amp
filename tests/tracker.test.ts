@@ -16,6 +16,20 @@ function strings(rate: number, notes: number[], weights: number[]) {
 }
 
 for (const rate of [44100, 48000]) {
+  test(
+    "A muted chord does not keep playing from the earlier FFT window at " +
+      rate,
+    () => {
+      const tracker = new Tracker(rate);
+      const samples = strings(rate, [57, 60, 65], [0.1, 0.05, 0.03]);
+      assert.ok(tracker.analyze(samples).length);
+      samples.fill(0.00015, -512);
+      assert.deepEqual(tracker.analyze(samples), []);
+      assert.deepEqual(tracker.analyze(samples), []);
+      const soft = strings(rate, [55, 60, 65], [0.01, 0.005, 0.003]);
+      assert.ok(tracker.analyze(soft).length);
+    },
+  );
   test("Strong second partials do not double a dyad at " + rate, () => {
     for (const notes of [
       [61, 64],

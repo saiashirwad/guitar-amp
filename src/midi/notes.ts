@@ -88,7 +88,7 @@ export class Notes {
       }
       // The wheel saturates at ±2. A few cents of overshoot at the top
       // of a whole-step bend should not fire a second attack.
-      const limit = mode === "snap" ? 0.5 : mode === "bend" ? 2.08 : 2;
+      const limit = mode === "snap" ? 0.5 : mode === "bend" ? 2.02 : 2;
       if (voice && Math.abs(midi - voice.key) > limit) {
         this.release(ch, voice);
         voice = undefined;
