@@ -13,6 +13,7 @@ export const tunings = {
   "7-string": [35, 40, 45, 50, 55, 59, 64],
   "Drop A": [33, 40, 45, 50, 55, 59, 64],
   "8-string": [30, 35, 40, 45, 50, 55, 59, 64],
+  "Drop E": [28, 35, 40, 45, 50, 55, 59, 64],
 } as const;
 export const standard = (): Setup => ({
   open: [...tunings.Standard],
@@ -32,7 +33,7 @@ export function validSetup(s: Setup) {
     Array.isArray(s.open) &&
     s.open.length >= 6 &&
     s.open.length <= 8 &&
-    s.open.every((key) => Number.isInteger(key) && key >= 30 && key <= 76) &&
+    s.open.every((key) => Number.isInteger(key) && key >= 28 && key <= 76) &&
     Number.isInteger(s.capo) &&
     s.capo >= 0 &&
     s.capo <= 12 &&

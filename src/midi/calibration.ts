@@ -1,3 +1,4 @@
+import { detectorTuning } from "./setup.ts";
 import { Listener } from "./listener.ts";
 import { gain, learnGain, type Guitar } from "./touch.ts";
 
@@ -15,8 +16,13 @@ function percentile(values: number[], q: number) {
 
 // Use the same tracker, stride and pre-curve velocity as live solo mode.
 // Ignore isolated pitch estimates and percussive, unpitched attacks.
-function measure(samples: Float32Array, rate: number, scale: number) {
-  const tracker = new Listener(rate, "solo");
+function measure(
+  samples: Float32Array,
+  rate: number,
+  scale: number,
+  setup?: Guitar["setup"],
+) {
+  const tracker = new Listener(rate, "solo", undefined, detectorTuning(setup));
   const levels: number[] = [];
   const notes = new Map<number, number>();
   let previous = NaN;
@@ -39,7 +45,11 @@ function measure(samples: Float32Array, rate: number, scale: number) {
   return { levels, notes };
 }
 
-export function calibrate(samples: Float32Array, rate: number) {
+export function calibrate(
+  samples: Float32Array,
+  rate: number,
+  setup?: Guitar["setup"],
+) {
   if (samples.length !== duration * rate)
     throw Error("Incomplete calibration.");
   const peaks: number[] = [];
@@ -61,6 +71,7 @@ export function calibrate(samples: Float32Array, rate: number) {
       ),
       rate,
       scale,
+      setup,
     );
   const quiet = phase(0);
   const soft = phase(1);

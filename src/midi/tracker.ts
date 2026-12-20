@@ -1,3 +1,11 @@
+import {
+  checkPeriod,
+  harmonicSeries,
+  OctaveHistory,
+  type Peak,
+} from "./poly-evidence.ts";
+import { Spectrum } from "./spectrum.ts";
+
 export interface Pitch {
   attack?: boolean;
   /** Fractional MIDI note. 69.5 is 50 cents above A4. */
@@ -6,59 +14,14 @@ export interface Pitch {
   velocity: number;
 }
 
-interface Peak {
-  hz: number;
-  strength: number;
-  remaining: number;
+/** Two or more as-yet unexplained partials support this candidate. */
+export interface Candidate extends Pitch {
+  supported?: boolean;
 }
 
 const size = 8192;
 const frame = size / 2;
 const toMidi = (hz: number) => 69 + 12 * Math.log2(hz / 440);
-
-/** A zero-padded, Hann-windowed transform. Reuse scratch space across frames. */
-class Spectrum {
-  private real = new Float64Array(size);
-  private imag = new Float64Array(size);
-  private cos = new Float64Array(frame);
-  private sin = new Float64Array(frame);
-  private window = new Float64Array(frame);
-  private reverse = new Uint16Array(frame);
-
-  constructor() {
-    for (let i = 0; i < frame; i++) {
-      this.cos[i] = Math.cos((2 * Math.PI * i) / size);
-      this.sin[i] = -Math.sin((2 * Math.PI * i) / size);
-      this.window[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / frame);
-      this.reverse[i] = (this.reverse[i >> 1] >> 1) | ((i & 1) * frame);
-    }
-  }
-
-  transform(samples: Float32Array, bins: number) {
-    const { real, imag, reverse, window, cos, sin } = this;
-    real.fill(0);
-    imag.fill(0);
-    for (let i = 0; i < frame; i++) real[reverse[i]] = samples[i] * window[i];
-    for (let half = 1; half < size; half *= 2) {
-      const step = frame / half;
-      for (let base = 0; base < size; base += 2 * half) {
-        for (let i = base, p = 0; i < base + half; i++, p += step) {
-          const j = i + half;
-          const r = cos[p] * real[j] - sin[p] * imag[j];
-          const im = sin[p] * real[j] + cos[p] * imag[j];
-          real[j] = real[i] - r;
-          imag[j] = imag[i] - im;
-          real[i] += r;
-          imag[i] += im;
-        }
-      }
-    }
-    for (let i = 0; i <= bins; i++) {
-      real[i] = Math.sqrt(real[i] ** 2 + imag[i] ** 2) * (4 / frame);
-    }
-    return real;
-  }
-}
 
 // A pick produces a brief burst of high-frequency energy even if the next
 // note is softer. Align this measurement with the centre of the FFT window.
@@ -86,31 +49,87 @@ function pickTransient(samples: Float32Array, center: number) {
 }
 
 export class Tracker {
+  readonly window: number;
+  private readonly bass?: { fft: Spectrum; samples: Float32Array };
+  private readonly voices: number;
+  private readonly floor: number;
   private steady = 0;
+  private readonly octaves = new OctaveHistory();
+  private start = 0;
   private fft = new Spectrum();
   private binHz: number;
-  private last: Pitch[] = [];
-  private held: Array<{ pitch: Pitch; misses: number }> = [];
+  private last: Candidate[] = [];
+  private held: Array<{ pitch: Candidate; misses: number; age: number }> = [];
 
-  constructor(sampleRate: number) {
+  constructor(sampleRate: number, strings = 6, floorHz?: number) {
     this.binHz = sampleRate / size;
+    this.voices = Math.max(6, Math.min(8, Math.round(strings) || 6));
+    this.floor =
+      floorHz && floorHz > 0 ? Math.max(36, Math.min(61, floorHz * 0.97)) : 61;
+    // Below C2, adjacent low strings can merge in the fast FFT.
+    // Preserve older samples for a second estimate once notes sustain.
+    this.window = floorHz && floorHz > 0 && floorHz < 65 ? frame * 2 : frame;
+    if (this.window > frame) {
+      this.bass = {
+        fft: new Spectrum(frame),
+        samples: new Float32Array(frame / 2),
+      };
+    }
   }
 
-  private peaks(samples: Float32Array) {
+  private peaks(samples: Float32Array, full: Float32Array) {
     const bins = Math.min(frame - 1, Math.floor(5000 / this.binHz));
     const magnitudes = this.fft.transform(samples, bins);
     const peaks: Peak[] = [];
-    for (let i = Math.floor(60 / this.binHz); i < bins; i++) {
-      const v = magnitudes[i];
-      if (v < 0.0005 || v < magnitudes[i - 1] || v <= magnitudes[i + 1])
-        continue;
-      // The log-magnitude peak is close to parabolic around its maximum.
-      const l = Math.log(magnitudes[i - 1] / v);
-      const r = Math.log(magnitudes[i + 1] / v);
-      const offset = (l - r) / (2 * (l + r));
-      const hz = (i + offset) * this.binHz;
-      if (hz >= 60) peaks.push({ hz, strength: v, remaining: v });
+    const low = Math.min(60, this.floor);
+    const gather = (
+      mags: Float64Array,
+      width: number,
+      min: number,
+      max: number,
+    ) => {
+      for (let i = Math.floor(min / width); i < Math.ceil(max / width); i++) {
+        const v = mags[i];
+        if (v < 0.0005 || v < mags[i - 1] || v <= mags[i + 1]) continue;
+        // Log magnitudes are approximately parabolic near a peak.
+        const l = Math.log(Math.max(1e-15, mags[i - 1] / v)),
+          r = Math.log(Math.max(1e-15, mags[i + 1] / v));
+        const hz = (i + (l - r) / (2 * (l + r))) * width;
+        if (hz < min || hz >= max) continue;
+        const bass = width < this.binHz;
+        // The long-window estimate should never sustain a muted bass.
+        const strength = bass
+          ? Math.min(v, 2 * magnitudes[Math.round(hz / this.binHz)])
+          : v;
+        if (strength < 0.0005) continue;
+        peaks.push({
+          hz,
+          strength,
+          remaining: strength,
+          tolerance: Math.max(width * (bass ? 0.84 : 1.2), 0.012 * hz),
+          mask: Math.max(
+            Math.min(width * (bass ? 2 : 2.5), hz * 0.1),
+            hz * 0.024,
+          ),
+        });
+      }
+    };
+    const split = this.bass && this.start >= 16 ? 230 : low;
+    if (this.bass && split > low) {
+      // Double the aperture and decimate by four. The extra transform
+      // covers the bass only. The initial attack uses the fast FFT.
+      const { samples: lowSamples, fft } = this.bass;
+      for (let i = 0; i < lowSamples.length; i++) {
+        const index = i * 4;
+        lowSamples[i] =
+          (full[index] + full[index + 1] + full[index + 2] + full[index + 3]) *
+          0.25;
+      }
+      const width = this.binHz / 2;
+      const mags = fft.transform(lowSamples, Math.ceil(split / width) + 1);
+      gather(mags, width, low, split);
     }
+    gather(magnitudes, this.binHz, split, bins * this.binHz);
     peaks.sort((a, b) => b.strength - a.strength);
     // A broad, flat noise floor has no reliable pitch (pick scrape, hiss).
     if (peaks.length >= 40 && peaks[39].strength > peaks[0].strength * 0.37)
@@ -118,35 +137,40 @@ export class Tracker {
     return peaks.slice(0, 48);
   }
 
-  analyze(samples: Float32Array): Pitch[] {
-    if (samples.length !== frame)
-      throw new RangeError("Expected 4096 mono samples");
-    const peaks = this.peaks(samples);
+  analyze(full: Float32Array): Candidate[] {
+    if (full.length !== this.window)
+      throw new RangeError("Expected " + this.window + " mono samples");
+    const samples = full.length === frame ? full : full.subarray(-frame);
+    const peaks = this.peaks(samples, full);
     const loudest = peaks[0]?.strength ?? 0;
     if (loudest < 0.002) {
       this.steady = 0;
+      this.start = 0;
+      this.octaves.reset();
       this.held = [];
       this.last = [];
       return [];
     }
-    const pitches: Pitch[] = [];
+    this.start++;
+    const pitches: Candidate[] = [];
     const candidates: number[] = [];
     for (const peak of peaks) {
       if (peak.strength < loudest * 0.06) break;
       for (let harmonic = 1; harmonic <= 3; harmonic++) {
         const hz = peak.hz / harmonic;
         if (
-          hz >= 61 &&
+          hz >= this.floor &&
           hz <= 1600 &&
           !candidates.some((f) => Math.abs(f - hz) < hz * 0.006)
         )
           candidates.push(hz);
       }
     }
-    for (let pass = 0; pass < 6; pass++) {
+    for (let pass = 0; pass < this.voices; pass++) {
       let best = 0,
         bestHz = 0,
-        strength = 0;
+        strength = 0,
+        supported = false;
       for (const hz of candidates) {
         let score = 0,
           weight = 0,
@@ -155,12 +179,14 @@ export class Tracker {
           second = 0,
           third = 0,
           fourth = 0,
+          fifth = 0,
+          seventh = 0,
           maximum = 0;
         for (const peak of peaks) {
           if (peak.remaining < loudest * 0.035) continue;
           const n = Math.round(peak.hz / hz);
           if (n < 1 || n > 10) continue;
-          const tolerance = Math.max(1.2 * this.binHz, 0.012 * peak.hz);
+          const tolerance = peak.tolerance;
           const diff = Math.abs(peak.hz - hz * n);
           if (diff > tolerance) continue;
           const power = peak.remaining * (1 - 0.5 * (diff / tolerance) ** 2);
@@ -168,6 +194,8 @@ export class Tracker {
           if (n === 2) second = power;
           if (n === 3) third = power;
           if (n === 4) fourth = power;
+          if (n === 5) fifth = power;
+          if (n === 7) seventh = power;
           maximum = Math.max(maximum, power);
           score += power / Math.sqrt(n);
           // Upper partials resolve close bass notes but can run sharp on stiff strings.
@@ -177,37 +205,66 @@ export class Tracker {
         }
         // Two isolated sine waves a fifth apart can mimic partials 2 and 3.
         if (!first && !(second && third && fourth)) continue;
+        // In a chord a fifth can also produce the fourth partial. Without
+        // an independent odd partial, prefer two directly observed voices.
+        if (
+          !first &&
+          (hz < 61 || (!seventh && !harmonicSeries(peaks, hz, this.binHz)))
+        )
+          continue;
         // Guitar pickups can favor the second or third partial over the fundamental.
         // Reward concordant peaks, never invent a lower octave from an isolated tone.
         if (first) score += Math.min(first, second + third) * 0.8;
         else score += Math.min(second, third, fourth) * 0.85;
         if (hz > 740 && !second && !third) score *= 0.5;
+        // Favor a stable fundamental when one of its own partials swells.
+        if (
+          first &&
+          second &&
+          third &&
+          harmonicSeries(peaks, hz, this.binHz) &&
+          this.held.some(
+            (p) => p.age >= 2 && Math.abs(p.pitch.midi - toMidi(hz)) < 0.5,
+          )
+        )
+          score *= 1.18;
         if (score > best) {
           best = score;
           bestHz = weightedHz / weight;
           strength = maximum;
+          supported =
+            (first > loudest * 0.1 &&
+              Math.max(second, third, fifth, seventh) > loudest * 0.055) ||
+            (!first && Math.min(second, third, fourth) > loudest * 0.055);
         }
       }
       if (best < loudest * 0.23 || strength < 0.001) break;
+      if (!pass && this.start <= 6) {
+        const refined = checkPeriod(
+          samples,
+          bestHz,
+          this.binHz * size,
+          this.floor,
+        );
+        if (refined >= this.floor) bestHz = refined;
+      }
       const midi = toMidi(bestHz);
       const prior = this.last.find((p) => Math.abs(p.midi - midi) < 0.4);
       if (!pitches.some((p) => Math.abs(p.midi - midi) < 0.8)) {
         pitches.push({
           midi: prior ? 0.75 * midi + 0.25 * prior.midi : midi,
           velocity: Math.min(1, Math.sqrt(5 * strength)),
+          supported,
         });
       }
       // Remove explained partials before looking for the next independent string.
       for (const peak of peaks) {
         const n = Math.round(peak.hz / bestHz);
-        if (
-          n > 0 &&
-          Math.abs(peak.hz - n * bestHz) <
-            Math.max(this.binHz * 2.5, peak.hz * 0.024)
-        )
+        if (n > 0 && Math.abs(peak.hz - n * bestHz) < peak.mask)
           peak.remaining = 0;
       }
     }
+    this.octaves.add(pitches, peaks, this.binHz, this.voices);
     // A strong onset speaks immediately. Ask weaker notes to persist through
     // one more frame, and bridge up to two missing frames of a held chord.
     const stable = pitches.filter(
@@ -216,14 +273,22 @@ export class Tracker {
         this.last.some((q) => Math.abs(q.midi - p.midi) < 0.38) ||
         this.held.some((q) => Math.abs(q.pitch.midi - p.midi) < 0.6),
     );
-    const current = stable.map((pitch) => ({ pitch, misses: 0 }));
-    for (const { pitch, misses } of this.held) {
-      if (current.length >= 6) break;
+    const current = stable.map((pitch) => {
+      const prior = this.held.find(
+        (n) => Math.abs(n.pitch.midi - pitch.midi) < 0.6,
+      );
+      return { pitch, misses: 0, age: (prior?.age ?? 0) + 1 };
+    });
+    for (const { pitch, misses, age } of this.held) {
+      if (current.length >= this.voices) break;
+      // Bridging a transient sideband before the first FFT fills lets
+      // an unconfirmed pitch survive long enough to trigger a MIDI note.
       if (
+        (age >= 3 || this.start >= 9) &&
         misses < 2 &&
         !pitches.some((p) => Math.abs(pitch.midi - p.midi) < 1.2)
       ) {
-        current.push({ pitch, misses: misses + 1 });
+        current.push({ pitch, misses: misses + 1, age });
       }
     }
     // Require one previously held voice and a continuous dominant pitch.

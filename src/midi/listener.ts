@@ -3,7 +3,12 @@ import { SoloTracker } from "./solo.ts";
 import { Focus } from "./focus.ts";
 
 export type ListenMode = "solo" | "poly";
-export interface Tracking {
+export interface Tuning {
+  /** Frequency of the lowest sounding open string, including any capo. */
+  floorHz?: number;
+  strings?: number;
+}
+export interface Tracking extends Tuning {
   epoch: number;
   mode: ListenMode | null;
 }
@@ -26,12 +31,19 @@ export class Listener {
   private tracker: Tracker | SoloTracker;
   private focus?: Focus;
   private audible = false;
-  constructor(rate: number, mode: ListenMode, kernel?: WebAssembly.Module) {
+  constructor(
+    rate: number,
+    mode: ListenMode,
+    kernel?: WebAssembly.Module,
+    tuning: Tuning = {},
+  ) {
     this.decimation = Math.max(1, Math.round(rate / 48000));
     const native = rate / this.decimation;
     const solo = mode === "solo";
-    this.ring = new Float32Array(solo ? 4096 : 8192);
-    this.tracker = solo ? new SoloTracker(native, kernel) : new Tracker(native);
+    this.tracker = solo
+      ? new SoloTracker(native, kernel, tuning.floorHz)
+      : new Tracker(native, tuning.strings, tuning.floorHz);
+    this.ring = new Float32Array(2 * this.tracker.window);
     if (!solo) this.focus = new Focus();
     this.until = this.stride = solo ? 256 : 512;
   }

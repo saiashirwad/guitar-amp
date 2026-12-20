@@ -3,9 +3,10 @@ import type { Pitch } from "./tracker.ts";
 
 /**
  * Single-string pitch from recent waveform recurrence. Call every 256 samples
- * with 2048 samples oldest first. No FFT grid or equal-temperament quantization.
+ * with 'window' samples oldest first. No FFT grid or pitch quantization.
  */
 export class SoloTracker {
+  readonly window: number;
   private readonly rate: number;
   private readonly stride: number;
   private readonly correlator;
@@ -23,15 +24,21 @@ export class SoloTracker {
   private sincePick = 0;
   private pickAge = Infinity;
 
-  constructor(sampleRate: number, module?: WebAssembly.Module) {
+  constructor(
+    sampleRate: number,
+    module?: WebAssembly.Module,
+    floorHz?: number,
+  ) {
     this.correlator = createCorrelator(module);
     this.stride = Math.max(1, Math.floor(sampleRate / 14500));
     this.rate = sampleRate / this.stride;
     this.minimum = Math.floor(this.rate / 1460);
-    this.maximum = Math.min(
-      Math.ceil(this.rate / 62),
-      Math.floor(1024 / this.stride) - 2,
-    );
+    // Only extend the lag range for low tunings. Allow half a semitone
+    // of detuning and retain two cycles even on an eight-string guitar.
+    const floor =
+      floorHz && floorHz > 0 ? Math.max(36, Math.min(62, floorHz * 0.97)) : 62;
+    this.maximum = Math.min(1022, Math.ceil(this.rate / floor));
+    this.window = (this.maximum + 1) * 2 * this.stride > 2048 ? 4096 : 2048;
     this.overlap = Math.ceil(this.rate * 0.007);
   }
 

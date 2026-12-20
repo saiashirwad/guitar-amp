@@ -16,6 +16,18 @@ test(
     assert.equal(result.detected, 6);
     assert.equal(measured.frames.flat().filter((n) => n.attack).length, 5);
 
+    // Check that octave recovery follows the newly struck strings and
+    // does not turn ordinary harmonics into additional voices.
+    for (const [name, attacks, minRecall] of [
+      ["A major strum", 5, 0.92],
+      ["Moving top voice", 3, 0.83],
+    ] as const) {
+      const fixture = material.find((f) => f.name === name)!;
+      const measured = score(analyze(fixture, false), truth(fixture)!, rate);
+      assert.equal(measured.detected, attacks, name);
+      assert.ok(measured.precision > 0.92 && measured.recall > minRecall, name);
+    }
+
     // Change the pick position within the audio hop, including the case
     // where the transient falls on the edge of the measurement window.
     let hits = 0;
