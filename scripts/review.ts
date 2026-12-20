@@ -10,6 +10,7 @@ import { gain, velocity, type Guitar } from "../src/midi/touch.ts";
 type State = {
   guitar: Guitar;
   transpose: number;
+  bendRange?: number;
   tracking: ListenMode | null;
   mode: PitchMode;
 };
@@ -98,6 +99,7 @@ export function replay(
         tuningChanged ||
         next.tracking !== state.tracking ||
         next.mode !== state.mode ||
+        next.bendRange !== state.bendRange ||
         next.transpose !== state.transpose
       )
         notes.stop();
@@ -116,6 +118,7 @@ export function replay(
         .map((p) => ({ ...p, velocity: velocity(p.velocity, g.sensitivity) })),
       state.mode,
       state.transpose,
+      state.bendRange,
     );
   }
   return events;

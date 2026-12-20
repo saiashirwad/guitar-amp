@@ -41,9 +41,21 @@ export function midiPanel(rig: Rig) {
       $("#poly").setAttribute("aria-pressed", String(!engine.solo));
     };
   const dialog = $<HTMLDialogElement>("#outputs"),
-    out = $<HTMLSelectElement>("#output");
+    out = $<HTMLSelectElement>("#output"),
+    range = $<HTMLSelectElement>("#bend-range");
   let devices: MIDIOutput[] = [],
     id = "";
+  function portInfo() {
+    $("#range-label").hidden = !out.value;
+    $("#port-info").textContent = out.value
+      ? "Channels 1–8 · Match the bend range on your instrument."
+      : devices.length
+        ? ""
+        : "No MIDI outputs detected.";
+    range.value =
+      out.value && out.value === id ? String(engine.snapshot().bendRange) : "2";
+  }
+  out.onchange = portInfo;
   function disconnected() {
     id = "";
     $("#ports").textContent = "MIDI out";
@@ -61,9 +73,7 @@ export function midiPanel(rig: Rig) {
         ...devices.map((p) => new Option(p.name || p.id, p.id)),
       );
       out.value = id;
-      $("#port-info").textContent = devices.length
-        ? "Channels 1–8 · ±2 semitone bend range"
-        : "No MIDI outputs detected.";
+      portInfo();
       dialog.showModal();
     } catch (e) {
       $("#error").textContent = String(e);
@@ -73,7 +83,7 @@ export function midiPanel(rig: Rig) {
     e.preventDefault();
     const port = devices.find((p) => p.id === out.value);
     id = port?.id ?? "";
-    engine.setPort(port);
+    engine.setPort(port, Number(range.value));
     $("#ports").textContent = port ? "MIDI out ●" : "MIDI out";
     dialog.close();
   };

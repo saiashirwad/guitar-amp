@@ -217,6 +217,15 @@
       <form>
         <h2>MIDI output</h2>
         <select id="output" aria-label="MIDI output"></select>
+        <label id="range-label" hidden
+          >Bend range
+          <select id="bend-range">
+            <option value="2">±2 semitones</option>
+            <option value="12">±12 semitones</option>
+            <option value="24">±24 semitones</option>
+            <option value="48">±48 semitones</option>
+          </select>
+        </label>
         <small id="port-info"></small>
         <footer>
           <button type="button">Cancel</button><button>Apply</button>

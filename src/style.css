@@ -287,6 +287,10 @@ form select {
   border-radius: 8px;
   font-weight: 500;
 }
+#range-label {
+  display: grid;
+  gap: 6px;
+}
 footer {
   justify-content: end;
 }

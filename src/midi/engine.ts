@@ -32,7 +32,10 @@ export class MidiEngine {
       .filter((p) => p.velocity > floor)
       .slice(0, this.solo ? 1 : 8)
       .map((p) => ({
-        ...p,
+        midi: p.midi,
+        // Let the detector identify repicks. A velocity change during a
+        // bend should only adjust dynamics in the instrument bank.
+        attack: p.attack ?? false,
         velocity: velocity(p.velocity, this.guitar.sensitivity),
       }));
     this.render(this.last);
@@ -60,12 +63,16 @@ export class MidiEngine {
   }
   onDisconnect = () => {};
   private port?: MIDIOutput;
+  // Internal voices use the full floating point pitch. Keep one MIDI
+  // attack in the session log over slides of up to an octave as well.
+  private bendRange = 12;
   snapshot() {
     return {
       tracking: this.enabled ? (this.single ? "solo" : "poly") : null,
       instrument: this.instrument,
       mode: this.mode,
       transpose: this.transpose,
+      bendRange: this.bendRange,
       guitar: this.guitar,
     };
   }
@@ -98,9 +105,14 @@ export class MidiEngine {
     this.bank.select(this.instrument);
     if (this.enabled) this.render([]);
   }
-  setPort(port?: MIDIOutput) {
+  setPort(port?: MIDIOutput, range = 2) {
+    const next = port ? range : 12;
+    if (this.port === port && this.bendRange === next) return;
     this.notes.stop();
     this.port = port;
+    this.bendRange = next;
+    this.onSettings();
+    this.render(this.last);
   }
   select(index: number) {
     this.instrument = index;
@@ -117,7 +129,12 @@ export class MidiEngine {
     this.render(this.last);
   }
   private render(raw: Pitch[]) {
-    const played = this.notes.update(raw, this.mode, this.transpose);
+    const played = this.notes.update(
+      raw,
+      this.mode,
+      this.transpose,
+      this.bendRange,
+    );
     this.bank?.update(played, this.mode === "snap");
   }
   enable(enabled: boolean) {

@@ -28,7 +28,7 @@ export function matchPitches(pitches: Pitch[], previous: [number, number][]) {
 }
 
 // Preserve a voice's MIDI channel across frames, even when a bend crosses
-// another semitone. Each channel gets independent ±2 semitone pitch bend.
+// another semitone. The receiving instrument must use the same bend range.
 interface Voice {
   key: number;
   last: number;
@@ -50,7 +50,12 @@ export class Notes {
   stop() {
     for (const [ch, v] of this.voices) this.release(ch, v);
   }
-  update(input: Pitch[], mode: PitchMode, transpose: number): Pitch[] {
+  update(
+    input: Pitch[],
+    mode: PitchMode,
+    transpose: number,
+    bendRange = 2,
+  ): Pitch[] {
     const pitches = input.slice(0, 8).map((p) => ({
       ...p,
       midi: Math.max(0, Math.min(127, p.midi + transpose)),
@@ -86,9 +91,9 @@ export class Notes {
         // Preserve small vibrato as well as full bends.
         midi = Math.round(center) + delta;
       }
-      // The wheel saturates at ±2. A few cents of overshoot at the top
-      // of a whole-step bend should not fire a second attack.
-      const limit = mode === "snap" ? 0.5 : mode === "bend" ? 2.02 : 2;
+      // Allow two cents of overshoot at the end of a centered bend.
+      const limit =
+        mode === "snap" ? 0.5 : bendRange + (mode === "bend" ? 0.02 : 0);
       if (voice && Math.abs(midi - voice.key) > limit) {
         this.release(ch, voice);
         voice = undefined;
@@ -96,7 +101,7 @@ export class Notes {
       const key = voice?.key ?? Math.round(midi);
       const wheel = Math.min(
         16383,
-        Math.max(0, Math.round(8192 + 4096 * (midi - key))),
+        Math.max(0, Math.round(8192 + (8192 * (midi - key)) / bendRange)),
       );
       if (wheel !== voice?.wheel)
         this.send([0xe0 + ch, wheel & 127, wheel >> 7]);
