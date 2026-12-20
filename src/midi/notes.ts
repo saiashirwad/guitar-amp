@@ -34,7 +34,7 @@ export class Notes {
     for (const [ch, v] of this.voices) this.release(ch, v);
   }
   update(input: Pitch[], mode: PitchMode, transpose: number): Pitch[] {
-    const pitches = input.slice(0, 6).map((p) => ({
+    const pitches = input.slice(0, 8).map((p) => ({
       ...p,
       midi: Math.max(0, Math.min(127, p.midi + transpose)),
     }));

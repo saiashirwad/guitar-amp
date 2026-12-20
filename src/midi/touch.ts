@@ -1,4 +1,7 @@
+import type { Setup } from "./position.ts";
 export interface Guitar {
+  setup?: Setup;
+  pickup?: string;
   name: string;
   gainDb: number;
   sensitivity: number;
