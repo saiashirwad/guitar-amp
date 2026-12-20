@@ -1,3 +1,4 @@
+import { fretDisplay } from "./fret-display.ts";
 import type { Rig } from "./amp/audio.ts";
 import { hz, label, type PitchMode } from "./midi/notes.ts";
 
@@ -38,12 +39,13 @@ export function midiPanel(rig: Rig) {
     shift = 0;
     settings();
   };
-  const cards = Array.from({ length: 6 }, () => {
+  const cards = Array.from({ length: 8 }, () => {
     const card = document.createElement("div");
     card.innerHTML = "<b>–</b><small></small>";
     $("#pitches").append(card);
     return card;
   });
+  fretDisplay(rig);
   const keys = new Map<number, HTMLButtonElement>();
   let white = 0;
   for (let n = 36; n <= 84; n++) {
@@ -146,7 +148,7 @@ export function midiPanel(rig: Rig) {
       );
       out.value = id;
       $("#port-info").textContent = devices.length
-        ? "Channels 1–6 · ±2 semitone bend range"
+        ? "Channels 1–8 · ±2 semitone bend range"
         : "No MIDI outputs detected.";
       dialog.showModal();
     } catch (e) {

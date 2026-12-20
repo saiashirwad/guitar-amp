@@ -87,7 +87,44 @@
               </div>
             </div>
             <div id="pitches" aria-label="Played notes"></div>
-            <div id="keyboard" aria-label="Play instrument"></div>
+            <div class="instrument-view">
+              <div class="tab-tools">
+                <div
+                  class="comparison"
+                  role="group"
+                  aria-label="Instrument view"
+                >
+                  <button id="show-neck" aria-pressed="true">Frets</button>
+                  <button id="show-tab" aria-pressed="false">Tab</button>
+                  <button id="show-keys" aria-pressed="false">Keys</button>
+                </div>
+                <button id="setup" title="Tuning and string calibration">
+                  Standard
+                </button>
+              </div>
+              <div id="fret-display">
+                <canvas
+                  id="neck"
+                  role="img"
+                  aria-label="Guitar fretboard"
+                ></canvas>
+                <div
+                  id="phrase"
+                  aria-label="Recent guitar tablature"
+                  tabindex="0"
+                  hidden
+                >
+                  <canvas id="tab"></canvas>
+                </div>
+                <div id="readout">
+                  <span id="playing"></span
+                  ><span id="confidence"
+                    >Solid · identified　 Outline · possible</span
+                  >
+                </div>
+              </div>
+              <div id="keyboard" aria-label="Play instrument" hidden></div>
+            </div>
             <div class="color">
               <label>Tone<input id="color" type="range" value="50" /></label>
               <label>Room<input id="space" type="range" value="22" /></label>
@@ -166,6 +203,14 @@
           maxlength="32"
           required
         />
+        <div class="comparison profile-tabs">
+          <button type="button" id="touch-tab" aria-pressed="true">
+            Touch
+          </button>
+          <button type="button" id="strings-tab" aria-pressed="false">
+            Strings
+          </button>
+        </div>
         <div class="profile-row">
           <meter
             id="level"
@@ -176,25 +221,54 @@
             optimum=".65"
           ></meter>
           <button type="button" id="learn">Calibrate</button>
+          <button type="button" id="learn-strings" hidden>Learn strings</button>
         </div>
-        <small id="instructions" role="status"></small>
-        <label
-          >Input gain <output></output
-          ><input
-            type="range"
-            id="gainDb"
-            aria-label="Input gain"
-            min="-18"
-            max="24"
-        /></label>
-        <label
-          >Touch sensitivity <output></output
-          ><input type="range" id="sensitivity" aria-label="Touch sensitivity"
-        /></label>
-        <label
-          >Ignore faint notes <output></output
-          ><input type="range" id="threshold" aria-label="Ignore faint notes"
-        /></label>
+        <div id="strings-pane" hidden>
+          <small id="pluck" role="status"></small>
+          <fieldset id="setup-fields">
+            <label>Tuning<select id="tuning"></select></label>
+            <div id="open-strings"></div>
+            <div class="profile-row">
+              <label>Strings<select id="string-count"></select></label>
+              <label>Capo<select id="capo"></select></label>
+              <label>Frets<select id="fret-count"></select></label>
+            </div>
+            <label
+              >Pickup<select id="pickup">
+                <option value="">Unspecified</option>
+                <option>Neck</option>
+                <option>Neck + middle</option>
+                <option>Middle</option>
+                <option>Bridge + middle</option>
+                <option>Bridge</option>
+                <option>Both</option>
+              </select></label
+            >
+          </fieldset>
+        </div>
+        <div id="touch-pane">
+          <small id="instructions" role="status"></small>
+          <label
+            >Input gain <output></output
+            ><input
+              type="range"
+              id="gainDb"
+              aria-label="Input gain"
+              min="-18"
+              max="24"
+          /></label>
+          <label
+            >Touch sensitivity <output></output
+            ><input
+              type="range"
+              id="sensitivity"
+              aria-label="Touch sensitivity"
+          /></label>
+          <label
+            >Ignore faint notes <output></output
+            ><input type="range" id="threshold" aria-label="Ignore faint notes"
+          /></label>
+        </div>
         <footer>
           <button type="button">Cancel</button
           ><button id="save-guitar">Save</button>
@@ -212,7 +286,7 @@
           >
           <p>
             <small
-              >Palm mutes arranged and trimmed from
+              >Palm mutes and chord classifier training samples from
               <a href="https://zenodo.org/records/14963133">Guitar-TECHS</a> by
               Hegel Pedroza, Wallace Abreu, Ryan M. Corey and Iran R. Roman,
               <a href="https://creativecommons.org/licenses/by/4.0/"

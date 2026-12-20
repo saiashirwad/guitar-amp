@@ -1,3 +1,4 @@
+import { detectorTuning, standard } from "../src/midi/setup.ts";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -13,7 +14,13 @@ type State = {
   mode: PitchMode;
 };
 type Change = State & { ms: number };
-type Log = { events: number[][]; markers: number[]; changes: Change[] };
+type Log = {
+  tab?: number[][];
+  tabTruncated?: boolean;
+  events: number[][];
+  markers: number[];
+  changes: Change[];
+};
 type Note = { ms: number; key: number; velocity: number; end: number };
 
 export function inspect(events: number[][], duration: number) {
@@ -71,19 +78,26 @@ export function replay(
     if ((bytes[0] & 240) !== 224) events.push([ms, ...bytes]);
   });
   const create = (s: State) =>
-    s.tracking ? new Listener(rate, s.tracking, kernel) : undefined;
+    s.tracking
+      ? new Listener(rate, s.tracking, kernel, detectorTuning(s.guitar.setup))
+      : undefined;
   let listener = create(state);
   for (let i = 0; i < samples.length; i += 128) {
     ms = Math.round((i * 1000) / rate);
     while (index < changes.length && changes[index].ms <= ms) {
       const next = changes[index++];
+      const tuningChanged =
+        JSON.stringify(next.guitar.setup ?? standard()) !==
+        JSON.stringify(state.guitar.setup ?? standard());
       if (
+        tuningChanged ||
         next.tracking !== state.tracking ||
         next.mode !== state.mode ||
         next.transpose !== state.transpose
       )
         notes.stop();
-      if (next.tracking !== state.tracking) listener = create(next);
+      if (tuningChanged || next.tracking !== state.tracking)
+        listener = create(next);
       state = next;
     }
     if (!listener) continue;
@@ -144,6 +158,17 @@ if (import.meta.main) {
         guitar: meta.guitar.name,
         durationMs: duration,
         markers: log.markers,
+        ...(target === id && log.tab
+          ? {
+              tab: log.tab,
+              tabTruncated: log.tabTruncated,
+              setup: meta.guitar.setup,
+              setupChanges: log.changes.map((c) => ({
+                ms: c.ms,
+                setup: c.guitar.setup,
+              })),
+            }
+          : {}),
         threshold,
         recorded: meta.finishedAt ? report(log.events) : null,
         replay: report(

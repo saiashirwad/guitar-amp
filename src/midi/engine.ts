@@ -4,9 +4,28 @@ import type { Pitch } from "./tracker.ts";
 
 import { Room } from "./room.ts";
 import type { Detection, Tracking } from "./listener.ts";
-import { defaultGuitar, velocity } from "./touch.ts";
+import TabWorker from "./transcribe-worker.ts?worker&inline";
+import { standard, detectorTuning } from "./setup.ts";
+import type { Transcription } from "./transcription.ts";
+import { defaultGuitar, velocity, type Guitar } from "./touch.ts";
 export class MidiEngine {
   guitar = defaultGuitar();
+  private analyst?: Worker;
+  onSetup = (_guitar: Guitar) => {};
+  onTab = (_tab: Transcription) => {};
+  onRecordedTab = (_tab: Transcription) => {};
+  onAnalysisError = () => {};
+  configure(guitar: Guitar) {
+    const changed =
+      JSON.stringify(this.guitar.setup ?? standard()) !==
+      JSON.stringify(guitar.setup ?? standard());
+    const newGate = this.guitar.threshold !== guitar.threshold;
+    this.guitar = structuredClone(guitar);
+    this.onSetup(this.guitar);
+    if (changed) this.restart();
+    else if (newGate)
+      this.analyst?.postMessage({ threshold: guitar.threshold });
+  }
   private epoch = 0;
   private last: Pitch[] = [];
   private message?: MessagePort;
@@ -152,10 +171,50 @@ export class MidiEngine {
     this.notes.stop();
     this.bank?.stop();
     this.paint([]);
+    this.analyst?.terminate();
+    this.analyst = undefined;
+    this.onTab({ frame: 0, notes: [] });
     const tracking: Tracking = {
+      ...detectorTuning(this.guitar.setup),
       epoch: ++this.epoch,
       mode: this.enabled && this.playing ? (this.solo ? "solo" : "poly") : null,
     };
-    this.message?.postMessage({ tracking });
+    if (!this.message || !this.context) return;
+    if (tracking.mode) {
+      try {
+        const worker = (this.analyst = new TabWorker());
+        const { port1, port2 } = new MessageChannel();
+        const rate = this.context.sampleRate;
+        worker.onmessage = ({ data }: { data: Transcription }) => {
+          if (this.analyst !== worker || !this.context) return;
+          this.onRecordedTab(data);
+          if (
+            !data.notes.length ||
+            this.context.currentTime - data.frame / rate < 0.35
+          )
+            this.onTab(data);
+        };
+        worker.onerror = () => {
+          if (this.analyst === worker) this.onAnalysisError();
+          worker.terminate();
+        };
+        worker.postMessage(
+          {
+            port: port1,
+            rate,
+            setup: this.guitar.setup ?? standard(),
+            poly: !this.single,
+            threshold: this.guitar.threshold,
+          },
+          [port1],
+        );
+        this.message.postMessage({ tracking, analysis: port2 }, [port2]);
+        return;
+      } catch {
+        this.analyst?.terminate();
+        this.onAnalysisError();
+      }
+    }
+    this.message.postMessage({ tracking });
   }
 }

@@ -26,6 +26,7 @@ import { instruments } from "./midi/bank.ts";
 import { profiles } from "./profiles.ts";
 import { midiPanel } from "./panel.ts";
 import "./midi.css";
+import "./fret-display.css";
 function icons() {
   createIcons({
     icons: {

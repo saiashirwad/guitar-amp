@@ -21,10 +21,17 @@ class AmpProcessor extends AudioWorkletProcessor {
   private calibrationBlock?: Float32Array;
   private peak = 0;
   private measured = 0;
-  private listen({ mode, epoch }: Tracking) {
+  private analysis?: MessagePort;
+  private dryBlock = new Float32Array(512);
+  private filled = 0;
+  private listen(tracking: Tracking, port?: MessagePort) {
+    const { mode, epoch } = tracking;
+    this.analysis?.close();
+    this.analysis = port;
+    this.filled = 0;
     this.epoch = epoch;
     this.listener = mode
-      ? new Listener(sampleRate, mode, this.kernel)
+      ? new Listener(sampleRate, mode, this.kernel, tracking)
       : undefined;
     // Finish the monitor fade before freeing cycles for MIDI.
     this.idleAfter = Math.round(0.035 * sampleRate);
@@ -46,7 +53,7 @@ class AmpProcessor extends AudioWorkletProcessor {
           ? new Capture(this.port, data.capture, currentFrame)
           : undefined;
       }
-      if (data.tracking) this.listen(data.tracking);
+      if (data.tracking) this.listen(data.tracking, data.analysis);
       if (data.gain !== undefined) this.gainTarget = data.gain;
       if (data.monitor !== undefined) {
         this.monitor = data.monitor;
@@ -99,6 +106,22 @@ class AmpProcessor extends AudioWorkletProcessor {
           epoch: this.epoch,
           frame: currentFrame + input.length,
         });
+      // Deliver audio directly to a worker. Never await its results in the
+      // audio thread. The synth always receives its detection first.
+      if (this.analysis) {
+        const frame = currentFrame + input.length;
+        if (this.filled + input.length > this.dryBlock.length) {
+          this.dryBlock = new Float32Array(Math.max(512, input.length));
+          this.filled = 0;
+        }
+        this.dryBlock.set(input, this.filled);
+        this.filled += input.length;
+        if (this.filled === this.dryBlock.length) {
+          this.analysis.postMessage({ frame, audio: this.dryBlock });
+          this.filled = 0;
+        }
+        if (pitches) this.analysis.postMessage({ frame, pitches });
+      }
       if (this.idleAfter <= 0) {
         out.fill(0);
         return true;

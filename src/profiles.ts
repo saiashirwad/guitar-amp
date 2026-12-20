@@ -1,3 +1,5 @@
+import { stringPanel } from "./string-panel.ts";
+import { validSetup } from "./midi/setup.ts";
 import type { Rig } from "./amp/audio.ts";
 import { calibrate, duration, stages } from "./midi/calibration.ts";
 import { label } from "./midi/notes.ts";
@@ -15,6 +17,7 @@ function restore(): { list: Guitar[]; selected: number } {
       state.list.every(
         (g: Guitar) =>
           typeof g.name === "string" &&
+          (!g.setup || validSetup(g.setup)) &&
           params.every((k) => Number.isFinite(g[k])) &&
           Math.abs(g.gainDb) <= 24,
       ) &&
@@ -48,6 +51,16 @@ export function profiles(rig: Rig) {
     }
     rig.configure(current());
   }
+  const strings = stringPanel(rig, current, apply);
+  function page(stringsVisible: boolean) {
+    if (learning !== undefined || strings.running) return;
+    $("#touch-pane").hidden = $("#learn").hidden = stringsVisible;
+    $("#strings-pane").hidden = $("#learn-strings").hidden = !stringsVisible;
+    $("#touch-tab").setAttribute("aria-pressed", String(!stringsVisible));
+    $("#strings-tab").setAttribute("aria-pressed", String(stringsVisible));
+  }
+  $("#touch-tab").onclick = () => page(false);
+  $("#strings-tab").onclick = () => page(true);
   function stopLearn() {
     if (learning !== undefined) rig.monitor(rig.connected);
     clearTimeout(learning);
@@ -56,10 +69,12 @@ export function profiles(rig: Rig) {
     learning = undefined;
     learn.disabled = !rig.connected;
     $("#save-guitar").disabled = false;
+    $("#strings-tab").disabled = false;
     learn.textContent = "Calibrate";
   }
   function show() {
     stopLearn();
+    strings.draw();
     const pitches = current().calibration?.pitches;
     message.textContent = Array.isArray(pitches)
       ? "Calibrated · " + pitches.map(label).join(" ")
@@ -96,6 +111,7 @@ export function profiles(rig: Rig) {
   };
   rig.onPeak = (peak, block, rate) => {
     level.value = Math.max(level.value * 0.88, Math.sqrt(peak));
+    if (block && strings.running) return strings.push(block, rate);
     if (!block || learning === undefined) return;
     samples ??= new Float32Array(rate * duration);
     const count = Math.min(samples.length - position, block.length);
@@ -112,7 +128,7 @@ export function profiles(rig: Rig) {
     const recording = samples;
     stopLearn();
     try {
-      const settings = calibrate(recording, rate);
+      const settings = calibrate(recording, rate, current().setup);
       Object.assign(current(), settings);
       apply();
       message.textContent =
@@ -126,6 +142,7 @@ export function profiles(rig: Rig) {
   learn.onclick = () => {
     message.textContent = stages[0].prompt;
     learn.disabled = true;
+    $("#strings-tab").disabled = true;
     $("#save-guitar").disabled = true;
     learn.textContent = stages[0].end + " s";
     learning = window.setTimeout(
@@ -137,21 +154,25 @@ export function profiles(rig: Rig) {
     );
     rig.monitor(true, true);
   };
-  $("#touch").onclick = () => {
+  function open(tab: boolean) {
+    page(tab);
     draft = structuredClone(saved);
     show();
     level.value = 0;
     rig.monitor(rig.connected);
     modal.showModal();
-  };
+  }
+  $("#touch").onclick = () => open(false);
+  $("#setup").onclick = () => open(true);
   modal.onclose = () => {
+    strings.stop();
     stopLearn();
     rig.monitor(false);
     rig.configure(saved.list[saved.selected]);
   };
   $("#profiles form").onsubmit = (e) => {
     e.preventDefault();
-    if (learning !== undefined) return;
+    if (learning !== undefined || strings.running) return;
     if (!current().name.trim()) {
       name.focus();
       return;

@@ -487,7 +487,7 @@ footer {
     grid-template-columns: auto auto 1fr auto;
     gap: 18px 12px;
   }
-  .comparison {
+  .transport .comparison {
     grid-column: 1/3;
   }
   .volume {
@@ -589,7 +589,7 @@ footer {
   .bezel {
     padding: 10px;
   }
-  .comparison {
+  .transport .comparison {
     padding: 4px;
   }
 }

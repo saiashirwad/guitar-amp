@@ -22,7 +22,7 @@ export class Rig {
     return !!this.stream;
   }
   configure(guitar: Guitar) {
-    this.midi.guitar = { ...guitar };
+    this.midi.configure(guitar);
     this.onSettings();
     this.amp?.port.postMessage({ gain: this.connected ? gain(guitar) : 1 });
   }
