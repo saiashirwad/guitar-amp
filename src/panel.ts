@@ -1,4 +1,3 @@
-import { fretDisplay } from "./fret-display.ts";
 import type { Rig } from "./amp/audio.ts";
 import type { PitchMode } from "./midi/notes.ts";
 
@@ -34,7 +33,6 @@ export function midiPanel(rig: Rig) {
     shift = 0;
     settings();
   };
-  fretDisplay(rig);
   for (const id of ["solo", "poly"])
     $("#" + id).onclick = () => {
       if (engine.solo === (id === "solo")) return;

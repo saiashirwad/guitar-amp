@@ -3,7 +3,6 @@ import type { Guitar } from "./midi/touch.ts";
 import { label } from "./midi/notes.ts";
 import { tunings, tuningName, standard } from "./midi/setup.ts";
 import { OpenStringTuner } from "./midi/tuner.ts";
-import { StringLesson } from "./midi/string-lesson.ts";
 
 const byId = <T extends HTMLElement = HTMLButtonElement>(id: string) =>
   document.getElementById(id) as T;
@@ -18,9 +17,7 @@ export function stringPanel(
     frets = byId<HTMLSelectElement>("fret-count"),
     pickup = byId<HTMLSelectElement>("pickup");
   const strings = byId("open-strings"),
-    learn = byId("learn-strings"),
     status = byId("pluck");
-  let running = false;
   let tuner: OpenStringTuner | undefined;
   let resting = "";
   let holdUntil = 0;
@@ -33,9 +30,6 @@ export function stringPanel(
     clearReading();
     rig.monitor(rig.connected, visible && rig.connected);
   }
-  let learned: number[] = [];
-  let lesson: StringLesson | undefined;
-  let timeout: number | undefined;
   function setup() {
     return (current().setup ??= standard());
   }
@@ -72,14 +66,10 @@ export function stringPanel(
       }),
     );
     tuner = undefined;
-    resting = s.stiffness
-      ? "Strings learned · " + s.open.map((m) => label(m + s.capo)).join(" ")
-      : rig.connected
-        ? "Pluck an open string to check tuning."
-        : "Connect a guitar to learn its strings.";
+    resting = rig.connected
+      ? "Pluck an open string to check tuning."
+      : s.open.map((m) => label(m + s.capo)).join(" ");
     status.textContent = resting;
-    learn.disabled = !rig.connected;
-    learn.textContent = s.stiffness ? "Relearn strings" : "Learn strings";
   }
   function change() {
     delete setup().stiffness;
@@ -112,56 +102,8 @@ export function stringPanel(
     current().pickup = pickup.value;
     change();
   };
-  function stop() {
-    if (!running) return;
-    running = false;
-    clearTimeout(timeout);
-    lesson = undefined;
-    learned = [];
-    monitor(true);
-    for (const id of ["save-guitar", "guitars", "add-guitar", "touch-tab"])
-      byId(id).disabled = false;
-    byId<HTMLFieldSetElement>("setup-fields").disabled = false;
-    draw();
-  }
-  function prompt(error = "") {
-    const { open, capo } = setup();
-    status.textContent =
-      error ||
-      "Pluck string " +
-        (open.length - learned.length) +
-        " · " +
-        label(open[learned.length] + capo) +
-        "　" +
-        learned.length +
-        "/" +
-        open.length;
-    Array.from(strings.children).forEach((row, i) => {
-      row.classList.toggle("learned", i < learned.length);
-      row.classList.toggle("listening", i === learned.length);
-    });
-    clearTimeout(timeout);
-    timeout = window.setTimeout(() => {
-      stop();
-      status.textContent = resting =
-        "No clear input. Check the channel and try again.";
-    }, 30000);
-  }
-  learn.onclick = () => {
-    if (running) return stop();
-    if (!rig.connected) return;
-    clearReading();
-    running = true;
-    for (const id of ["save-guitar", "guitars", "add-guitar", "touch-tab"])
-      byId(id).disabled = true;
-    byId<HTMLFieldSetElement>("setup-fields").disabled = true;
-    learn.textContent = "Stop";
-    rig.monitor(true, true);
-    prompt();
-  };
   return {
     draw,
-    stop,
     monitor,
     tune(block: Float32Array, rate: number) {
       tuner ??= new OpenStringTuner(rate, setup());
@@ -185,29 +127,6 @@ export function stringPanel(
           : Math.abs(cents) + "¢ " + (cents < 0 ? "flat" : "sharp");
       const message = "S" + string + " · " + label(target) + " · " + deviation;
       if (status.textContent !== message) status.textContent = message;
-    },
-    get running() {
-      return running;
-    },
-    push(block: Float32Array, rate: number) {
-      if (!running) return;
-      lesson ??= new StringLesson(rate);
-      const s = setup(),
-        midi = s.open[learned.length] + s.capo;
-      const pluck = lesson.push(block, midi);
-      if (!pluck) return;
-      if ("error" in pluck) {
-        prompt(pluck.error + " · " + label(midi));
-        return;
-      }
-      learned.push(pluck.stiffness);
-      if (learned.length === s.open.length) {
-        s.stiffness = learned;
-        stop();
-        apply();
-        status.textContent = resting =
-          "All strings learned. Save to keep this setup.";
-      } else prompt();
     },
   };
 }

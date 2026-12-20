@@ -16,13 +16,13 @@ body {
   margin: 0;
 }
 main {
-  width: min(91%, 1512px);
+  width: min(91%, 912px);
   min-height: 100svh;
   margin: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(22px, 6vh, 80px);
+  gap: clamp(24px, 4.5vh, 42px);
   padding-block: clamp(18px, 4vh, 56px);
 }
 #startup {
@@ -162,13 +162,11 @@ footer button:last-child:hover {
   border-radius: 50%;
   background: currentColor;
 }
-.performance {
-  display: grid;
-  gap: clamp(18px, 3vh, 36px);
-  min-width: 0;
-}
 .controls {
-  gap: clamp(12px, 2.1vw, 36px);
+  gap: clamp(12px, 2.1vw, 28px);
+  justify-content: space-between;
+  border-block: 1px solid #dcded3;
+  padding-block: clamp(22px, 4vh, 38px);
 }
 .comparison,
 .transpose {
@@ -200,7 +198,6 @@ footer button:last-child:hover {
   width: 5em;
 }
 #setup {
-  margin-left: auto;
   padding-right: 2px;
 }
 #setup svg {
@@ -303,7 +300,7 @@ details {
 summary {
   cursor: pointer;
 }
-@media (max-width: 800px) {
+@media (max-width: 860px) {
   main {
     width: 93%;
     font-size: 14px;
@@ -327,6 +324,7 @@ summary {
   }
   #setup {
     grid-area: 2/2;
+    justify-self: end;
   }
   .transpose {
     padding: 0;
@@ -355,7 +353,7 @@ summary {
   }
   .transport {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 14px;
   }
   .volume {

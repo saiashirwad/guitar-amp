@@ -1,5 +1,5 @@
 import { stringPanel } from "./string-panel.ts";
-import { validSetup } from "./midi/setup.ts";
+import { standard, tuningName, validSetup } from "./midi/setup.ts";
 import type { Rig } from "./amp/audio.ts";
 import { calibrate, duration, stages } from "./midi/calibration.ts";
 import { label } from "./midi/notes.ts";
@@ -53,13 +53,19 @@ export function profiles(rig: Rig) {
       input.parentElement!.querySelector("output")!.value =
         input.value + (k === "gainDb" ? " dB" : "%");
     }
-    rig.configure(current());
+    configure(current());
+  }
+  function configure(guitar: Guitar) {
+    const setup = guitar.setup ?? standard();
+    $("#setup span").textContent =
+      tuningName(setup) + (setup.capo ? " · capo " + setup.capo : "");
+    rig.configure(guitar);
   }
   const strings = stringPanel(rig, current, apply);
   function page(stringsVisible: boolean) {
-    if (learning !== undefined || strings.running) return;
+    if (learning !== undefined) return;
     $("#touch-pane").hidden = $("#learn").hidden = stringsVisible;
-    $("#strings-pane").hidden = $("#learn-strings").hidden = !stringsVisible;
+    $("#strings-pane").hidden = !stringsVisible;
     if (modal.open) strings.monitor(stringsVisible);
     $("#touch-tab").setAttribute("aria-pressed", String(!stringsVisible));
     $("#strings-tab").setAttribute("aria-pressed", String(stringsVisible));
@@ -117,7 +123,6 @@ export function profiles(rig: Rig) {
   };
   rig.onPeak = (peak, block, rate) => {
     level.value = Math.max(level.value * 0.88, Math.sqrt(peak));
-    if (block && strings.running) return strings.push(block, rate);
     if (block && modal.open && !$("#strings-pane").hidden)
       return strings.tune(block, rate);
     if (!block || learning === undefined) return;
@@ -174,14 +179,13 @@ export function profiles(rig: Rig) {
   $("#touch").onclick = () => open(false);
   $("#setup").onclick = () => open(true);
   modal.onclose = () => {
-    strings.stop();
     stopLearn();
     rig.monitor(false);
-    rig.configure(saved.list[saved.selected]);
+    configure(saved.list[saved.selected]);
   };
   $("#profiles form").onsubmit = (e) => {
     e.preventDefault();
-    if (learning !== undefined || strings.running) return;
+    if (learning !== undefined) return;
     if (!current().name.trim()) {
       name.focus();
       return;
@@ -199,6 +203,6 @@ export function profiles(rig: Rig) {
     $("#touch").title = "Guitar profiles · " + current().name;
     modal.close();
   };
-  rig.configure(current());
+  configure(current());
   $("#touch").title = "Guitar profiles · " + current().name;
 }

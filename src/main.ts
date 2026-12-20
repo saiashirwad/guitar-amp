@@ -17,7 +17,6 @@ import { sessions } from "./sessions/panel.ts";
 import { transport } from "./transport.ts";
 import "./style.css";
 import "./midi.css";
-import "./fret-display.css";
 
 const rig = new Rig();
 const instrument = document.querySelector<HTMLSelectElement>("#instrument")!;

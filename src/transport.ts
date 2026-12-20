@@ -1,8 +1,7 @@
 import { riffs } from "./riffs.ts";
 import riff from "./guitar.mp3?inline";
 import type { Rig } from "./amp/audio.ts";
-import { fourths, tuningName } from "./midi/setup.ts";
-import stiffness from "./fourths-strings.json";
+import { tuningName } from "./midi/setup.ts";
 
 export function transport(rig: Rig, icons: () => void) {
   const $ = <T extends HTMLElement = HTMLButtonElement>(selector: string) =>
@@ -42,10 +41,7 @@ export function transport(rig: Rig, icons: () => void) {
         fetch(selected.url),
       ]);
       if (!response.ok) throw Error("Clip unavailable");
-      await rig.demo(
-        await response.arrayBuffer(),
-        selected === example ? { ...fourths(), stiffness } : undefined,
-      );
+      await rig.demo(await response.arrayBuffer());
       loop = true;
     } catch (error) {
       stop();

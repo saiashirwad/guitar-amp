@@ -1,5 +1,3 @@
-import { TabLog } from "./tab.ts";
-import type { Transcription } from "../midi/transcription.ts";
 import type { Rig } from "../amp/audio.ts";
 
 export type Block = { capture: number } & (
@@ -44,7 +42,6 @@ export class Take {
   private pending = 0;
   private failed = false;
   private start = 0;
-  private positions = new TabLog();
   private events: number[][] = [];
   private changes: unknown[] = [];
   private markers: number[] = [];
@@ -78,9 +75,6 @@ export class Take {
   midi(bytes: number[]) {
     this.events.push([this.time(), ...bytes]);
   }
-  tab(frame: Transcription) {
-    this.positions.append(frame, this.rig.clock.sampleRate, this.start);
-  }
   mark() {
     this.markers.push(this.time());
   }
@@ -109,8 +103,6 @@ export class Take {
         if (data.done)
           await request(path + "/finish", {
             events: this.events,
-            tab: this.positions.rows,
-            tabTruncated: this.positions.truncated,
             changes: this.changes,
             markers: this.markers,
           });

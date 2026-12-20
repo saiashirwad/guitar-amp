@@ -24,50 +24,40 @@
           <button id="connect"><span>Connect guitar</span></button>
         </div>
       </header>
-      <div class="performance">
-        <div class="controls">
-          <div class="comparison" role="group" aria-label="Tracking">
-            <button id="solo" aria-pressed="true" title="Single notes">
-              Solo
-            </button>
-            <button id="poly" aria-pressed="false" title="Chords">Poly</button>
-          </div>
-          <div class="comparison" role="group" aria-label="Pitch mode">
-            <button
-              id="snap"
-              aria-pressed="false"
-              title="Tune to the nearest semitone"
-            >
-              Snap
-            </button>
-            <button
-              id="bend"
-              aria-pressed="true"
-              title="Center the attack and follow bends"
-            >
-              Bend
-            </button>
-            <button id="exact" aria-pressed="false" title="Use measured pitch">
-              Exact
-            </button>
-          </div>
-          <div class="transpose" role="group" aria-label="Transpose">
-            <button id="lower" aria-label="Down one semitone">−</button>
-            <button id="shift" title="Reset transposition">0 st</button>
-            <button id="raise" aria-label="Up one semitone">+</button>
-          </div>
-          <button id="setup" title="Tuning and string calibration">
-            <span>All fourths</span><i data-lucide="chevron-down"></i>
+      <div class="controls">
+        <div class="comparison" role="group" aria-label="Tracking">
+          <button id="solo" aria-pressed="false" title="Single notes">
+            Solo
+          </button>
+          <button id="poly" aria-pressed="true" title="Chords">Poly</button>
+        </div>
+        <div class="comparison" role="group" aria-label="Pitch mode">
+          <button
+            id="snap"
+            aria-pressed="false"
+            title="Tune to the nearest semitone"
+          >
+            Snap
+          </button>
+          <button
+            id="bend"
+            aria-pressed="true"
+            title="Center the attack and follow bends"
+          >
+            Bend
+          </button>
+          <button id="exact" aria-pressed="false" title="Use measured pitch">
+            Exact
           </button>
         </div>
-        <div id="fret-display">
-          <canvas
-            id="neck"
-            role="img"
-            aria-label="Guitar fretboard"
-            title="Solid markers indicate confident positions. Outlines show estimates."
-          ></canvas>
+        <div class="transpose" role="group" aria-label="Transpose">
+          <button id="lower" aria-label="Down one semitone">−</button>
+          <button id="shift" title="Reset transposition">0 st</button>
+          <button id="raise" aria-label="Up one semitone">+</button>
         </div>
+        <button id="setup" title="Tuning and pitch range">
+          <span>All fourths</span><i data-lucide="chevron-down"></i>
+        </button>
       </div>
       <div class="transport">
         <div id="demo">
@@ -134,7 +124,7 @@
             Touch
           </button>
           <button type="button" id="strings-tab" aria-pressed="false">
-            Strings
+            Tuning
           </button>
         </div>
         <div class="profile-row">
@@ -147,7 +137,6 @@
             optimum=".65"
           ></meter>
           <button type="button" id="learn">Calibrate</button>
-          <button type="button" id="learn-strings" hidden>Learn strings</button>
         </div>
         <div id="strings-pane" hidden>
           <small id="pluck" role="status"></small>

@@ -89,7 +89,6 @@ export function sessions(rig: Rig) {
       display();
       if (dialog.open) void refresh();
     });
-  rig.midi.onRecordedTab = (tab) => current?.tab(tab);
   rig.midi.onMessage = (bytes) => current?.midi(bytes);
   rig.midi.onSettings = rig.onSettings = () => current?.change();
   window.addEventListener("beforeunload", (e) => {

@@ -22,14 +22,8 @@ class AmpProcessor extends AudioWorkletProcessor {
   private calibrationBlock?: Float32Array;
   private peak = 0;
   private measured = 0;
-  private analysis?: MessagePort;
-  private dryBlock = new Float32Array(512);
-  private filled = 0;
-  private listen(tracking: Tracking, port?: MessagePort) {
+  private listen(tracking: Tracking) {
     const { mode, epoch } = tracking;
-    this.analysis?.close();
-    this.analysis = port;
-    this.filled = 0;
     this.epoch = epoch;
     this.listener = mode
       ? new Listener(sampleRate, mode, this.kernel, tracking)
@@ -54,7 +48,7 @@ class AmpProcessor extends AudioWorkletProcessor {
           ? new Capture(this.port, data.capture, currentFrame)
           : undefined;
       }
-      if (data.tracking) this.listen(data.tracking, data.analysis);
+      if (data.tracking) this.listen(data.tracking);
       if (data.gain !== undefined) this.gainTarget = data.gain;
       if (data.monitor !== undefined) {
         this.monitor = data.monitor;
@@ -78,7 +72,7 @@ class AmpProcessor extends AudioWorkletProcessor {
       input = inputs[0]?.[0];
     this.recorder?.push(input, out.length);
     // A disconnected or silent graph can give us zero channels. A mute
-    // must advance both the string lesson and the detector release clock.
+    // must advance both touch calibration and the detector release clock.
     if (!input && this.blockSilence.length !== out.length)
       this.blockSilence = new Float32Array(out.length);
     const samples = input ?? this.blockSilence;
@@ -112,21 +106,6 @@ class AmpProcessor extends AudioWorkletProcessor {
           epoch: this.epoch,
           frame: currentFrame + samples.length,
         });
-      // Deliver audio directly to a worker. Never await its results in the
-      // audio thread. The synth always receives its detection first.
-      if (this.analysis) {
-        const frame = currentFrame + samples.length;
-        if (this.filled + samples.length > this.dryBlock.length) {
-          this.dryBlock = new Float32Array(Math.max(512, samples.length));
-          this.filled = 0;
-        }
-        this.dryBlock.set(samples, this.filled);
-        this.filled += samples.length;
-        if (this.filled === this.dryBlock.length) {
-          this.analysis.postMessage({ frame, audio: this.dryBlock });
-          this.filled = 0;
-        }
-      }
       if (this.idleAfter <= 0) {
         out.fill(0);
         return true;
