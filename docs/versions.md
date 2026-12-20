@@ -44,6 +44,7 @@ Each commit link resolves to the full SHA. Tags below use the `research/` prefix
 | [`2d20c83`](https://github.com/saiashirwad/guitar-amp/commit/2d20c83c5294132d5bfae53bd49bc1be8e46b88b) | — | Retire the live fretboard, positioning worker, calibration lesson and [position logging](sessions.md#pitch-only-tracking). |
 | [`3e5fd4a`](https://github.com/saiashirwad/guitar-amp/commit/3e5fd4afb3e4b5d67318361c116391284a25bb00) | — | Independent MIDI bends, longer slides and selectable receiver range. |
 | [`bc32397`](https://github.com/saiashirwad/guitar-amp/commit/bc32397d0a700079ae026fc575a0c8e17fc08c75) | poly-expression | [Poly expression and harmonic rejection](poly-expression.md), [106 checks](measurements/bc32397d0a70-1797757884085.json) and [measurements](measurements/poly-expression-bc32397.json). |
+| [`fe9b165`](https://github.com/saiashirwad/guitar-amp/commit/fe9b165c845017cb77689a98c88b79dde3f712f5) | input-recorder | Separate [input recorder](input-recorder.md) with local WAV and opt-in private saving. [108 checks](measurements/fe9b165c8450-1797762175438.json). Live MIDI build unchanged. |
 
 ## Recover a version
 

@@ -12,6 +12,8 @@
 
 ## MIDI transcription
 
+[Record a guitar input](input-recorder.md) describes the separate recorder, local WAV playback, private saving and how to compare amp settings.
+
 [Polyphonic pitch and expression](poly-expression.md) covers the current pitch-only app, MIDI range, 216 synthetic phrases, 420 chord mixes and the tradeoff between fewer ghosts and missed attacks.
 
 [Dense chords and disappearing markers](dense-chords.md) covers the live voice verifier, 420 chord mixes, real performances, and checks for brief MIDI and fretboard errors in the all-fourths examples.
