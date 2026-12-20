@@ -151,5 +151,6 @@ export class OctaveHistory {
       }
     }
     this.octaves = next;
+    return prior;
   }
 }

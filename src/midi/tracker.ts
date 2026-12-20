@@ -1,3 +1,4 @@
+import { resolveHarmonicOverlaps } from "./poly-motion.ts";
 import {
   checkPeriod,
   harmonicSeries,
@@ -20,6 +21,8 @@ export interface Candidate extends Pitch {
   supported?: boolean;
   /** Strong evidence of a separate voice in the original spectrum. */
   verified?: boolean;
+  /** Independent partials confirm a voice coincident with a bass harmonic. */
+  overlapping?: boolean;
   /** A likely partial must not initiate a new MIDI voice. */
   uncertain?: boolean;
   /** Carried across a brief gap without a fresh measurement. */
@@ -298,6 +301,27 @@ export class Tracker {
         );
         if (refined >= this.floor) bestHz = refined;
       }
+      // During a strum a partial can pull the weighted estimate across
+      // a semitone. Prefer a strong fundamental that still matches the
+      // previous frame rather than interrupting that voice.
+      if (
+        this.held.length &&
+        bestHz < 200 &&
+        (this.start <= 8 || this.held.length <= 3)
+      ) {
+        const estimate = toMidi(bestHz);
+        const anchor = this.held.find(
+          (n) => Math.abs(n.pitch.midi - estimate) < 0.95,
+        );
+        if (anchor && Math.abs(anchor.pitch.midi - estimate) > 0.4) {
+          const peak = peaks.find(
+            (n) =>
+              n.strength >= 0.55 * loudest &&
+              Math.abs(toMidi(n.hz) - anchor.pitch.midi) < 0.2,
+          );
+          if (peak) bestHz = peak.hz;
+        }
+      }
       const midi = toMidi(bestHz);
       const prior = this.last.find((p) => Math.abs(p.midi - midi) < 0.4);
       if (!pitches.some((p) => Math.abs(p.midi - midi) < 0.8)) {
@@ -314,7 +338,12 @@ export class Tracker {
           peak.remaining = 0;
       }
     }
-    this.octaves.add(pitches, peaks, this.binHz, this.voices);
+    const priorPeaks = this.octaves.add(
+      pitches,
+      peaks,
+      this.binHz,
+      this.voices,
+    );
     this.verifier?.check(
       pitches,
       peaks,
@@ -323,11 +352,22 @@ export class Tracker {
       this.start,
       this.voices,
     );
+    // Wait for the initial strum to settle before looking for separate
+    // attacks hidden in the harmonics of already ringing notes.
+    if (this.start >= 15 && priorPeaks)
+      resolveHarmonicOverlaps(
+        pitches,
+        peaks,
+        this.held,
+        this.voices,
+        priorPeaks,
+      );
     // A strong onset speaks immediately. Ask weaker notes to persist through
     // one more frame, and bridge up to two missing frames of a held chord.
     const stable = pitches.filter(
       (p, i) =>
         i === 0 ||
+        p.overlapping ||
         this.last.some((q) => Math.abs(q.midi - p.midi) < 0.38) ||
         this.held.some((q) => Math.abs(q.pitch.midi - p.midi) < 0.6),
     );

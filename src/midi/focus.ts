@@ -48,9 +48,14 @@ export class Focus {
         if (p.bridged && !held) continue;
         const primary = p === top;
         let confirmations = primary ? 2 : 3;
-        // Brief treble peaks at the start of a strum can outrank the bass.
-        if (!held && p.midi > 70 && pitches.length > 1 && !p.verified)
-          confirmations = 4;
+        // A strum can briefly put an overtone first or pull a peak across
+        // a semitone boundary. Give an ambiguous new key time to settle
+        // without quantizing the pitch or delaying motion on held strings.
+        if (!held && pitches.length > 1 && !p.verified) {
+          if (p.midi > 70) confirmations = 5;
+          else if (Math.abs(p.midi - Math.round(p.midi)) > 0.3)
+            confirmations = 4;
+        }
         if (!primary && !p.verified) {
           const quiet =
             p.velocity < Math.max(0.13, max * (held ? 0.49 : 0.685));

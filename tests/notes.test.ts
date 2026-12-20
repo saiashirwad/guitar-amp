@@ -71,3 +71,53 @@ test("Poly keeps an independent strong chord tone and rejects a weak octave and 
       );
   }
 });
+
+test("Poly lets ambiguous strum peaks settle and follows a held slide", () => {
+  const focus = new Focus();
+  const play = (midi: number) =>
+    focus.select([note(midi), note(48)], false).map((n) => n.midi);
+  assert.deepEqual(play(60.55), []);
+  assert.deepEqual(play(60.51), []);
+  assert.deepEqual(play(60.2), [60.2, 48]);
+  for (const midi of [60.6, 61.1, 61.5, 62, 62.4])
+    assert.deepEqual(play(midi), [midi, 48]);
+
+  focus.reset();
+  for (let i = 0; i < 4; i++) assert.ok(!play(75).includes(75));
+  assert.deepEqual(play(75), [75, 48]);
+});
+
+test("One MIDI channel carries a long slide while the pedal tone remains stationary", () => {
+  for (const range of [2, 12, 24, 48]) {
+    const sent: number[][] = [];
+    const notes = new Notes((bytes) => sent.push(bytes));
+    const distance = Math.min(range, 7);
+    for (let i = 0; i <= distance * 5; i++) {
+      const pair = [note(59.15 + i / 5), note(50)];
+      const result = notes.update(
+        i % 2 ? pair.reverse() : pair,
+        "bend",
+        0,
+        range,
+      );
+      assert.ok(
+        Math.abs(Math.max(...result.map((p) => p.midi)) - (59 + i / 5)) < 1e-5,
+      );
+    }
+    const attacks = sent.filter(([op]) => (op & 240) === 144);
+    assert.deepEqual(
+      attacks.map(([op, key]) => [op, key]),
+      [
+        [144, 59],
+        [145, 50],
+      ],
+    );
+    assert.equal(sent.filter(([op]) => op === 225).length, 1);
+    const [, lo, hi] = sent.filter(([op]) => op === 224).at(-1)!;
+    const semitones = (((hi << 7) + lo - 8192) * range) / 8192;
+    assert.ok(Math.abs(semitones - distance) < 0.004);
+    notes.stop();
+    assert.deepEqual(sent.filter(([op]) => op === 224).at(-1), [224, 0, 64]);
+    assert.equal(sent.filter(([op]) => (op & 240) === 128).length, 2);
+  }
+});
