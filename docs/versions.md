@@ -41,6 +41,9 @@ Each commit link resolves to the full SHA. Tags below use the `research/` prefix
 | [`49d385a`](https://github.com/saiashirwad/guitar-amp/commit/49d385ae0c84b5fec13af6d33404f105bcfd3635) | — | Stabilize ambiguous markers and add full demo and dense strum probes. [Before traces](measurements/dense-bc5e724.json). |
 | [`c797eb3`](https://github.com/saiashirwad/guitar-amp/commit/c797eb3f04b361fc51cb4765b8bc3807531747ab) | — | Per-voice harmonic verifier and decay protection. [102 checks](measurements/c797eb3f04b3-1797756367320.json). |
 | [`dd2f769`](https://github.com/saiashirwad/guitar-amp/commit/dd2f769efcbdeee3756aa0aa0cdc7b5a4bf02e67) | dense-chords | [Zo release](dense-chords.md) with slot recovery, [103 checks](measurements/dd2f769efcbd-1797756667700.json) and [replay traces](measurements/dense-dd2f769.json). |
+| [`2d20c83`](https://github.com/saiashirwad/guitar-amp/commit/2d20c83c5294132d5bfae53bd49bc1be8e46b88b) | — | Retire the live fretboard, positioning worker, calibration lesson and [position logging](sessions.md#pitch-only-tracking). |
+| [`3e5fd4a`](https://github.com/saiashirwad/guitar-amp/commit/3e5fd4afb3e4b5d67318361c116391284a25bb00) | — | Independent MIDI bends, longer slides and selectable receiver range. |
+| [`bc32397`](https://github.com/saiashirwad/guitar-amp/commit/bc32397d0a700079ae026fc575a0c8e17fc08c75) | poly-expression | [Poly expression and harmonic rejection](poly-expression.md), [106 checks](measurements/bc32397d0a70-1797757884085.json) and [measurements](measurements/poly-expression-bc32397.json). |
 
 ## Recover a version
 

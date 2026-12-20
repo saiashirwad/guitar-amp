@@ -4,6 +4,21 @@
 
 These scripts run outside the shipped app. They never open a guitar or read a saved session. Run commands from the repository root with Node 26.15.1 and FFmpeg. The real-audio study also used Linux x86-64, Python 3.12.1, curl and ONNX Runtime Web 1.21.0. All downloads and intermediates belong in a private scratch directory. Review upstream licenses before reuse. The app includes our trained chord model. The probe data, third-party weights and external model code stay outside the repository.
 
+## Bends, vibrato and slides
+
+Use `research/poly-expression`. These self-contained tests run the same Listener and MIDI note encoder used for live input.
+
+```sh
+node scripts/transcription/expression-check.ts bend-pedal bend-octave slide-overtone
+node scripts/transcription/expression-check.ts --sweep > /tmp/expression-sweep.json
+node scripts/transcription/expression-check.ts --challenge > /tmp/expression-challenge.json
+node --test tests/poly-expression.test.ts tests/notes.test.ts
+```
+
+[Scoring and results](../../docs/poly-expression.md) · [Per-phrase output](../../docs/measurements/poly-expression-bc32397.json)
+
+For the prior baseline, copy the same expression-check.ts into the same path in a separate checkout of `research/dense-chords` and run the Node commands there. That version uses a fixed ±2 semitone range and ignores the fourth argument to Notes.update. The new synthetic test uses ±12. For the recorded guitar comparison, the historical score-performances.ts and dense-check.ts probes use ±2. To repeat the ±12 run, pass 12 as the fourth argument to the MIDI update in each probe in a scratch checkout. Use the same audio and labels in both runs. The offline position metrics remain available for historical comparisons. Only the MIDI and pitch results inform the current app.
+
 ## Detector floor
 
 For the original experiment, check out `research/transcription` in a separate directory. The standard test is self-contained after `npm ci`. The second command changes only the frequency floors loaded by this Node process. A source mismatch aborts the probe. Also accepts 59 Hz.

@@ -12,17 +12,21 @@
 
 ## MIDI transcription
 
+[Polyphonic pitch and expression](poly-expression.md) covers the current pitch-only app, MIDI range, 216 synthetic phrases, 420 chord mixes and the tradeoff between fewer ghosts and missed attacks.
+
 [Dense chords and disappearing markers](dense-chords.md) covers the live voice verifier, 420 chord mixes, real performances, and checks for brief MIDI and fretboard errors in the all-fourths examples.
 
 [All fourths](fourths.md) covers the E A D G C F preset, tuner, two demos, repeatable attack and chord checks, and remaining octave errors.
 
-[MIDI-only release](midi-live.md) covers the active fretboard, tracking changes and annotated real performances. [Earlier fretboard study](live-frets.md) records the first calibration method and historical tab model. [Poly tracking](poly-recovery.md) explains the audible changes. The [TypeGPU comparison](typegpu.md) includes readback and a CPU baseline.
+[MIDI-only release](midi-live.md) covers the previous fretboard, tracking changes and annotated real performances. [Earlier fretboard study](live-frets.md) records the first calibration method and historical tab model. [Poly tracking](poly-recovery.md) explains the audible changes. The [TypeGPU comparison](typegpu.md) includes readback and a CPU baseline.
 
 [Can MIDI guitar tell where a note was played?](transcription.md) compares a six-note calibration, the live detector and a browser tablature model. Includes [real-note and chord measurements](measurements/positions-633d4dd.json), alternate-tuning tests and [reproduction steps](../scripts/transcription/README.md).
 
 ## Latest live tracking result
 
-The [dd2f769 checkpoint](measurements/dd2f769efcbd-1797756667700.json) passed 103 tests. Read the [release comparison](dense-chords.md#whole-performances).
+The [bc32397 checkpoint](measurements/bc32397d0a70-1797757884085.json) passed 106 tests. See [measurements on recorded guitars](poly-expression.md#recorded-guitars).
+
+The earlier [dd2f769 checkpoint](measurements/dd2f769efcbd-1797756667700.json) passed 103 tests. Read the [release comparison](dense-chords.md#whole-performances).
 
 Earlier baseline at [97fb999](measurements/97fb999f2267-1797746174071.json) with 86 tests. See [24 GuitarSet performances](midi-live.md#complete-performances), [isolated plucks](measurements/strings-97fb999.json) and [chord checks](measurements/live-chords-97fb999.json).
 

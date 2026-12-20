@@ -24,10 +24,14 @@ Recordings are split every ten minutes. Each sessions/UUID directory contains me
 
 At 48 kHz the data rate is 192 kB/s, about 11.5 MB per minute. The server stops accepting data at 10 GiB of audio and final logs or 1,000 takes. Delete old recordings from Sessions to reclaim space. No automatic eviction.
 
-## Fret estimates since 4226ce4
+## Pitch-only tracking
 
-An armed live MIDI take also includes a compact `tab` array in finish.json. The single-take review prints it alongside the initial setup and time-stamped setup changes. Each row holds start and last observed times in ms, original MIDI key, physical string, capo-relative fret, status, velocity and optional pairs of time in ms and cents from the original key. Times are relative to capture. String zero and fret −1 indicate no available placement. Status 0 means a suggestion, 1 means confident, 2 means an inferred chord note that was never sent to MIDI. The pitch trace retains changes of at least three cents at intervals of at least 30 ms. The log is bounded to 16,000 notes and 65,000 curve points. A `tabTruncated` flag reports hitting a limit. Playback from the session list remains dry audio. Older recordings have no stored position log.
+New takes contain the dry input, MIDI events, settings changes and misfire markers. The selected bend range is saved with each settings snapshot. Review assumes ±2 semitones for older files without a recorded range. The live tracker no longer estimates positions or writes a tab log. Older recordings remain readable.
 
-## MIDI-only recordings since 97fb999
+## Historical fret estimates from 4226ce4
 
-New recordings retain the same position row format. Each note starts at the accepted detector frame, before instrument transpose, with the velocity curve applied. A string fit can update the position of that active note. Only status 0 and 1 are produced. Older status 2 entries can still be reviewed. No amp tone is attached to new takes. Replay assumes standard tuning if no custom setup was stored.
+An armed live MIDI take from this version also includes a compact `tab` array in finish.json. The single-take review prints it alongside the initial setup and time-stamped setup changes. Each row holds start and last observed times in ms, original MIDI key, physical string, capo-relative fret, status, velocity and optional pairs of time in ms and cents from the original key. Times are relative to capture. String zero and fret −1 indicate no available placement. Status 0 means a suggestion, 1 means confident, 2 means an inferred chord note that was never sent to MIDI. The pitch trace retains changes of at least three cents at intervals of at least 30 ms. The log is bounded to 16,000 notes and 65,000 curve points. A `tabTruncated` flag reports hitting a limit. Playback from the session list remains dry audio. Older recordings have no stored position log.
+
+## Historical MIDI recordings from 97fb999
+
+Recordings made with this version retain the same position row format. Each note starts at the accepted detector frame, before instrument transpose, with the velocity curve applied. A string fit can update the position of that active note. Only status 0 and 1 are produced. Older status 2 entries can still be reviewed. No amp tone is attached to new takes. Replay assumes standard tuning if no custom setup was stored.
