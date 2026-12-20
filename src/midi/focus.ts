@@ -48,13 +48,16 @@ export class Focus {
         if (p.bridged && !held) continue;
         const primary = p === top;
         let confirmations = primary ? 2 : 3;
-        if (!primary) {
+        // Brief treble peaks at the start of a strum can outrank the bass.
+        if (!held && p.midi > 70 && pitches.length > 1 && !p.verified)
+          confirmations = 4;
+        if (!primary && !p.verified) {
           const quiet =
             p.velocity < Math.max(0.13, max * (held ? 0.49 : 0.685));
           if (quiet) {
             if (
               !p.supported ||
-              p.velocity < Math.max(0.085, max * 0.44) ||
+              p.velocity < Math.max(0.085, max * 0.38) ||
               pitches.length < 3
             )
               continue;
@@ -71,6 +74,7 @@ export class Focus {
           });
           if (harmonic && p.velocity < max * (held ? 0.62 : 0.84)) continue;
         }
+        if (!held && p.uncertain) continue;
         if (held || confirm(p, confirmations)) result.push(p);
       }
     }

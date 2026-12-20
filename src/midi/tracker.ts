@@ -4,6 +4,7 @@ import {
   OctaveHistory,
   type Peak,
 } from "./poly-evidence.ts";
+import { ChordVerifier } from "./chord-verifier.ts";
 import { Spectrum } from "./spectrum.ts";
 
 export interface Pitch {
@@ -17,6 +18,10 @@ export interface Pitch {
 export interface Candidate extends Pitch {
   /** Two or more as-yet unexplained partials support this candidate. */
   supported?: boolean;
+  /** Strong evidence of a separate voice in the original spectrum. */
+  verified?: boolean;
+  /** A likely partial must not initiate a new MIDI voice. */
+  uncertain?: boolean;
   /** Carried across a brief gap without a fresh measurement. */
   bridged?: boolean;
 }
@@ -56,6 +61,8 @@ export class Tracker {
   private readonly voices: number;
   private readonly floor: number;
   private steady = 0;
+  private readonly verifier?: ChordVerifier;
+
   private readonly octaves = new OctaveHistory();
   private start = 0;
   private fft = new Spectrum();
@@ -65,6 +72,8 @@ export class Tracker {
 
   constructor(sampleRate: number, strings = 6, floorHz?: number) {
     this.binHz = sampleRate / size;
+    // Ten partials through A5 require a spectrum extending to 8.8 kHz.
+    if (sampleRate >= 32000) this.verifier = new ChordVerifier(this.binHz);
     this.voices = Math.max(6, Math.min(8, Math.round(strings) || 6));
     this.floor =
       floorHz && floorHz > 0 ? Math.max(36, Math.min(61, floorHz * 0.97)) : 61;
@@ -79,9 +88,8 @@ export class Tracker {
     }
   }
 
-  private peaks(samples: Float32Array, full: Float32Array) {
+  private peaks(magnitudes: Float64Array, full: Float32Array) {
     const bins = Math.min(frame - 1, Math.floor(5000 / this.binHz));
-    const magnitudes = this.fft.transform(samples, bins);
     const peaks: Peak[] = [];
     const low = Math.min(60, this.floor);
     const gather = (
@@ -143,7 +151,14 @@ export class Tracker {
     if (full.length !== this.window)
       throw new RangeError("Expected " + this.window + " mono samples");
     const samples = full.length === frame ? full : full.subarray(-frame);
-    const peaks = this.peaks(samples, full);
+    const magnitudes = this.fft.transform(
+      samples,
+      Math.min(
+        frame - 1,
+        Math.ceil((this.verifier ? 9000 : 5000) / this.binHz),
+      ),
+    );
+    const peaks = this.peaks(magnitudes, full);
     const loudest = peaks[0]?.strength ?? 0;
     // The FFT can still contain a loud chord for several hops after
     // a mute. Check the newest 8 ms before accepting its fading partials.
@@ -214,11 +229,22 @@ export class Tracker {
           weight += w;
         }
         // Two isolated sine waves a fifth apart can mimic partials 2 and 3.
-        if (!first && !(second && third && fourth)) continue;
+        // The fundamental of an established string can fade before its
+        // partials. Do not split them into two fresh notes on the decay.
+        const fading =
+          !first &&
+          second &&
+          third &&
+          (fourth || fifth || seventh) &&
+          this.held.some(
+            (n) => n.age >= 10 && Math.abs(n.pitch.midi - toMidi(hz)) < 0.35,
+          );
+        if (!first && !fading && !(second && third && fourth)) continue;
         // In a chord a fifth can also produce the fourth partial. Without
         // an independent odd partial, prefer two directly observed voices.
         if (
           !first &&
+          !fading &&
           (hz < 61 || (!seventh && !harmonicSeries(peaks, hz, this.binHz)))
         )
           continue;
@@ -251,6 +277,7 @@ export class Tracker {
           )
         )
           score *= 1.18;
+        if (fading) score *= 1.4;
         if (score > best) {
           best = score;
           bestHz = weightedHz / weight;
@@ -288,6 +315,14 @@ export class Tracker {
       }
     }
     this.octaves.add(pitches, peaks, this.binHz, this.voices);
+    this.verifier?.check(
+      pitches,
+      peaks,
+      magnitudes,
+      this.held,
+      this.start,
+      this.voices,
+    );
     // A strong onset speaks immediately. Ask weaker notes to persist through
     // one more frame, and bridge up to two missing frames of a held chord.
     const stable = pitches.filter(
