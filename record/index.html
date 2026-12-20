@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Record input</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Record input</h1>
+        <a href="/">MIDI guitar ↗</a>
+      </header>
+      <section id="source">
+        <div class="row">
+          <select id="device" aria-label="Audio input" disabled>
+            <option value="">Audio input</option>
+          </select>
+          <button id="enable">Enable input</button>
+        </div>
+        <div id="channels" role="group" aria-label="Channel">
+          <button type="button" aria-pressed="true" disabled>
+            <span>Channel 1</span><span class="meter"><i></i></span
+            ><span class="db">−∞ dB</span>
+          </button>
+          <button type="button" aria-pressed="false" disabled>
+            <span>Channel 2</span><span class="meter"><i></i></span
+            ><span class="db">−∞ dB</span>
+          </button>
+        </div>
+      </section>
+      <section id="transport">
+        <div class="row">
+          <div>
+            <time id="elapsed">0:00</time><small id="format">5 min max</small>
+          </div>
+          <button id="record" disabled>Record</button>
+        </div>
+        <small id="info" role="status"
+          >Choose an input and play a few notes to check the meters.</small
+        >
+      </section>
+      <section id="review" hidden>
+        <div class="row">
+          <input
+            id="name"
+            aria-label="Take name"
+            maxlength="32"
+            placeholder="Take name"
+          /><span id="stats"></span>
+        </div>
+        <audio id="audio" controls></audio>
+        <div class="actions">
+          <button id="new">New take</button>
+          <a id="download" download>Download WAV</a>
+          <button id="save">Save to Zo</button>
+        </div>
+        <form id="pair" hidden>
+          <input
+            id="code"
+            type="password"
+            aria-label="Pairing code"
+            placeholder="Pairing code"
+            required
+            autocomplete="off"
+          />
+          <button>Pair &amp; save</button>
+        </form>
+        <small id="status" role="status"></small>
+      </section>
+      <p id="error" role="alert"></p>
+    </main>
+    <script type="module" src="../src/record/main.ts"></script>
+  </body>
+</html>

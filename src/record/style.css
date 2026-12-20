@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px "DM Sans Variable",
+    sans-serif;
+  background: #f5f5ef;
+  color: #252820;
+  --dark: #30342b;
+  --muted: #60665a;
+  --line: #d8dbd0;
+}
+body {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+main {
+  width: min(92%, 620px);
+  min-height: 100svh;
+  margin: auto;
+  padding: 36px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+header,
+.row,
+.actions,
+form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(27px, 6vw, 36px);
+  font-weight: 620;
+  letter-spacing: -0.05em;
+}
+a,
+button,
+select,
+input {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  font-size: 15px;
+}
+a {
+  color: var(--muted);
+  text-underline-offset: 4px;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+button,
+select,
+input {
+  cursor: pointer;
+  padding: 0 16px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: transparent;
+}
+button {
+  white-space: nowrap;
+}
+button:hover:enabled {
+  background: #e9ebe2;
+}
+button:disabled,
+select:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid #769a41;
+  outline-offset: 3px;
+}
+select,
+input {
+  min-width: 0;
+  flex: 1;
+  background: #fff;
+  text-overflow: ellipsis;
+}
+input {
+  cursor: text;
+}
+section {
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding-top: 28px;
+}
+#channels {
+  display: grid;
+  gap: 6px;
+  margin-top: 24px;
+}
+#channels button {
+  display: grid;
+  grid-template-columns: auto 1fr 76px;
+  align-items: center;
+  text-align: left;
+  gap: 16px;
+  border-color: transparent;
+  padding: 0 12px;
+  color: var(--muted);
+}
+#channels button:disabled {
+  opacity: 0.7;
+}
+#channels [aria-pressed="true"] {
+  background: #e5e9db;
+  color: var(--dark);
+}
+#channels button span:first-child::before {
+  display: inline-block;
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+#channels [aria-pressed="true"] span:first-child::before {
+  background: var(--dark);
+  box-shadow: inset 0 0 0 2px #e5e9db;
+}
+.meter {
+  display: block;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #d2d7ca;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: #60853f;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.hot i {
+  background: #b94a32;
+}
+time,
+.db,
+#stats {
+  font:
+    500 13px "IBM Plex Mono",
+    monospace;
+  text-align: right;
+}
+time {
+  font-size: clamp(35px, 8vw, 48px);
+  letter-spacing: -0.065em;
+  line-height: 1.2;
+}
+small {
+  color: var(--muted);
+  display: block;
+  font-size: 14px;
+}
+#format {
+  margin-top: 5px;
+}
+#info,
+#status {
+  margin-top: 20px;
+}
+#record,
+#save,
+form button {
+  color: white;
+  background: var(--dark);
+  border: none;
+  padding: 0 22px;
+}
+#record:hover:enabled,
+#save:hover:enabled,
+form button:hover:enabled {
+  background: #41463b;
+}
+#record {
+  min-width: 128px;
+  border-radius: 28px;
+  height: 52px;
+  font-size: 16px;
+}
+#record::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 10px;
+  background: #ff745c;
+  border-radius: 50%;
+}
+.recording #record::before {
+  border-radius: 2px;
+}
+.recording time,
+#error,
+.hot .db {
+  color: #ab3927;
+}
+#error:empty {
+  display: none;
+}
+audio {
+  width: 100%;
+  margin: 24px 0;
+}
+.actions {
+  flex-wrap: wrap;
+}
+#new {
+  margin-right: auto;
+}
+#pair {
+  margin-top: 20px;
+}
+@media (max-width: 500px) {
+  button,
+  select,
+  input {
+    padding: 0 10px;
+  }
+  .row,
+  form,
+  .actions {
+    gap: 8px;
+  }
+  #channels button {
+    padding: 0 8px;
+    grid-template-columns: auto 1fr 66px;
+    gap: 8px;
+  }
+  .actions a,
+  .actions button {
+    font-size: 14px;
+  }
+  #save {
+    padding: 0 12px;
+  }
+  #review .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #name {
+    flex: none;
+  }
+  #stats {
+    text-align: left;
+  }
+}

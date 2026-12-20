@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/inline.ts && npm run bench && npm run ear && npm run harmony",
+    "build": "tsc && vite build && node scripts/inline.ts && npm run bench && npm run ear && npm run harmony && npm run record",
+    "record": "node scripts/build-record.ts",
     "test": "node --test tests/*.test.ts",
     "render": "node scripts/render.ts",
     "lab": "node scripts/lab.ts",
