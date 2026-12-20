@@ -54,8 +54,8 @@ export function fingering(
           0.85 * span +
           (held && held.string !== p.string
             ? notes[i].settled
-              ? 0.65
-              : 0.32
+              ? 2.4
+              : 0.5
             : 0);
         if (hand?.fret && p.fret) cost += 0.045 * Math.abs(hand.fret - p.fret);
         if (opt.confident && opt.best !== p) cost += 6;

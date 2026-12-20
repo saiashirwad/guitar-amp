@@ -27,6 +27,8 @@ export class LiveFrets {
   private sequence = 0;
   private active: Active[] = [];
   private pending?: number;
+  private firstOfStrum?: number;
+  private prior?: Position;
   private hand?: Position;
   private handFrame = -Infinity;
   private frame = 0;
@@ -39,6 +41,25 @@ export class LiveFrets {
 
   get current(): Transcription {
     return { frame: this.frame, notes: this.active };
+  }
+
+  // Only the screen waits for placement. MIDI and the session log still
+  // receive the original detection on its first audio frame.
+  get display(): Transcription {
+    const notes = this.active.filter((note) => {
+      const age = (this.frame - note.start) / this.rate;
+      if (this.solo) {
+        // A missing fit must never leave a sustained note invisible.
+        return (
+          note.id !== this.pending || age >= (note.key < 35 ? 0.085 : 0.05)
+        );
+      }
+      // Suppress one-hop flashes. A strum can initially look like one
+      // ambiguous string, even if an isolated fit arrives immediately.
+      if (note.id === this.firstOfStrum && age < 0.055) return false;
+      return age > 0;
+    });
+    return { frame: this.frame, notes };
   }
 
   private place() {
@@ -120,7 +141,15 @@ export class LiveFrets {
         this.active.some((n) => !n.position))
     )
       this.place();
+    if (picked)
+      this.prior =
+        frame - this.handFrame < 0.5 * this.rate ? this.hand : undefined;
     const first = this.active[0];
+    if (this.active.length !== 1) this.firstOfStrum = undefined;
+    else if (picked)
+      this.firstOfStrum = first.position?.alternatives.length
+        ? first.id
+        : undefined;
     if (first?.position) {
       this.hand = first.position.best;
       this.handFrame = frame;
@@ -153,6 +182,41 @@ export class LiveFrets {
     if (this.frame - fit.frame > this.rate * 0.05) return false;
     note.stiffness = fit.stiffness;
     this.place();
+    // Resolve close fits in a melody against the preceding played note,
+    // never against a provisional guess for this same pick.
+    const options = note.position;
+    if (
+      this.solo &&
+      options?.best.fret &&
+      !options.confident &&
+      this.prior?.fret
+    ) {
+      const prior = this.prior;
+      const same = options.alternatives.find(
+        (p) =>
+          p.fret > 0 &&
+          p.string === prior.string &&
+          Math.abs(p.fret - prior.fret) <= 3,
+      );
+      if (same) {
+        const open =
+          this.setup.stiffness?.[this.setup.open.length - same.string];
+        if (
+          open &&
+          Math.abs(Math.log(fit.stiffness / (open * 2 ** (same.fret / 6)))) <
+            Math.log(1.25)
+        ) {
+          note.position = {
+            best: same,
+            alternatives: [
+              options.best,
+              ...options.alternatives.filter((p) => p !== same),
+            ],
+            confident: false,
+          };
+        }
+      }
+    }
     this.hand = note.position?.best;
     return true;
   }

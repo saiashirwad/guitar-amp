@@ -32,7 +32,7 @@ export class MidiEngine {
   private context?: AudioContext;
   private publish() {
     const current = this.frets?.current ?? { frame: 0, notes: [] };
-    this.onFrets(current);
+    this.onFrets(this.frets?.display ?? current);
     this.onRecordedTab(current);
   }
   detect({ epoch, pitches, frame }: Detection) {

@@ -151,3 +151,52 @@ test("A low D is rejected in standard and accepted when the string is tuned down
     assert.equal(seen.has(38), down);
   }
 });
+
+test("Only display waits for an ambiguous Solo pick, with a deadline for missing fits", () => {
+  const board = new LiveFrets(learned, rate, true);
+  const a = board.update([pitch(64)], 1024)!;
+  assert.equal(board.current.notes.length, 1);
+  assert.equal(board.display.notes.length, 0);
+  board.update([pitch(64)], 2048);
+  assert.ok(board.refine(fit(a.id, 2048)));
+  assert.deepEqual(board.display.notes[0].position?.best, {
+    string: 2,
+    fret: 5,
+  });
+  const b = board.update([pitch(64, true)], 2400)!;
+  assert.equal(board.display.notes.length, 0);
+  board.update([pitch(64)], 4900);
+  assert.equal(board.display.notes[0]?.id, b.id);
+  board.update([], 5300);
+  assert.equal(board.display.notes.length, 0);
+  assert.equal(board.refine(fit(b.id, 5300)), false);
+  board.update([pitch(40)], 6000);
+  assert.equal(board.display.notes[0]?.key, 40);
+});
+
+test("An early isolated fit cannot flash before the rest of a Poly strum", () => {
+  const board = new LiveFrets(learned, rate);
+  const a = board.update([pitch(64)], 512)!;
+  board.update([pitch(64)], 1024);
+  assert.ok(board.refine(fit(a.id, 1024)));
+  assert.equal(board.display.notes.length, 0);
+  board.update([pitch(64), pitch(59)], 1536);
+  assert.deepEqual(
+    board.display.notes.map((n) => n.position?.best),
+    [{ string: 1, fret: 0 }],
+  );
+  board.update([pitch(64), pitch(59)], 2048);
+  assert.deepEqual(
+    board.display.notes.map((n) => n.position?.best),
+    [
+      { string: 1, fret: 0 },
+      { string: 2, fret: 0 },
+    ],
+  );
+  board.update([pitch(64)], 2560);
+  assert.equal(board.display.notes[0]?.id, a.id);
+  board.update([pitch(64), pitch(71)], 3072);
+  assert.equal(board.display.notes.length, 1);
+  board.update([], 3584);
+  assert.equal(board.display.notes.length, 0);
+});

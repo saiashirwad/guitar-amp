@@ -6,6 +6,8 @@ import { detectorTuning, fourths } from "../../src/midi/setup.ts";
 import { StringLesson } from "../../src/midi/string-lesson.ts";
 import { Listener, type ListenMode } from "../../src/midi/listener.ts";
 
+import { arrangement, type Shape } from "./fourths-phrases.ts";
+
 const rate = 48000;
 const wav = execFileSync(
   "ffmpeg",
@@ -28,7 +30,6 @@ const source = new Float32Array(wav.buffer, wav.byteOffset, wav.byteLength / 4);
 if (source.length !== 552 * rate)
   throw Error("Expected the complete P1 direct input");
 const setup = fourths();
-type Shape = [string: number, fret: number][];
 const rms = (data: Float32Array) =>
   Math.sqrt(data.reduce((s, n) => s + n * n, 0) / data.length);
 function pluck(string: number, fret: number, seconds: number) {
@@ -139,39 +140,7 @@ function render(mode: ListenMode, shapes: Shape[], beat: number) {
   }
 }
 
-const line: Shape[number][] = [
-  [6, 0],
-  [5, 0],
-  [4, 0],
-  [3, 0],
-  [2, 0],
-  [1, 0],
-  [1, 2],
-  [1, 4],
-  [1, 7],
-  [1, 4],
-  [1, 2],
-  [1, 0],
-  [2, 4],
-  [2, 2],
-  [2, 0],
-  [3, 2],
-];
-render(
-  "solo",
-  line.map((note) => [note]),
-  0.48,
-);
-const chords = [
-  [2, 0, 0],
-  [2, 2, 0],
-  [4, 2, 2],
-  [5, 4, 2],
-  [4, 2, 2],
-  [0, 0, 0],
-];
-render(
-  "poly",
-  chords.map((frets) => frets.map((f, i) => [3 - i, f])),
-  1.44,
-);
+for (const mode of ["solo", "poly"] as const) {
+  const { beat, shapes } = arrangement[mode];
+  render(mode, shapes, beat);
+}

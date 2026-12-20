@@ -34,6 +34,9 @@ export function transport(rig: Rig, icons: () => void) {
     $("#solo").disabled = $("#poly").disabled = true;
     try {
       const selected = clips[track.selectedIndex];
+      // Do not feed the previous loop through the newly selected detector
+      // while its replacement is still being fetched and decoded.
+      if (loop) rig.stop();
       const [, response] = await Promise.all([
         rig.start(),
         fetch(selected.url),
