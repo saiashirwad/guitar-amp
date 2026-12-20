@@ -22,3 +22,7 @@ Compare A major with the open voicing A2, E3, A3, C♯4 and E4. In the G chord l
 [Hegel Pedroza, Wallace Abreu, Ryan M. Corey and Iran R. Roman, *Guitar-TECHS* (ICASSP 2025)](https://zenodo.org/records/14963133), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source file `P1_techniques/audio/directinput/directinput_PalmMute.wav` in `P1_techniques.zip`.
 
 This 116 BPM riff is a new arrangement of the player's clean, palm-muted electric guitar samples. Individual plucks were trimmed, faded, level-matched, sequenced and layered into fifths and octaves, then exported to mono MP3. Low E chugs alternate with E5, G5, F5, B♭5 and A5 power chords over four bars. The dataset MIDI describes the original takes, not this arrangement.
+
+## All fourths
+
+[Hegel Pedroza, Wallace Abreu, Ryan M. Corey and Iran R. Roman, *Guitar-TECHS*](https://zenodo.org/records/14963133) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [generator](../scripts/transcription/fourths-demo.ts) trims P1 direct-input plucks, raises strings 2 and 1 by a semitone through resampling, applies gain and fades, then sequences and layers the notes. The solo and chord arrangements are new. Each is a 48 kHz mono MP3. The same open plucks supply the example's six stiffness estimates. The [controlled replay](fourths.md) uses a separate recording collection.

@@ -32,6 +32,12 @@ Each commit link resolves to the full SHA. Tags below use the `research/` prefix
 | [`f023a96`](https://github.com/saiashirwad/guitar-amp/commit/f023a96540f0014798b207513155b99d379017f2) | — | Reject fresh attacks beyond the tuning, suppress weak tails and gap retriggers, calibrate across the full pluck. |
 | [`ab09da7`](https://github.com/saiashirwad/guitar-amp/commit/ab09da7baf0a1c01a75673c1014ad077e7a326c6) | — | MIDI-only UI, immediate live placement and [performance probes](../scripts/transcription/README.md#whole-performances). [First isolated build](measurements/ab09da7baf0a-1797745972538.json). |
 | [`97fb999`](https://github.com/saiashirwad/guitar-amp/commit/97fb999f22677dd4c470657898d1ff06a842ac06) | midi-live | [Zo MIDI release](midi-live.md). Silent calibration blocks, replay and benchmark parity. [86 checks](measurements/97fb999f2267-1797746174071.json) and [separate songs](measurements/guitarset-check-97fb999.json). |
+| [`abbb3a2`](https://github.com/saiashirwad/guitar-amp/commit/abbb3a2d1a663f4d43f54fd688429625ce6b07ea) | — | [Prior measurements and the 24-performance protocol](midi-live.md). |
+| [`bf959cf`](https://github.com/saiashirwad/guitar-amp/commit/bf959cf27be89a38a6d6b4a335fcd8dacd85d68a) | — | All-fourths profile, open-string tuner and [initial replay](measurements/fourths-bf959cf.json). |
+| [`38a66b6`](https://github.com/saiashirwad/guitar-amp/commit/38a66b6bd6f95525ca8852f7d2e330ec997b1b51) | — | Repeated notes, high bends and bright pickup harmonics. |
+| [`1c3c379`](https://github.com/saiashirwad/guitar-amp/commit/1c3c37935e810af0d8199988faf37cef7e7fc68c) | — | [Two calibrated demo clips](riffs.md#all-fourths) and [intermediate replay](measurements/fourths-1c3c379.json). |
+| [`d3e933c`](https://github.com/saiashirwad/guitar-amp/commit/d3e933cceb545effbd3b4a85cbb0325aa7987242) | — | Mute handling, bend limit and compact calibration controls. [98 checks](measurements/d3e933cceb54-1797747211747.json). |
+| [`bc5e724`](https://github.com/saiashirwad/guitar-amp/commit/bc5e7245e1673287726869891e740e78f18afc41) | fourths | [Zo release](fourths.md) with chord fit correction. [99 checks](measurements/bc5e7245e167-1797747285716.json) and [live replay](measurements/fourths-bc5e724.json). |
 
 ## Recover a version
 

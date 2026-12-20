@@ -1,10 +1,12 @@
 # MIDI guitar
 
-[Play on Zo](https://sustain-texoport.zocomputer.io/) · [Tracking results](docs/midi-live.md) · [Research archive](docs/README.md) · [Version history](docs/versions.md)
+[Play on Zo](https://sustain-texoport.zocomputer.io/) · [All fourths](https://sustain-texoport.zocomputer.io/?tuning=fourths) · [Tracking results](docs/fourths.md) · [Research archive](docs/README.md) · [Version history](docs/versions.md)
 
 Pick an instrument, then press play for a [recorded guitar clip](docs/riffs.md) or connect your interface. MIDI starts automatically. **Solo** follows one dominant pitch. **Poly** follows chords. Use a clean, direct guitar signal.
 
-Select **Standard** to set the tuning, string count, pickup, capo and frets. For better placement, connect a guitar and choose **Learn strings**. Mute briefly, then pick the indicated open string and let it ring. Mute between strings. Choose **Save**. Use separate profiles for changes in guitar, pickup or tuning. Run the lesson again to benefit from the updated calibration.
+New profiles start in **All fourths** (E2 A2 D3 G3 C4 F4). The [direct link](https://sustain-texoport.zocomputer.io/?tuning=fourths) keeps an existing standard profile separate. Play **All fourths** and switch between Solo and Poly to try a melody and a chord progression.
+
+Click the tuning name to set the tuning, string count, pickup, capo and frets. With a live input, pick one open string to see how flat or sharp it is. For better placement, connect a guitar and choose **Learn strings**. Mute briefly, then pick the indicated open string and let it ring. Mute between strings. Choose **Save**. Use separate profiles for changes in guitar, pickup or tuning. Run the lesson again to benefit from the updated calibration.
 
 The neck shows only the current input. A solid marker indicates a confident position. An outline is a suggested fingering. The number is the fret relative to the capo. The note at left follows the pitch as you bend. A mono pickup can leave several plausible positions, especially in dense chords.
 

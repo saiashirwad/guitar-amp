@@ -12,6 +12,8 @@
 
 ## MIDI transcription
 
+[All fourths](fourths.md) covers the E A D G C F preset, tuner, two demos, repeatable attack and chord checks, and remaining octave errors.
+
 [MIDI-only release](midi-live.md) covers the active fretboard, tracking changes and annotated real performances. [Earlier fretboard study](live-frets.md) records the first calibration method and historical tab model. [Poly tracking](poly-recovery.md) explains the audible changes. The [TypeGPU comparison](typegpu.md) includes readback and a CPU baseline.
 
 [Can MIDI guitar tell where a note was played?](transcription.md) compares a six-note calibration, the live detector and a browser tablature model. Includes [real-note and chord measurements](measurements/positions-633d4dd.json), alternate-tuning tests and [reproduction steps](../scripts/transcription/README.md).

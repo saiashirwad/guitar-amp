@@ -100,3 +100,15 @@ node scripts/transcription/score-performances.ts --validation --events > .check/
 With `--events`, each recording gets a JSON event list and time-aligned text columns for the reference and the live estimate, high E first. Use the text for concurrent positions. Each JSON voice retains its last assigned position, which may have changed after the initial attack. The app shows only the current frame. The first six pairs guided development. The second six pairs are other songs by the same players.
 
 For the four folders prepared above, run `node scripts/transcription/live-chords.ts "$scratch"` and `node scripts/transcription/evaluate-position.ts "$scratch"` from the repository root. These use live fingering. The previous `evaluate-chords.ts` measures the research classifier. See [scoring and limitations](../../docs/midi-live.md).
+
+## All fourths
+
+Use the scratch folder and downloads above. For the detector replay only the EGFxSet Clean download and `prepare.py` are required. The demo generator uses the separate Guitar-TECHS P1 archive. Run from the project root on `research/fourths`. The last command rewrites both public MP3s and their six calibration values. It decodes the rendered files and exits unsuccessfully if the heard pitches differ from the arrangement at 200 ms into any beat.
+
+```sh
+node scripts/transcription/fourths-check.ts "$scratch" --details > "$scratch/fourths.json" 2> "$scratch/fourths.jsonl"
+unzip -p "$scratch/techs/P1_singlenotes.zip" 'P1_singlenotes/audio/directinput/directinput_allsinglenotes.wav' > "$scratch/P1.wav"
+node scripts/transcription/fourths-demo.ts "$scratch/P1.wav"
+```
+
+[Protocol, limitations, and release results](../../docs/fourths.md). Re-run the first command on `bf959cf` for the pre-detector baseline.
