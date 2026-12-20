@@ -20,6 +20,8 @@ Each commit link resolves to the full SHA. Tags below use the `research/` prefix
 | [`60f037e`](https://github.com/saiashirwad/guitar-amp/commit/60f037e49c6e940d1e3b915f760a3c2709d2c168) | ear | [Hum to guitar and change the ending](ear.md). [Zo rebuild](measurements/60f037e49c6e-1797413338063.json) passed 51 tests and matched every earlier tracking metric and amp level from 17346c1. |
 | [`4b4b81f`](https://github.com/saiashirwad/guitar-amp/commit/4b4b81f810d47003c26f2c0a253404ecdd33ae5e) | — | Archives the first ear experiment. |
 | [`90e1a26`](https://github.com/saiashirwad/guitar-amp/commit/90e1a265f5c81e7ce67b6ee6bb0f05926d4cdc72) | harmony | [Choose guitar harmonies by ear](harmony.md) with a sung top or bass note. [Zo rebuild](measurements/90e1a265f5c8-1797414814534.json) passed 58 tests and preserved the tracking and amp measurements from 60f037e. |
+| [`633d4dd`](https://github.com/saiashirwad/guitar-amp/commit/633d4dde6beb871b715b40de61dc3a0c9e0773c3) | — | Harmony exercise notes. MIDI detector baseline for the transcription study. |
+| [`2b59f8d`](https://github.com/saiashirwad/guitar-amp/commit/2b59f8d316d09915ed6dba17f32c165ec46a4513) | transcription | [MIDI position and chord study](transcription.md), [scripts](../scripts/transcription/README.md) and [Zo results](measurements/positions-633d4dd.json). Research only. |
 
 ## Recover a version
 
