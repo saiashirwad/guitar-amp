@@ -85,3 +85,18 @@ cmp chord-model.json "$code/../../src/midi/chord-model.json"
 ```
 
 Floating point libraries can yield different trained parameters. Use a separate checkout to evaluate new weights before replacing the shipped model. See [method, credits and limitations](../../docs/live-frets.md).
+
+## Whole performances
+
+Use Node 26, Python 3.11+, curl and FFmpeg at the repository root. The [preparation script](performances.py) verifies the two archive checksums, reads the pickup mix, resamples to mono 48 kHz float32 and reads the per-string note labels. Data and traces stay under the ignored `.check/performances` directory. The recordings are [GuitarSet 1.1.0](https://zenodo.org/records/3371780) by Q. Xi, R. Bittner, J. Pauwels, X. Ye and J. P. Bello under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+```sh
+python3 scripts/transcription/performances.py
+node scripts/transcription/score-performances.ts --events > .check/performances/development-results.json
+python3 scripts/transcription/performances.py --validation
+node scripts/transcription/score-performances.ts --validation --events > .check/performances/check-results.json
+```
+
+With `--events`, each recording gets a JSON event list and time-aligned text columns for the reference and the live estimate, high E first. Use the text for concurrent positions. Each JSON voice retains its last assigned position, which may have changed after the initial attack. The app shows only the current frame. The first six pairs guided development. The second six pairs are other songs by the same players.
+
+For the four folders prepared above, run `node scripts/transcription/live-chords.ts "$scratch"` and `node scripts/transcription/evaluate-position.ts "$scratch"` from the repository root. These use live fingering. The previous `evaluate-chords.ts` measures the research classifier. See [scoring and limitations](../../docs/midi-live.md).

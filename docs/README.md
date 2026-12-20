@@ -2,7 +2,7 @@
 
 [Version history, evidence and recovery instructions](versions.md)
 
-[Live amp](https://sustain-texoport.zocomputer.io/) · [MIDI instruments](https://sustain-texoport.zocomputer.io/#midi) · [Metal comparison](https://sustain-texoport.zocomputer.io/#metal) · [Listening lab](https://sustain-texoport.zocomputer.io/lab/) · [Hardware benchmark](https://sustain-texoport.zocomputer.io/bench/)
+[MIDI guitar](https://sustain-texoport.zocomputer.io/) · [Listening lab](https://sustain-texoport.zocomputer.io/lab/) · [Hardware benchmark](https://sustain-texoport.zocomputer.io/bench/)
 
 ## Musical experiments
 
@@ -12,13 +12,13 @@
 
 ## MIDI transcription
 
-[Live frets and MIDI guitar](live-frets.md) covers tuning, calibration, tab, recorded pitch curves and accuracy on real guitars. [Poly tracking](poly-recovery.md) explains the audible changes. The [TypeGPU comparison](typegpu.md) includes readback and a CPU baseline.
+[MIDI-only release](midi-live.md) covers the active fretboard, tracking changes and annotated real performances. [Earlier fretboard study](live-frets.md) records the first calibration method and historical tab model. [Poly tracking](poly-recovery.md) explains the audible changes. The [TypeGPU comparison](typegpu.md) includes readback and a CPU baseline.
 
 [Can MIDI guitar tell where a note was played?](transcription.md) compares a six-note calibration, the live detector and a browser tablature model. Includes [real-note and chord measurements](measurements/positions-633d4dd.json), alternate-tuning tests and [reproduction steps](../scripts/transcription/README.md).
 
 ## Latest live tracking result
 
-The [4226ce4 checkpoint](measurements/4226ce4e4f55-1797743871373.json) preserved [6/6 repeated picks](poly-picks.md) and recovered 5/5 attacks on the synthetic A major strum, up from [3/5](measurements/17346c1dca13-1797411043477.json). The [real recordings](live-frets.md#chords) show how the separate transcription model refines sustained chords.
+The [97fb999 checkpoint](measurements/97fb999f2267-1797746174071.json) passed 86 tests. See [24 GuitarSet performances](midi-live.md#complete-performances), [isolated plucks](measurements/strings-97fb999.json) and [chord checks](measurements/live-chords-97fb999.json).
 
 ## Decisions and evidence
 

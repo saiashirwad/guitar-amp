@@ -28,6 +28,10 @@ Each commit link resolves to the full SHA. Tags below use the `research/` prefix
 | [`d1831fd`](https://github.com/saiashirwad/guitar-amp/commit/d1831fd16f552486f87297bd47e5334aa5c3fcff) | — | [Low tunings and Poly](poly-recovery.md) with harmonic rejection, quiet chord tones and octave recovery. |
 | [`1584acc`](https://github.com/saiashirwad/guitar-amp/commit/1584acc298091e1cc102b339db488535a3e10444) | — | [Transcription worker](../src/midi/transcription.ts), guided calibration, string assignment and a [trained chord classifier](../scripts/transcription/train_chord.py). |
 | [`4226ce4`](https://github.com/saiashirwad/guitar-amp/commit/4226ce4e4f55057458bcafd49ead4446eaca67f9) | live-frets | [Live frets, tab and string lessons](live-frets.md), [recorded pitch curves](sessions.md#fret-estimates-since-4226ce4), [75 checks](measurements/4226ce4e4f55-1797743871373.json) and [Zo browser results](benchmarks/zo-frets-typegpu.json). |
+| [`086e15e`](https://github.com/saiashirwad/guitar-amp/commit/086e15e6d71780c67e37c82b30a54ea5d041846f) | — | Archived the [live frets study](live-frets.md) and TypeGPU evidence. |
+| [`f023a96`](https://github.com/saiashirwad/guitar-amp/commit/f023a96540f0014798b207513155b99d379017f2) | — | Reject fresh attacks beyond the tuning, suppress weak tails and gap retriggers, calibrate across the full pluck. |
+| [`ab09da7`](https://github.com/saiashirwad/guitar-amp/commit/ab09da7baf0a1c01a75673c1014ad077e7a326c6) | — | MIDI-only UI, immediate live placement and [performance probes](../scripts/transcription/README.md#whole-performances). [First isolated build](measurements/ab09da7baf0a-1797745972538.json). |
+| [`97fb999`](https://github.com/saiashirwad/guitar-amp/commit/97fb999f22677dd4c470657898d1ff06a842ac06) | midi-live | [Zo MIDI release](midi-live.md). Silent calibration blocks, replay and benchmark parity. [86 checks](measurements/97fb999f2267-1797746174071.json) and [separate songs](measurements/guitarset-check-97fb999.json). |
 
 ## Recover a version
 
@@ -42,7 +46,7 @@ npm test
 npm run build
 ```
 
-For the amp alone, run `npm run dev`. To try the backend in that copy, use `PORT=18767 SITE_ORIGIN=http://127.0.0.1:18767 SESSION_DIR="$(mktemp -d)" node server/index.ts` with an unused port. Earlier versions have no session server. Never point an older build at the live recording directory. Git restores source and tracked fixtures. It does not restore private takes, browser profiles, external services or audio hardware.
+For the frontend alone, run `npm run dev`. To try the backend in that copy, use `PORT=18767 SITE_ORIGIN=http://127.0.0.1:18767 SESSION_DIR="$(mktemp -d)" node server/index.ts` with an unused port. Earlier versions have no session server. Never point an older build at the live recording directory. Git restores source and tracked fixtures. It does not restore private takes, browser profiles, external services or audio hardware.
 
 ## Record the next experiment
 

@@ -2,6 +2,8 @@
 
 20 December 2026 · [Play on Zo](https://sustain-texoport.zocomputer.io/#midi) · [Source at 4226ce4](https://github.com/saiashirwad/guitar-amp/tree/4226ce4e4f55057458bcafd49ead4446eaca67f9) · [Study](transcription.md) · [TypeGPU](typegpu.md)
 
+**Historical release.** See [current MIDI tracking](midi-live.md) for the single live fretboard. The controls and chord model below describe 4226ce4.
+
 ## Playing
 
 - Try **Blues lead** in Solo, then choose **A major** and switch to Poly. **Frets** follows the original guitar input. **Tab** keeps the latest 64 columns. Stop playing and select a column or use the arrow keys to inspect it. Escape resumes following. **Keys** returns to the playable piano. The note tiles above show the instrument output after pitch correction and transposition.
