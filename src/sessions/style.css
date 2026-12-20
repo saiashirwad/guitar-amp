@@ -19,18 +19,12 @@
 #sessions [hidden] {
   display: none;
 }
-#sessions button,
-#history {
+#sessions button {
   padding: 10px 12px;
   border-radius: 10px;
   background: #deded6;
   font-weight: 600;
   white-space: nowrap;
-}
-#history {
-  font-size: 0.84em;
-  box-shadow: 0 3px #aaa99f;
-  background: #fbfaf5;
 }
 #history.recording,
 #sessions #record {
@@ -52,15 +46,4 @@
 #pair input {
   min-width: 0;
   flex: 1;
-}
-@media (min-width: 881px) and (max-width: 1280px) {
-  .transport .hardware {
-    gap: 6px;
-  }
-  .transport #wave {
-    min-width: 0;
-  }
-  .transport #connect {
-    padding: 0 0.65em;
-  }
 }

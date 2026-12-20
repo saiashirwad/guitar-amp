@@ -5,7 +5,7 @@ import { amplifier } from "./model.ts";
 import type { Tone } from "./presets.ts";
 
 class AmpProcessor extends AudioWorkletProcessor {
-  active: (x: number) => number;
+  active?: (x: number) => number;
   pending?: Tone;
   next?: (x: number) => number;
   fade = 0;
@@ -14,6 +14,7 @@ class AmpProcessor extends AudioWorkletProcessor {
   gainTarget = 1;
   private kernel?: WebAssembly.Module;
   private listener?: Listener;
+  private blockSilence = new Float32Array(128);
   private recorder?: Capture;
   private epoch = 0;
   private idleAfter = 0;
@@ -43,7 +44,7 @@ class AmpProcessor extends AudioWorkletProcessor {
     super();
     const { tone, dry } = options.processorOptions;
     this.kernel = options.processorOptions.kernel;
-    this.active = amplifier(sampleRate, tone);
+    if (tone) this.active = amplifier(sampleRate, tone);
     this.dry = dry;
     this.mix = Number(dry);
     this.port.onmessage = ({ data }) => {
@@ -98,35 +99,45 @@ class AmpProcessor extends AudioWorkletProcessor {
         this.peak = this.measured = 0;
       }
     }
-    if (this.listener && input) {
-      const pitches = this.listener.push(input, this.gainTarget);
+    if (this.listener) {
+      // A graph can lose all channels before its disconnect event arrives.
+      // Keep advancing the listener so held notes receive their release.
+      if (!input && this.blockSilence.length !== out.length)
+        this.blockSilence = new Float32Array(out.length);
+      const samples = input ?? this.blockSilence;
+      const pitches = this.listener.push(samples, this.gainTarget);
       if (pitches)
         this.port.postMessage({
           pitches,
           epoch: this.epoch,
-          frame: currentFrame + input.length,
+          frame: currentFrame + samples.length,
         });
       // Deliver audio directly to a worker. Never await its results in the
       // audio thread. The synth always receives its detection first.
       if (this.analysis) {
-        const frame = currentFrame + input.length;
-        if (this.filled + input.length > this.dryBlock.length) {
-          this.dryBlock = new Float32Array(Math.max(512, input.length));
+        const frame = currentFrame + samples.length;
+        if (this.filled + samples.length > this.dryBlock.length) {
+          this.dryBlock = new Float32Array(Math.max(512, samples.length));
           this.filled = 0;
         }
-        this.dryBlock.set(input, this.filled);
-        this.filled += input.length;
+        this.dryBlock.set(samples, this.filled);
+        this.filled += samples.length;
         if (this.filled === this.dryBlock.length) {
           this.analysis.postMessage({ frame, audio: this.dryBlock });
           this.filled = 0;
         }
-        if (pitches) this.analysis.postMessage({ frame, pitches });
       }
       if (this.idleAfter <= 0) {
         out.fill(0);
         return true;
       }
       this.idleAfter -= out.length;
+    }
+    // The MIDI-only input node stays connected to the render graph, with
+    // no direct monitoring or amp processing even while tracking starts.
+    if (!this.active) {
+      out.fill(0);
+      return true;
     }
     for (let i = 0; i < out.length; i++) {
       const raw = input?.[i] ?? 0;

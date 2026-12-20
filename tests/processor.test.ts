@@ -44,3 +44,45 @@ test("Dry passes untouched samples, even when switching presets, and Amp resumes
   assert.notDeepEqual(output, input);
   assert.ok(output.some((v) => Math.abs(v) > 0.01));
 });
+
+test("MIDI-only worklet never monitors the dry input and releases a disconnected string", async () => {
+  const heard: number[][] = [];
+  class Node {
+    port = {
+      onmessage: (_e: { data: unknown }) => {},
+      postMessage: (msg: { pitches?: { midi: number }[] }) => {
+        if (msg.pitches) heard.push(msg.pitches.map((p) => Math.round(p.midi)));
+      },
+    };
+    process(_input: Float32Array[][], _out: Float32Array[][]) {}
+  }
+  let Processor: new (options: AudioWorkletNodeOptions) => Node = Node;
+  Object.assign(globalThis, {
+    AudioWorkletProcessor: Node,
+    sampleRate: 48000,
+    currentFrame: 0,
+    registerProcessor: (_name: string, ctor: typeof Processor) =>
+      (Processor = ctor),
+  });
+  const url = new URL("../src/amp/processor.ts", import.meta.url);
+  url.search = "midi";
+  await import(url.href);
+  const tracker = new Processor({ processorOptions: { dry: false } });
+  const output = new Float32Array(128);
+  const render = (i: number, connected: boolean) => {
+    Object.assign(globalThis, { currentFrame: i * 128 });
+    const input = Float32Array.from(
+      output,
+      (_, n) => 0.12 * Math.sin((2 * Math.PI * 220 * (i * 128 + n)) / 48000),
+    );
+    output.fill(1);
+    tracker.process([connected ? [input] : []], [[output]]);
+    assert.ok(output.every((x) => x === 0));
+  };
+  render(0, true);
+  tracker.port.onmessage({ data: { tracking: { mode: "solo", epoch: 1 } } });
+  for (let i = 1; i <= 70; i++) render(i, true);
+  assert.deepEqual(heard.at(-1), [57]);
+  for (let i = 71; i <= 150; i++) render(i, false);
+  assert.deepEqual(heard.at(-1), []);
+});

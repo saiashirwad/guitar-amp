@@ -1,17 +1,16 @@
-import {
-  Transcriber,
-  type AnalysisPacket,
-  type TranscriptionConfig,
-} from "./transcription.ts";
+import { PickFit, type DryBlock } from "./pick-fit.ts";
+import type { Pick } from "./live-frets.ts";
+
 self.onmessage = ({
   data,
 }: {
-  data: TranscriptionConfig & { port: MessagePort };
+  data: { port: MessagePort; rate: number; poly: boolean };
 }) => {
-  const tracker = new Transcriber(data);
-  self.onmessage = ({ data }) => tracker.setThreshold(data.threshold);
-  data.port.onmessage = ({ data }: { data: AnalysisPacket }) => {
-    const result = tracker.push(data);
+  const fitter = new PickFit(data.rate, data.poly);
+  function analyse({ data }: MessageEvent<DryBlock | Pick>) {
+    const result = fitter.push(data);
     if (result) self.postMessage(result);
-  };
+  }
+  self.onmessage = analyse;
+  data.port.onmessage = analyse;
 };

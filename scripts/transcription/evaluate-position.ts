@@ -7,7 +7,9 @@ import { compileCorrelator } from "../../src/midi/correlator.ts";
 import { Listener } from "../../src/midi/listener.ts";
 import type { Setup } from "../../src/midi/position.ts";
 import { standard, detectorTuning } from "../../src/midi/setup.ts";
-import { Transcriber, type PlayedNote } from "../../src/midi/transcription.ts";
+import { LiveFrets, type Fit } from "../../src/midi/live-frets.ts";
+import { PickFit } from "../../src/midi/pick-fit.ts";
+import type { PlayedNote } from "../../src/midi/transcription.ts";
 import { StringLesson } from "../../src/midi/string-lesson.ts";
 
 interface Clip {
@@ -61,12 +63,8 @@ function trace(
   noise: boolean,
 ) {
   const listener = new Listener(rate, "solo", kernel, detectorTuning(setup));
-  const transcriber = new Transcriber({
-    rate,
-    setup,
-    poly: false,
-    threshold: 0,
-  });
+  const frets = new LiveFrets(setup, rate, true);
+  const fitter = new PickFit(rate, false);
   const stream = new Float32Array(padding + data.length);
   stream.set(data, padding);
   if (noise) {
@@ -83,15 +81,21 @@ function trace(
   const frames: Array<{ frame: number; note?: PlayedNote }> = [];
   for (let frame = 128; frame <= stream.length; frame += 128) {
     const raw = listener.push(stream.subarray(frame - 128, frame), 1);
-    if (frame % 512 === 0) {
-      const result = transcriber.push({
-        frame,
-        audio: stream.subarray(frame - 512, frame),
-      });
-      if (result)
-        frames.push({ frame: frame - padding, note: result.notes[0] });
+    let fit: Fit | undefined;
+    if (frame % 512 === 0)
+      fit = fitter.push({ frame, audio: stream.subarray(frame - 512, frame) });
+    if (raw) {
+      const pick = frets.update(raw, frame);
+      if (pick) fit = fitter.push(pick) ?? fit;
     }
-    if (raw) transcriber.push({ frame, pitches: raw });
+    if (fit) frets.refine(fit);
+    if (raw || fit) {
+      const note = frets.current.notes[0];
+      frames.push({
+        frame: frame - padding,
+        note: note ? { ...note } : undefined,
+      });
+    }
   }
   return frames;
 }
@@ -115,7 +119,7 @@ function score(
     confident = 0,
     confidentExact = 0;
   const firstCorrectMs: number[] = [],
-    onsetErrorMs: number[] = [];
+    detectionDelayMs: number[] = [];
   const padding = 4096 + offset;
   for (const clip of clips) {
     const data = audio(folder, clip);
@@ -128,7 +132,7 @@ function score(
     const first = available.find((f) => match(f.note));
     if (first) firstCorrectMs.push((first.frame - clip.onset) / 48);
     if (!note) continue;
-    onsetErrorMs.push(Math.abs(note.start - padding - clip.onset) / 48);
+    detectionDelayMs.push((note.start - padding - clip.onset) / 48);
     if (note.key === clip.midi) exactPitch++;
     if (match(note)) exact++;
     if (note.position?.confident) {
@@ -146,7 +150,7 @@ function score(
     confident,
     confidentExact,
     firstCorrectMs: percentiles(firstCorrectMs),
-    onsetErrorMs: percentiles(onsetErrorMs),
+    detectionDelayMs: percentiles(detectionDelayMs),
   };
 }
 const results = [];

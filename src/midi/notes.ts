@@ -10,6 +10,23 @@ export function label(midi: number) {
   );
 }
 
+// Match closest pairs globally. Ranking by amplitude can reorder a chord
+// from one hop to the next, so input indices alone cannot identify voices.
+export function matchPitches(pitches: Pitch[], previous: [number, number][]) {
+  const matches = new Map<number, number>();
+  if (!previous.length || !pitches.length) return matches;
+  const busy = new Set<number>();
+  const pairs = pitches.flatMap((p, i) =>
+    previous.map(([id, last]) => ({ i, id, d: Math.abs(p.midi - last) })),
+  );
+  for (const { i, id, d } of pairs.sort((a, b) => a.d - b.d)) {
+    if (d > 0.82 || matches.has(i) || busy.has(id)) continue;
+    matches.set(i, id);
+    busy.add(id);
+  }
+  return matches;
+}
+
 // Preserve a voice's MIDI channel across frames, even when a bend crosses
 // another semitone. Each channel gets independent ±2 semitone pitch bend.
 interface Voice {
@@ -38,20 +55,11 @@ export class Notes {
       ...p,
       midi: Math.max(0, Math.min(127, p.midi + transpose)),
     }));
-    const matches = new Map<number, number>(),
-      busy = new Set<number>();
-    const candidates = pitches.flatMap((p, i) =>
-      Array.from(this.voices, ([ch, v]) => ({
-        i,
-        ch,
-        d: Math.abs(p.midi - v.last),
-      })),
+    const matches = matchPitches(
+      pitches,
+      Array.from(this.voices, ([ch, v]) => [ch, v.last]),
     );
-    for (const { i, ch, d } of candidates.sort((a, b) => a.d - b.d)) {
-      if (d > 0.82 || matches.has(i) || busy.has(ch)) continue;
-      matches.set(i, ch);
-      busy.add(ch);
-    }
+    const busy = new Set(matches.values());
     for (const [ch, v] of this.voices) if (!busy.has(ch)) this.release(ch, v);
     return pitches.map(({ midi, velocity, attack }, i) => {
       let ch = matches.get(i);

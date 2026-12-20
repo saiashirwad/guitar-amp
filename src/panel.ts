@@ -1,16 +1,11 @@
 import { fretDisplay } from "./fret-display.ts";
 import type { Rig } from "./amp/audio.ts";
-import { hz, label, type PitchMode } from "./midi/notes.ts";
+import type { PitchMode } from "./midi/notes.ts";
 
 const $ = <T extends HTMLElement = HTMLButtonElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 export function midiPanel(rig: Rig) {
   const engine = rig.midi;
-  const color = $<HTMLInputElement>("#color"),
-    space = $<HTMLInputElement>("#space");
-  color.oninput = space.oninput = () =>
-    engine.color(+color.value / 100, +space.value / 100);
-
   let mode: PitchMode = "bend",
     shift = 0;
   const modes = ["snap", "bend", "exact"] as const;
@@ -39,93 +34,14 @@ export function midiPanel(rig: Rig) {
     shift = 0;
     settings();
   };
-  const cards = Array.from({ length: 8 }, () => {
-    const card = document.createElement("div");
-    card.innerHTML = "<b>–</b><small></small>";
-    $("#pitches").append(card);
-    return card;
-  });
   fretDisplay(rig);
-  const keys = new Map<number, HTMLButtonElement>();
-  let white = 0;
-  for (let n = 36; n <= 84; n++) {
-    const key = document.createElement("button");
-    const black = label(n).includes("♯");
-    key.className = black ? "black" : "white";
-    if (black) key.style.left = (white / 29) * 100 + "%";
-    else white++;
-    key.ariaLabel = label(n);
-    if (n % 12 === 0) key.textContent = label(n);
-    let releaseTimer: number | undefined;
-    let pressed = false;
-    let started = 0;
-    let pending: Promise<void> | undefined;
-    function press() {
-      pressed = true;
-      clearTimeout(releaseTimer);
-      pending = rig
-        .start()
-        .then(() => {
-          started = performance.now();
-          engine.key(n, true);
-        })
-        .catch((err) => {
-          $("#error").textContent = err.message;
-        });
-    }
-    async function release() {
-      pressed = false;
-      await pending;
-      if (!pressed)
-        releaseTimer = window.setTimeout(
-          () => engine.key(n, false),
-          Math.max(0, 110 - (performance.now() - started)),
-        );
-    }
-    key.onpointerdown = (e) => {
-      e.preventDefault();
-      key.setPointerCapture(e.pointerId);
-      press();
+  for (const id of ["solo", "poly"])
+    $("#" + id).onclick = () => {
+      if (engine.solo === (id === "solo")) return;
+      engine.solo = id === "solo";
+      $("#solo").setAttribute("aria-pressed", String(engine.solo));
+      $("#poly").setAttribute("aria-pressed", String(!engine.solo));
     };
-    key.onlostpointercapture = release;
-    key.onkeydown = (e) => {
-      if ((e.key === "Enter" || e.key === " ") && !e.repeat) {
-        e.preventDefault();
-        press();
-      }
-    };
-    key.onkeyup = key.onblur = release;
-    keys.set(n, key);
-    $("#keyboard").append(key);
-  }
-  let previous = "";
-  engine.onNotes = (_, played) => {
-    const ordered = [...played].sort((a, b) => a.midi - b.midi);
-    const pitches = ordered.map((p) => p.midi);
-    cards.forEach((el, i) =>
-      el.style.setProperty(
-        "--velocity",
-        Math.round((ordered[i]?.velocity ?? 0) * 100) + "%",
-      ),
-    );
-    const signature = pitches.map((p) => p.toFixed(3)).join(",");
-    if (signature === previous) return;
-    previous = signature;
-    for (const key of keys.values()) key.classList.remove("held");
-    cards.forEach((el, i) => {
-      const p = pitches[i];
-      el.classList.toggle("active", p !== undefined);
-      el.children[0].textContent = p === undefined ? "–" : label(p);
-      el.children[1].textContent =
-        p === undefined ? "" : hz(p).toFixed(1) + " Hz";
-      keys.get(Math.round(p))?.classList.add("held");
-    });
-  };
-  $("#poly").onclick = () => {
-    engine.solo = !engine.solo;
-    $("#poly").textContent = engine.solo ? "Solo" : "Poly";
-    $("#poly").setAttribute("aria-pressed", String(engine.solo));
-  };
   const dialog = $<HTMLDialogElement>("#outputs"),
     out = $<HTMLSelectElement>("#output");
   let devices: MIDIOutput[] = [],

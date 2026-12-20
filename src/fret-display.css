@@ -1,79 +1,17 @@
-.instrument-view {
-  display: grid;
-  gap: 14px;
-  min-width: 0;
-}
-.tab-tools,
-#readout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.tab-tools {
-  font-size: clamp(13px, 1vw, 19px);
-}
-.tab-tools .comparison button {
-  min-width: 4.4em;
-}
-#setup {
-  max-width: 47%;
-  text-align: right;
-}
-#setup:after {
-  content: "⌄";
-  color: #66695e;
-  font-size: 1.2em;
-  line-height: 0.6;
-}
 #fret-display {
-  background: linear-gradient(#20261f, #30372d);
-  box-shadow:
-    inset 0 3px 8px #0006,
-    0 1px 1px white,
-    0 0 0 4px #262922;
-  border-radius: 10px;
-  padding: 5px;
-  min-width: 0;
-  overflow: hidden;
+  background: #232820;
+  border-radius: clamp(10px, 1.4vw, 22px);
+  padding: clamp(8px, 1.25vw, 22px);
 }
-#phrase {
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #88967c transparent;
-}
-#neck,
-#tab {
+#neck {
   width: 100%;
-  height: clamp(146px, 20vh, 296px);
+  height: clamp(220px, 39vh, 470px);
   display: block;
 }
-#readout {
-  border-top: 1px solid #ffffff25;
-  padding: 6px 6px 2px;
-  color: #ccf18d;
-  font:
-    500 clamp(10px, 0.82vw, 15px) "IBM Plex Mono",
-    monospace;
-  min-height: 25px;
-}
-#readout span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-#confidence {
-  color: #d5d9cc;
-  max-width: 70%;
-}
-#playing {
-  flex: 1;
-}
-.midi-panel {
-  gap: clamp(14px, 2.8vh, 38px);
-}
-#pitches div {
-  height: clamp(60px, 9vh, 134px);
+@media (max-width: 640px) {
+  #neck {
+    height: clamp(208px, 32vh, 310px);
+  }
 }
 #profiles {
   width: min(490px, 95%);
@@ -142,15 +80,6 @@
   min-height: 22px;
 }
 @media (max-width: 880px) {
-  .instrument-view {
-    gap: 12px;
-  }
-  .midi-panel {
-    gap: 16px;
-  }
-  #pitches b {
-    font-size: clamp(13px, 3.6vw, 18px);
-  }
   #profiles {
     padding: 18px;
   }
@@ -160,15 +89,6 @@
   #open-strings select {
     font-size: 12px;
   }
-  #confidence {
-    max-width: 55%;
-  }
-  #playing:empty + #confidence {
-    max-width: 100%;
-  }
-  #readout {
-    font-size: 10px;
-  }
 }
 #setup-fields label > select {
   flex: 1;
@@ -176,52 +96,4 @@
 #profiles #setup-fields > label {
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
-}
-@media (min-width: 881px) and (max-height: 710px) {
-  body.midi .device {
-    padding-block: 16px;
-  }
-  body.midi main {
-    row-gap: 20px;
-  }
-  body.midi .midi-panel {
-    gap: 12px;
-  }
-  body.midi .transport {
-    padding-top: 14px;
-  }
-  body.midi .instrument-view {
-    gap: 10px;
-  }
-  body.midi #neck,
-  body.midi #tab {
-    height: 134px;
-  }
-}
-@media (max-height: 780px) {
-  #profiles {
-    padding-block: 16px;
-  }
-  #profiles form,
-  #profiles #touch-pane,
-  #profiles #strings-pane,
-  #profiles #setup-fields {
-    gap: 9px;
-  }
-  #profiles input:not([type="range"]),
-  #profiles select {
-    padding-block: 6px;
-  }
-}
-#tab {
-  cursor: crosshair;
-}
-#phrase:focus-visible {
-  outline: 1px solid #b4d982;
-}
-#playing {
-  overflow-x: auto;
-  scrollbar-width: none;
-  text-overflow: clip;
-  max-width: 100%;
 }

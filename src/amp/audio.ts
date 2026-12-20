@@ -1,5 +1,3 @@
-import type { Tone } from "./presets.ts";
-
 import { MidiEngine } from "../midi/engine.ts";
 import { gain, type Guitar } from "../midi/touch.ts";
 import { createAmpNode } from "./node.ts";
@@ -31,8 +29,6 @@ export class Rig {
   }
   readonly midi = new MidiEngine();
   private input?: GainNode;
-  private guitar?: GainNode;
-  private midiEnabled = false;
   private context?: AudioContext;
   private amp?: AudioWorkletNode;
   private output?: GainNode;
@@ -40,43 +36,30 @@ export class Rig {
   private source?: AudioNode;
   private loop?: AudioBufferSourceNode;
   private ready?: Promise<void>;
-  private dry = false;
   volume = 0.55;
-  meter?: AnalyserNode;
-  tone: Tone;
-  constructor(tone: Tone) {
-    this.tone = tone;
+  constructor() {
+    this.midi.enable(true);
   }
   async start() {
     const ctx = (this.context ??= new AudioContext({
       latencyHint: 0,
     }));
     const resumed = ctx.resume();
-    this.ready ??= createAmpNode(ctx, this.tone, this.dry)
+    this.ready ??= createAmpNode(ctx)
       .then((node) => {
         this.amp = node;
-        this.setTone(this.tone);
-        this.setDry(this.dry);
         this.output = ctx.createGain();
         this.output.gain.value = this.volume;
-        this.meter = ctx.createAnalyser();
-        this.meter.fftSize = 1024;
         this.input = ctx.createGain();
-        this.guitar = ctx.createGain();
-        this.guitar.gain.value = this.midiEnabled ? 0 : 1;
-        this.midi.init(ctx, this.amp.port, this.meter);
+        this.midi.init(ctx, this.amp.port, this.output);
         this.amp.port.onmessage = ({ data }) => {
           if ("capture" in data) return this.onCapture(data);
           if ("peak" in data)
             this.onPeak(data.peak, data.samples, data.sampleRate);
           else this.midi.detect(data);
         };
-        this.input
-          .connect(this.amp)
-          .connect(this.guitar)
-          .connect(this.meter)
-          .connect(this.output)
-          .connect(ctx.destination);
+        this.input.connect(this.amp).connect(this.output);
+        this.output.connect(ctx.destination);
       })
       .catch((e) => {
         this.ready = undefined;
@@ -84,24 +67,6 @@ export class Rig {
       });
     await Promise.all([resumed, this.ready]);
     return ctx;
-  }
-  setMidi(enabled: boolean) {
-    this.midiEnabled = enabled;
-    this.guitar?.gain.setTargetAtTime(
-      enabled ? 0 : 1,
-      this.context!.currentTime,
-      0.006,
-    );
-    this.midi.enable(enabled);
-  }
-  setTone(tone: Tone) {
-    this.tone = tone;
-    this.onSettings();
-    this.amp?.port.postMessage({ tone });
-  }
-  setDry(dry: boolean) {
-    this.dry = dry;
-    this.amp?.port.postMessage({ dry });
   }
   setVolume(value: number) {
     this.volume = value;
@@ -114,7 +79,7 @@ export class Rig {
     const player = (this.loop = ctx.createBufferSource());
     player.buffer = buffer;
     player.loop = true;
-    this.amp!.port.postMessage({ inputGain: 0.35, gain: 1 });
+    this.amp!.port.postMessage({ gain: 1 });
     player.connect(this.input!);
     player.start();
     this.midi.source(true);
@@ -133,7 +98,7 @@ export class Rig {
       },
     });
     this.stop();
-    this.amp!.port.postMessage({ inputGain: 1, gain: gain(this.midi.guitar) });
+    this.amp!.port.postMessage({ gain: gain(this.midi.guitar) });
     this.stream = stream;
     const track = stream.getAudioTracks()[0];
     track.onended = onEnd;

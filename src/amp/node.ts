@@ -4,8 +4,8 @@ import type { Tone } from "./presets.ts";
 
 export async function createAmpNode(
   ctx: AudioContext,
-  tone: Tone,
-  dry: boolean,
+  tone?: Tone,
+  dry = false,
 ) {
   const [kernel] = await Promise.all([
     compileCorrelator(),

@@ -9,6 +9,7 @@ export interface FingerInput {
   key: number;
   previous?: Position;
   stiffness?: number;
+  settled?: boolean;
 }
 // Retain a few complete assignments. Greedy "lowest fret" collides on common
 // inversions, and the cheapest first string can strand a lower note.
@@ -51,7 +52,11 @@ export function fingering(
         let cost =
           0.18 * p.fret +
           0.85 * span +
-          (held && held.string !== p.string ? 0.32 : 0);
+          (held && held.string !== p.string
+            ? notes[i].settled
+              ? 0.65
+              : 0.32
+            : 0);
         if (hand?.fret && p.fret) cost += 0.045 * Math.abs(hand.fret - p.fret);
         if (opt.confident && opt.best !== p) cost += 6;
         for (let j = 0; j < i; j++) {

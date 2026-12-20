@@ -3,192 +3,111 @@ import { standard, tuningName } from "./midi/setup.ts";
 import { label } from "./midi/notes.ts";
 import type { PlayedNote } from "./midi/transcription.ts";
 
-const get = <T extends HTMLElement = HTMLButtonElement>(id: string) =>
-  document.getElementById(id) as T;
-const lime = "#c4ed78",
-  amber = "#ffba65",
-  ink = "#202821";
-type TabNote = PlayedNote & { peak: number };
-type Column = { start: number; notes: TabNote[] };
-
 export function fretDisplay(rig: Rig) {
-  const engine = rig.midi;
-  let selected: Column | undefined;
-  let origin: number | undefined;
-  const neck = get<HTMLCanvasElement>("neck"),
-    tab = get<HTMLCanvasElement>("tab"),
-    wrapper = get("fret-display"),
-    scroller = get("phrase"),
-    status = get("playing"),
-    legend = get("confidence");
+  const neck = document.querySelector<HTMLCanvasElement>("#neck")!;
+  const pen = neck.getContext("2d")!;
   let setup = standard(),
-    view = "neck",
-    sounding: PlayedNote[] = [],
-    columns: Column[] = [];
+    notes: PlayedNote[] = [];
   let painting = false,
-    follow = true;
-  const notice = () =>
-    setup.stiffness
-      ? "Solid · identified　 Outline · possible"
-      : "Outline · possible fingering";
+    previous = "";
   function repaint() {
-    if (painting || view === "keys") return;
+    if (painting) return;
     painting = true;
     requestAnimationFrame(() => {
       painting = false;
+      const details = [...notes]
+        .sort(
+          (a, b) =>
+            (a.position?.best.string ?? 0) - (b.position?.best.string ?? 0),
+        )
+        .map((n) => {
+          const pos = n.position;
+          return (
+            label(n.midi) +
+            (pos
+              ? " string " +
+                pos.best.string +
+                " fret " +
+                pos.best.fret +
+                (pos.confident ? "" : " estimated")
+              : " unplaced")
+          );
+        })
+        .join(", ");
+      const signature = [
+        details,
+        neck.clientWidth,
+        neck.clientHeight,
+        devicePixelRatio,
+      ].join("/");
+      if (signature === previous) return;
+      previous = signature;
+      neck.ariaLabel = details || "Guitar fretboard";
       draw();
     });
   }
-  function switchTo(next: string) {
-    view = next;
-    selected = undefined;
-    for (const id of ["neck", "keys", "tab"])
-      get("show-" + id).setAttribute("aria-pressed", String(view === id));
-    wrapper.hidden = view === "keys";
-    get("keyboard").hidden = !wrapper.hidden;
-    neck.hidden = view !== "neck";
-    scroller.hidden = view !== "tab";
-    follow = true;
-    repaint();
-  }
-  for (const id of ["neck", "keys", "tab"])
-    get("show-" + id).onclick = () => switchTo(id);
-  scroller.onscroll = () =>
-    (follow =
-      scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft < 20);
-  function inspect(col?: Column) {
-    selected = col === selected ? undefined : col;
-    follow = !selected;
-    repaint();
-  }
-  tab.onclick = (event) =>
-    inspect(columns[Math.round((event.offsetX - 52) / 34)]);
-  scroller.onkeydown = (event) => {
-    if (event.key === "Escape") return inspect();
-    if (!["ArrowLeft", "ArrowRight"].includes(event.key) || !columns.length)
-      return;
-    event.preventDefault();
-    const from = selected ? columns.indexOf(selected) : columns.length;
-    const index = Math.max(
-      0,
-      Math.min(columns.length - 1, from + (event.key === "ArrowLeft" ? -1 : 1)),
-    );
-    if (columns[index] !== selected) inspect(columns[index]);
-    scroller.scrollLeft = 52 + index * 34 - scroller.clientWidth / 2;
-  };
-  engine.onSetup = (guitar) => {
-    const next = guitar.setup ?? standard();
-    if (JSON.stringify(setup) !== JSON.stringify(next)) {
-      columns = [];
-      selected = origin = undefined;
-      sounding = [];
-    }
-    setup = next;
-    get("setup").textContent =
+  rig.midi.onSetup = (guitar) => {
+    setup = guitar.setup ?? standard();
+    document.querySelector("#setup span")!.textContent =
       tuningName(setup) + (setup.capo ? " · capo " + setup.capo : "");
-    const count = setup.open.length;
-    get("pitches").style.gridTemplateColumns =
-      "repeat(" + count + ",minmax(0,1fr))";
-    Array.from(get("pitches").children).forEach((c, i) => {
-      (c as HTMLElement).hidden = i >= count;
-    });
+    previous = "";
     repaint();
   };
-  engine.onAnalysisError = () =>
-    (get("error").textContent =
-      "Fret detection unavailable. MIDI playback is still active.");
-  engine.onTab = ({ notes, frame }) => {
-    if (!frame) {
-      sounding = [];
-      repaint();
-      return;
-    }
-    sounding = notes;
-    const rate = rig.clock.sampleRate;
-    for (const n of notes) {
-      let updated = false;
-      for (let i = columns.length - 1; i >= 0; i--) {
-        const col = columns[i];
-        const j = col.notes.findIndex(
-          (old) => old.start === n.start && old.id === n.id,
-        );
-        if (j >= 0) {
-          const peak = col.notes[j].peak;
-          const delta = n.midi - n.key;
-          col.notes[j] = {
-            ...n,
-            peak: Math.abs(delta) > Math.abs(peak) ? delta : peak,
-          };
-          updated = true;
-          break;
-        }
-      }
-      if (updated) continue;
-      const event = { ...n, peak: n.midi - n.key };
-      origin ??= n.start;
-      const last = columns.at(-1);
-      if (
-        last &&
-        Math.abs(n.start - last.start) < rate * 0.065 &&
-        !last.notes.some(
-          (m) =>
-            n.position && m.position?.best.string === n.position.best.string,
-        )
-      ) {
-        last.notes.push(event);
-      } else columns.push({ start: n.start, notes: [event] });
-      if (columns.length > 64 && columns.shift() === selected) inspect();
-    }
+  rig.midi.onAnalysisError = () =>
+    (document.getElementById("error")!.textContent =
+      "String calibration unavailable. Using estimated positions.");
+  rig.midi.onFrets = (current) => {
+    notes = current.notes;
     repaint();
   };
+
   function draw() {
-    if (wrapper.hidden || !wrapper.clientWidth) return;
-    const isTab = view === "tab",
-      canvas = isTab ? tab : neck;
-    const height = canvas.clientHeight;
-    const width = isTab
-      ? Math.max(scroller.clientWidth, columns.length * 34 + 50)
-      : neck.clientWidth;
-    if (width < 1 || height < 1) return;
-    const scale = Math.min(3, window.devicePixelRatio || 1);
-    if (isTab) canvas.style.width = width + "px";
+    const w = neck.clientWidth,
+      h = neck.clientHeight;
+    if (!w || !h) return;
+    const scale = Math.min(3, devicePixelRatio || 1);
     if (
-      canvas.width !== Math.round(width * scale) ||
-      canvas.height !== Math.round(height * scale)
+      neck.width !== Math.round(w * scale) ||
+      neck.height !== Math.round(h * scale)
     ) {
-      canvas.width = Math.round(width * scale);
-      canvas.height = Math.round(height * scale);
+      neck.width = Math.round(w * scale);
+      neck.height = Math.round(h * scale);
     }
-    const pen = canvas.getContext("2d")!;
     pen.setTransform(scale, 0, 0, scale, 0, 0);
-    pen.clearRect(0, 0, width, height);
-    const count = setup.open.length,
-      gap = (height - 42) / (count - 1);
-    const y = (string: number) => 14 + (string - 1) * gap;
+    pen.clearRect(0, 0, w, h);
+    const count = setup.open.length;
+    const small = w < 620;
+    const edge = small ? 16 : 28;
+    const bottom = h - edge - (small ? 20 : 26);
+    const gap = (bottom - edge) / (count - 1);
+    const y = (string: number) => edge + (string - 1) * gap;
     const frets = setup.frets - setup.capo;
-    const step = (width - 52) / frets;
-    const x = (fret: number) => (fret ? 42 + (fret - 0.5) * step : 25);
-    const line = (
-      a: number,
-      b: number,
-      c: number,
-      d: number,
+    const nut = small ? 53 : 90;
+    const step = (w - nut - (small ? 6 : 16)) / frets;
+    const x = (fret: number) => (fret ? nut + (fret - 0.5) * step : nut * 0.73);
+    const green = "#c4ed78",
+      dark = "#232820";
+    function line(
+      x1: number,
+      y1: number,
+      x2: number,
+      y2: number,
       color: string,
-      w = 1,
-    ) => {
-      pen.strokeStyle = color;
-      pen.lineWidth = w;
+      width: number,
+    ) {
       pen.beginPath();
-      pen.moveTo(a, b);
-      pen.lineTo(c, d);
+      pen.moveTo(x1, y1);
+      pen.lineTo(x2, y2);
+      pen.lineWidth = width;
+      pen.strokeStyle = color;
       pen.stroke();
-    };
+    }
     function text(
       value: string,
       x: number,
       y: number,
       color: string,
-      size = 11,
+      size: number,
     ) {
       pen.textAlign = "center";
       pen.textBaseline = "middle";
@@ -196,145 +115,70 @@ export function fretDisplay(rig: Rig) {
       pen.font = "500 " + size + 'px "IBM Plex Mono", monospace';
       pen.fillText(value, x, y);
     }
-    if (!isTab) {
-      for (let i = 0; i <= frets; i++) {
-        const left = 42 + i * step;
-        line(
-          left,
-          5,
-          left,
-          y(count) + 8,
-          i ? "#ffffff38" : "#d7dbc4",
-          i ? 1 : 3,
-        );
-        if (i && [0, 3, 5, 7, 9].includes(i % 12)) {
-          text(String(i), x(i), height - 10, "#bac1ae", step < 16 ? 9 : 11);
-          for (const dy of i % 12 ? [0] : [-gap, gap]) {
-            pen.fillStyle = "#c0cfaa48";
-            pen.beginPath();
-            pen.arc(
-              x(i),
-              y((count + 1) / 2) + dy,
-              Math.min(4, step / 5),
-              0,
-              Math.PI * 2,
-            );
-            pen.fill();
-          }
+    for (let i = 0; i <= frets; i++) {
+      const left = nut + i * step;
+      line(
+        left,
+        edge - 6,
+        left,
+        bottom + 6,
+        i ? "#ffffff34" : "#c2c6b8",
+        i ? 1 : 3,
+      );
+      if (i && [0, 3, 5, 7, 9].includes(i % 12)) {
+        text(String(i), x(i), h - edge * 0.65, "#bcc3b3", small ? 9 : 13);
+        for (const dy of i % 12 ? [0] : [-gap, gap]) {
+          pen.fillStyle = "#b3c2a43d";
+          pen.beginPath();
+          pen.arc(
+            x(i),
+            y((count + 1) / 2) + dy,
+            Math.min(5, step / 5),
+            0,
+            Math.PI * 2,
+          );
+          pen.fill();
         }
       }
     }
     for (let s = 1; s <= count; s++) {
-      const name = label(setup.open[count - s] + setup.capo);
-      text(name, isTab ? 17 : 12, y(s), "#e1ebd4", isTab ? 10 : 9);
+      const current = notes.find((n) => n.position?.best.string === s);
+      const py = y(s);
+      text(
+        label(current?.midi ?? setup.open[count - s] + setup.capo),
+        nut * 0.28,
+        py,
+        current ? green : "#cbd1c4",
+        small ? 10 : 15,
+      );
       line(
-        isTab ? 34 : 27,
-        y(s),
-        width - 5,
-        y(s),
-        "#dbe7c471",
-        isTab ? 1 : 0.6 + s * 0.17,
+        x(0),
+        py,
+        w - (small ? 6 : 16),
+        py,
+        current ? "#c4ed788c" : "#dde6d36b",
+        0.7 + s * 0.18,
       );
-    }
-    function dot(n: PlayedNote, px: number, tabMode: boolean) {
-      const estimate = n.position;
-      if (!estimate) return;
-      const { fret, string } = estimate.best,
-        py = y(string);
-      const r = Math.min(
-        12,
-        gap * 0.47,
-        tabMode ? 12 : Math.max(8, step * 0.49),
-      );
-      const sure = estimate.confident && !n.inferred;
-      const color = n.inferred ? amber : lime;
+      const pos = current?.position;
+      if (!pos) continue;
+      const fret = pos.best.fret,
+        px = x(fret);
+      const r = Math.min(small ? 11 : 17, gap * 0.44, Math.max(9, step * 0.46));
       pen.beginPath();
       pen.arc(px, py, r, 0, Math.PI * 2);
-      pen.fillStyle = sure ? color : ink;
+      pen.fillStyle = pos.confident ? green : dark;
       pen.fill();
-      pen.strokeStyle = color;
-      pen.lineWidth = 1.5;
+      pen.strokeStyle = green;
+      pen.lineWidth = 1.6;
       pen.stroke();
       text(
         String(fret),
         px,
-        py + 0.4,
-        sure ? ink : color,
-        Math.max(8, Math.floor(r)),
+        py + 0.5,
+        pos.confident ? dark : green,
+        Math.floor(r * 0.96),
       );
-      if (
-        tabMode &&
-        "peak" in n &&
-        typeof n.peak === "number" &&
-        Math.abs(n.peak) > 0.48
-      )
-        text(n.peak > 0 ? "↗" : "↘", px + 13, py - 6, amber);
     }
-    if (isTab) {
-      columns.forEach((col, i) => {
-        const xx = 52 + i * 34;
-        if (col === selected) {
-          pen.fillStyle = "#c4ed7826";
-          pen.fillRect(xx - 16, 1, 32, height - 2);
-        }
-        col.notes.forEach((n) => dot(n, xx, true));
-        if (i % 3 === 0 && rig.clock)
-          text(
-            (
-              Math.max(0, col.start - (origin ?? 0)) / rig.clock.sampleRate
-            ).toFixed(1) + "s",
-            xx,
-            height - 10,
-            "#c2cdb5",
-            10,
-          );
-      });
-      if (follow && !selected) scroller.scrollLeft = scroller.scrollWidth;
-    } else {
-      for (const n of sounding)
-        if (n.position) dot(n, x(n.position.best.fret), false);
-    }
-    const displayed = selected?.notes ?? sounding;
-    const details = displayed
-      .map((n) => {
-        const p = n.position?.best;
-        const bend = Math.round(
-          (selected && "peak" in n && typeof n.peak === "number"
-            ? n.peak
-            : n.midi - n.key) * 100,
-        );
-        return (
-          label(n.key) +
-          (p ? " · S" + p.string + " F" + p.fret : " · out of range") +
-          (displayed.length === 1 && Math.abs(bend) > 4
-            ? " " + (bend > 0 ? "+" : "") + bend + "¢"
-            : "")
-        );
-      })
-      .join("　");
-    canvas.ariaLabel =
-      (isTab ? "Recent guitar tab" : "Fretboard") + " " + details;
-    status.textContent =
-      details ||
-      (isTab
-        ? columns.length
-          ? "Tap a chord to inspect"
-          : "Play a phrase"
-        : "");
-    const single = displayed.length === 1 ? displayed[0] : undefined;
-    const choices = single?.position?.alternatives
-      .map((p) => "S" + p.string + " F" + p.fret)
-      .join(" · ");
-    legend.textContent = displayed.some((n) => n.inferred)
-      ? "Amber · chord estimate"
-      : single?.position?.confident
-        ? "Identified"
-        : choices
-          ? "Also " + choices
-          : notice();
-    if (selected && displayed.length > 1) legend.textContent = "";
-    legend.title = legend.textContent;
-    status.title = details;
   }
-  new ResizeObserver(repaint).observe(wrapper);
+  new ResizeObserver(repaint).observe(neck);
 }

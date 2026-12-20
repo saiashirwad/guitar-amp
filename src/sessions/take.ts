@@ -34,7 +34,7 @@ export async function request(
   return result;
 }
 export function settings(rig: Rig) {
-  return { ...rig.midi.snapshot(), tone: rig.tone };
+  return rig.midi.snapshot();
 }
 // Each take owns its upload queue, including the final partial block after disconnect.
 export class Take {
