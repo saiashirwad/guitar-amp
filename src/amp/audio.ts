@@ -1,4 +1,5 @@
 import { MidiEngine } from "../midi/engine.ts";
+import type { Setup } from "../midi/position.ts";
 import { gain, type Guitar } from "../midi/touch.ts";
 import { createAmpNode } from "./node.ts";
 export class Rig {
@@ -72,7 +73,7 @@ export class Rig {
     this.volume = value;
     this.output?.gain.setTargetAtTime(value, this.context!.currentTime, 0.012);
   }
-  async demo(data: ArrayBuffer) {
+  async demo(data: ArrayBuffer, setup?: Setup) {
     const ctx = await this.start();
     const buffer = await ctx.decodeAudioData(data.slice(0));
     this.stop();
@@ -82,7 +83,7 @@ export class Rig {
     this.amp!.port.postMessage({ gain: 1 });
     player.connect(this.input!);
     player.start();
-    this.midi.source(true);
+    this.midi.source(true, { setup });
     return { start: ctx.currentTime, duration: buffer.duration, context: ctx };
   }
   async connect(device: string, channel: number, onEnd: () => void) {

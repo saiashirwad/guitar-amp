@@ -1,6 +1,8 @@
 import { riffs } from "./riffs.ts";
 import riff from "./guitar.mp3?inline";
 import type { Rig } from "./amp/audio.ts";
+import { fourths, tuningName } from "./midi/setup.ts";
+import stiffness from "./fourths-strings.json";
 
 export function transport(rig: Rig, icons: () => void) {
   const $ = <T extends HTMLElement = HTMLButtonElement>(selector: string) =>
@@ -10,23 +12,53 @@ export function transport(rig: Rig, icons: () => void) {
     input = $<HTMLDialogElement>("#input"),
     device = $<HTMLSelectElement>("#device");
   const track = $<HTMLSelectElement>("#track");
-  const clips = [{ name: "Demo riff", url: riff }, ...riffs];
+  const example = {
+    name: "All fourths",
+    get url() {
+      return rig.midi.solo
+        ? "/riffs/fourths-solo.mp3"
+        : "/riffs/fourths-poly.mp3";
+    },
+  };
+  const clips = [{ name: "Demo riff", url: riff }, ...riffs, example];
   clips.forEach((clip, i) => track.add(new Option(clip.name, String(i))));
   track.selectedIndex = location.protocol === "file:" ? 0 : 1;
-  function load() {
-    const selected = clips[track.selectedIndex].url;
-    return fetch(selected).then((r) => {
-      if (!r.ok) throw Error("Clip unavailable");
-      return r.arrayBuffer();
-    });
+  const setup = rig.midi.guitar.setup;
+  if (
+    location.protocol !== "file:" &&
+    setup &&
+    tuningName(setup) === "All fourths"
+  )
+    track.selectedIndex = clips.indexOf(example);
+  async function audition() {
+    $("#solo").disabled = $("#poly").disabled = true;
+    try {
+      const selected = clips[track.selectedIndex];
+      const [, response] = await Promise.all([
+        rig.start(),
+        fetch(selected.url),
+      ]);
+      if (!response.ok) throw Error("Clip unavailable");
+      await rig.demo(
+        await response.arrayBuffer(),
+        selected === example ? { ...fourths(), stiffness } : undefined,
+      );
+      loop = true;
+    } catch (error) {
+      stop();
+      throw error;
+    } finally {
+      $("#solo").disabled = $("#poly").disabled = false;
+    }
   }
   let live = false,
     loop = false;
-  track.onchange = () => {
-    if (loop)
-      void run(async () => {
-        await rig.demo(await load());
-      });
+  function reloadClip() {
+    if (loop) void run(audition);
+  }
+  track.onchange = reloadClip;
+  rig.midi.onTrackingChange = () => {
+    if (clips[track.selectedIndex] === example) reloadClip();
   };
   function report(e: unknown) {
     $("#error").textContent = e instanceof Error ? e.message : String(e);
@@ -57,14 +89,7 @@ export function transport(rig: Rig, icons: () => void) {
       state();
     }
   }
-  play.onclick = () =>
-    loop || live
-      ? stop()
-      : run(async () => {
-          const [, data] = await Promise.all([rig.start(), load()]);
-          await rig.demo(data);
-          loop = true;
-        });
+  play.onclick = () => (loop || live ? stop() : run(audition));
   connect.onclick = () =>
     live
       ? stop()

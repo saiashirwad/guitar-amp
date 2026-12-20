@@ -6,6 +6,7 @@ import { Room } from "./room.ts";
 import type { Detection, Tracking } from "./listener.ts";
 import FitWorker from "./transcribe-worker.ts?worker&inline";
 import { standard, detectorTuning } from "./setup.ts";
+import type { Setup } from "./position.ts";
 import { LiveFrets, type Fit } from "./live-frets.ts";
 import type { Transcription } from "./transcription.ts";
 import { defaultGuitar, velocity, type Guitar } from "./touch.ts";
@@ -65,13 +66,16 @@ export class MidiEngine {
     this.room?.set(tone, space);
   }
   private single = true;
+  onTrackingChange = () => {};
   get solo() {
     return this.single;
   }
   set solo(value: boolean) {
+    if (this.single === value) return;
     this.single = value;
     this.onSettings();
     this.restart();
+    this.onTrackingChange();
   }
   onDisconnect = () => {};
   private port?: MIDIOutput;
@@ -141,8 +145,10 @@ export class MidiEngine {
     this.onSettings();
     this.restart();
   }
-  source(playing: boolean) {
+  private demo?: { setup?: Setup };
+  source(playing: boolean, demo?: { setup?: Setup }) {
     this.playing = playing;
+    this.demo = demo;
     this.restart();
   }
   private restart() {
@@ -159,7 +165,18 @@ export class MidiEngine {
       mode: this.enabled && this.playing ? (this.solo ? "solo" : "poly") : null,
     };
     if (!this.message || !this.context) return;
-    const setup = this.guitar.setup ?? standard();
+    const setup = { ...(this.guitar.setup ?? standard()) };
+    if (this.demo) {
+      // The player's learned string response belongs to their live input.
+      // A reference clip can supply its own calibration for a matching tuning.
+      const reference = this.demo.setup;
+      setup.stiffness =
+        reference &&
+        setup.capo === reference.capo &&
+        String(setup.open) === String(reference.open)
+          ? reference.stiffness
+          : undefined;
+    }
     const rate = this.context.sampleRate;
     if (tracking.mode) this.frets = new LiveFrets(setup, rate, this.solo);
     if (tracking.mode && setup.stiffness) {
