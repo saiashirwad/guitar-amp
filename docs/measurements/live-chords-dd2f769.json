@@ -1,0 +1,5325 @@
+[
+  {
+    "group": "chords",
+    "count": 56,
+    "pitch": {
+      "hits": 196,
+      "miss": 12,
+      "extra": 2,
+      "exact": 43
+    },
+    "physical": {
+      "hits": 164,
+      "miss": 48,
+      "extra": 34,
+      "exact": 21
+    },
+    "unplaced": 0,
+    "heldPairs": 2792,
+    "switches": 10,
+    "switchesAfter100ms": 0,
+    "clipsWithSwitches": 8,
+    "collisionFrames": 0,
+    "notesAfter500msSilence": 0,
+    "rows": [
+      {
+        "path": "notes/Neck-0-fifth.f32",
+        "target": [
+          48,
+          55
+        ],
+        "pitches": [
+          48,
+          55
+        ],
+        "expected": [
+          "5:3",
+          "4:5"
+        ],
+        "positions": [
+          "5:3",
+          "3:0"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 34,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-octave.f32",
+        "target": [
+          45,
+          57
+        ],
+        "pitches": [
+          45
+        ],
+        "expected": [
+          "6:5",
+          "4:7"
+        ],
+        "positions": [
+          "5:0"
+        ],
+        "pitch": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 18,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-unison.f32",
+        "target": [
+          64,
+          64
+        ],
+        "pitches": [
+          64
+        ],
+        "expected": [
+          "2:5",
+          "1:0"
+        ],
+        "positions": [
+          "1:0"
+        ],
+        "pitch": {
+          "hits": 1,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 19,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-semitone.f32",
+        "target": [
+          60,
+          59
+        ],
+        "pitches": [
+          59,
+          60
+        ],
+        "expected": [
+          "3:5",
+          "2:0"
+        ],
+        "positions": [
+          "3:4",
+          "2:1"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 22,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-third.f32",
+        "target": [
+          55,
+          59
+        ],
+        "pitches": [
+          55,
+          59
+        ],
+        "expected": [
+          "4:5",
+          "3:4"
+        ],
+        "positions": [
+          "3:0",
+          "2:0"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 33,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-power.f32",
+        "target": [
+          40,
+          47,
+          52
+        ],
+        "pitches": [
+          52,
+          47,
+          40
+        ],
+        "expected": [
+          "6:0",
+          "5:2",
+          "4:2"
+        ],
+        "positions": [
+          "4:2",
+          "5:2",
+          "6:0"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 47,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-triad.f32",
+        "target": [
+          60,
+          64,
+          67
+        ],
+        "pitches": [
+          60,
+          64,
+          67
+        ],
+        "expected": [
+          "3:5",
+          "2:5",
+          "1:3"
+        ],
+        "positions": [
+          "3:5",
+          "2:5",
+          "1:3"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 51,
+        "switches": 1,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-D.f32",
+        "target": [
+          50,
+          57,
+          62,
+          66
+        ],
+        "pitches": [
+          50,
+          57,
+          66,
+          62
+        ],
+        "expected": [
+          "4:0",
+          "3:2",
+          "2:3",
+          "1:2"
+        ],
+        "positions": [
+          "4:0",
+          "3:2",
+          "1:2",
+          "2:3"
+        ],
+        "pitch": {
+          "hits": 4,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 4,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 65,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-A.f32",
+        "target": [
+          45,
+          52,
+          57,
+          61,
+          64
+        ],
+        "pitches": [
+          45,
+          52,
+          61,
+          64,
+          57
+        ],
+        "expected": [
+          "5:0",
+          "4:2",
+          "3:2",
+          "2:2",
+          "1:0"
+        ],
+        "positions": [
+          "5:0",
+          "4:2",
+          "2:2",
+          "1:0",
+          "3:2"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 67,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-C.f32",
+        "target": [
+          48,
+          52,
+          55,
+          60,
+          64
+        ],
+        "pitches": [
+          48,
+          52,
+          55,
+          64,
+          60
+        ],
+        "expected": [
+          "5:3",
+          "4:2",
+          "3:0",
+          "2:1",
+          "1:0"
+        ],
+        "positions": [
+          "5:3",
+          "4:2",
+          "3:0",
+          "1:0",
+          "2:1"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 71,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-Em.f32",
+        "target": [
+          40,
+          47,
+          52,
+          55,
+          59,
+          64
+        ],
+        "pitches": [
+          52,
+          55,
+          47,
+          40,
+          64,
+          59
+        ],
+        "expected": [
+          "6:0",
+          "5:2",
+          "4:2",
+          "3:0",
+          "2:0",
+          "1:0"
+        ],
+        "positions": [
+          "4:2",
+          "3:0",
+          "5:2",
+          "6:0",
+          "1:0",
+          "2:0"
+        ],
+        "pitch": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 77,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-G.f32",
+        "target": [
+          43,
+          47,
+          50,
+          55,
+          59,
+          67
+        ],
+        "pitches": [
+          43,
+          47,
+          50,
+          67,
+          59,
+          55
+        ],
+        "expected": [
+          "6:3",
+          "5:2",
+          "4:0",
+          "3:0",
+          "2:0",
+          "1:3"
+        ],
+        "positions": [
+          "6:3",
+          "5:2",
+          "4:0",
+          "1:3",
+          "2:0",
+          "3:0"
+        ],
+        "pitch": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 74,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-barre.f32",
+        "target": [
+          41,
+          48,
+          53,
+          57,
+          60,
+          65
+        ],
+        "pitches": [
+          53,
+          48,
+          57,
+          41,
+          60,
+          65
+        ],
+        "expected": [
+          "6:1",
+          "5:3",
+          "4:3",
+          "3:2",
+          "2:1",
+          "1:1"
+        ],
+        "positions": [
+          "4:3",
+          "5:3",
+          "3:2",
+          "6:1",
+          "2:1",
+          "1:1"
+        ],
+        "pitch": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 86,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-0-Am9.f32",
+        "target": [
+          45,
+          55,
+          60,
+          64,
+          71
+        ],
+        "pitches": [
+          45,
+          55,
+          60,
+          71,
+          64
+        ],
+        "expected": [
+          "6:5",
+          "4:5",
+          "3:5",
+          "2:5",
+          "1:7"
+        ],
+        "positions": [
+          "5:0",
+          "4:5",
+          "3:5",
+          "1:7",
+          "2:5"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 4,
+          "miss": 1,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 67,
+        "switches": 1,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-fifth.f32",
+        "target": [
+          48,
+          55
+        ],
+        "pitches": [
+          48,
+          55
+        ],
+        "expected": [
+          "5:3",
+          "4:5"
+        ],
+        "positions": [
+          "5:4",
+          "3:0"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 34,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-octave.f32",
+        "target": [
+          45,
+          57
+        ],
+        "pitches": [
+          45
+        ],
+        "expected": [
+          "6:5",
+          "4:7"
+        ],
+        "positions": [
+          "5:0"
+        ],
+        "pitch": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 18,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-unison.f32",
+        "target": [
+          64,
+          64
+        ],
+        "pitches": [
+          64
+        ],
+        "expected": [
+          "2:5",
+          "1:0"
+        ],
+        "positions": [
+          "1:0"
+        ],
+        "pitch": {
+          "hits": 1,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 19,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-semitone.f32",
+        "target": [
+          60,
+          59
+        ],
+        "pitches": [
+          60,
+          59
+        ],
+        "expected": [
+          "3:5",
+          "2:0"
+        ],
+        "positions": [
+          "2:1",
+          "3:4"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 24,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-third.f32",
+        "target": [
+          55,
+          59
+        ],
+        "pitches": [
+          55,
+          59
+        ],
+        "expected": [
+          "4:5",
+          "3:4"
+        ],
+        "positions": [
+          "3:1",
+          "2:0"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 33,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-power.f32",
+        "target": [
+          40,
+          47,
+          52
+        ],
+        "pitches": [
+          52,
+          47,
+          40
+        ],
+        "expected": [
+          "6:0",
+          "5:2",
+          "4:2"
+        ],
+        "positions": [
+          "4:2",
+          "5:2",
+          "6:0"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 43,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-triad.f32",
+        "target": [
+          60,
+          64,
+          67
+        ],
+        "pitches": [
+          60,
+          64,
+          67
+        ],
+        "expected": [
+          "3:5",
+          "2:5",
+          "1:3"
+        ],
+        "positions": [
+          "3:5",
+          "2:5",
+          "1:3"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 45,
+        "switches": 1,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-D.f32",
+        "target": [
+          50,
+          57,
+          62,
+          66
+        ],
+        "pitches": [
+          50,
+          57,
+          66
+        ],
+        "expected": [
+          "4:0",
+          "3:2",
+          "2:3",
+          "1:2"
+        ],
+        "positions": [
+          "4:0",
+          "3:2",
+          "1:2"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 45,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-A.f32",
+        "target": [
+          45,
+          52,
+          57,
+          61,
+          64
+        ],
+        "pitches": [
+          45,
+          52,
+          61,
+          64
+        ],
+        "expected": [
+          "5:0",
+          "4:2",
+          "3:2",
+          "2:2",
+          "1:0"
+        ],
+        "positions": [
+          "5:1",
+          "4:2",
+          "2:2",
+          "1:0"
+        ],
+        "pitch": {
+          "hits": 4,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 2,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 54,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-C.f32",
+        "target": [
+          48,
+          52,
+          55,
+          60,
+          64
+        ],
+        "pitches": [
+          48,
+          52,
+          55,
+          60,
+          64
+        ],
+        "expected": [
+          "5:3",
+          "4:2",
+          "3:0",
+          "2:1",
+          "1:0"
+        ],
+        "positions": [
+          "5:4",
+          "4:2",
+          "3:0",
+          "2:1",
+          "1:0"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 4,
+          "miss": 1,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 67,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-Em.f32",
+        "target": [
+          40,
+          47,
+          52,
+          55,
+          59,
+          64
+        ],
+        "pitches": [
+          52,
+          55,
+          47,
+          40,
+          64,
+          59
+        ],
+        "expected": [
+          "6:0",
+          "5:2",
+          "4:2",
+          "3:0",
+          "2:0",
+          "1:0"
+        ],
+        "positions": [
+          "4:2",
+          "3:0",
+          "5:2",
+          "6:0",
+          "1:0",
+          "2:0"
+        ],
+        "pitch": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 71,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-G.f32",
+        "target": [
+          43,
+          47,
+          50,
+          55,
+          59,
+          67
+        ],
+        "pitches": [
+          50,
+          59,
+          43,
+          47,
+          67
+        ],
+        "expected": [
+          "6:3",
+          "5:2",
+          "4:0",
+          "3:0",
+          "2:0",
+          "1:3"
+        ],
+        "positions": [
+          "4:0",
+          "2:0",
+          "6:3",
+          "5:2",
+          "1:3"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 64,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-barre.f32",
+        "target": [
+          41,
+          48,
+          53,
+          57,
+          60,
+          65
+        ],
+        "pitches": [
+          60,
+          57,
+          48,
+          41,
+          65
+        ],
+        "expected": [
+          "6:1",
+          "5:3",
+          "4:3",
+          "3:2",
+          "2:1",
+          "1:1"
+        ],
+        "positions": [
+          "2:1",
+          "3:2",
+          "5:3",
+          "6:1",
+          "1:1"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 63,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Neck-12-Am9.f32",
+        "target": [
+          45,
+          55,
+          60,
+          64,
+          71
+        ],
+        "pitches": [
+          45,
+          55,
+          60,
+          71,
+          64
+        ],
+        "expected": [
+          "6:5",
+          "4:5",
+          "3:5",
+          "2:5",
+          "1:7"
+        ],
+        "positions": [
+          "5:0",
+          "4:5",
+          "3:5",
+          "1:7",
+          "2:5"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 4,
+          "miss": 1,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 59,
+        "switches": 2,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-fifth.f32",
+        "target": [
+          48,
+          55
+        ],
+        "pitches": [
+          48,
+          55
+        ],
+        "expected": [
+          "5:3",
+          "4:5"
+        ],
+        "positions": [
+          "5:3",
+          "3:0"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 34,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-octave.f32",
+        "target": [
+          45,
+          57
+        ],
+        "pitches": [
+          45
+        ],
+        "expected": [
+          "6:5",
+          "4:7"
+        ],
+        "positions": [
+          "5:0"
+        ],
+        "pitch": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 19,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-unison.f32",
+        "target": [
+          64,
+          64
+        ],
+        "pitches": [
+          64
+        ],
+        "expected": [
+          "2:5",
+          "1:0"
+        ],
+        "positions": [
+          "1:0"
+        ],
+        "pitch": {
+          "hits": 1,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 19,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-semitone.f32",
+        "target": [
+          60,
+          59
+        ],
+        "pitches": [
+          59,
+          60
+        ],
+        "expected": [
+          "3:5",
+          "2:0"
+        ],
+        "positions": [
+          "3:4",
+          "2:1"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 31,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-third.f32",
+        "target": [
+          55,
+          59
+        ],
+        "pitches": [
+          55,
+          59
+        ],
+        "expected": [
+          "4:5",
+          "3:4"
+        ],
+        "positions": [
+          "3:0",
+          "2:0"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 32,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-power.f32",
+        "target": [
+          40,
+          47,
+          52
+        ],
+        "pitches": [
+          52,
+          47,
+          40,
+          68
+        ],
+        "expected": [
+          "6:0",
+          "5:2",
+          "4:2"
+        ],
+        "positions": [
+          "4:2",
+          "5:2",
+          "6:0",
+          "1:4"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 1,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 57,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-triad.f32",
+        "target": [
+          60,
+          64,
+          67
+        ],
+        "pitches": [
+          60,
+          64,
+          67
+        ],
+        "expected": [
+          "3:5",
+          "2:5",
+          "1:3"
+        ],
+        "positions": [
+          "3:5",
+          "2:5",
+          "1:3"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 47,
+        "switches": 1,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-D.f32",
+        "target": [
+          50,
+          57,
+          62,
+          66
+        ],
+        "pitches": [
+          62,
+          57,
+          66,
+          50
+        ],
+        "expected": [
+          "4:0",
+          "3:2",
+          "2:3",
+          "1:2"
+        ],
+        "positions": [
+          "2:3",
+          "3:2",
+          "1:2",
+          "4:0"
+        ],
+        "pitch": {
+          "hits": 4,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 4,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 60,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-A.f32",
+        "target": [
+          45,
+          52,
+          57,
+          61,
+          64
+        ],
+        "pitches": [
+          57,
+          52,
+          61,
+          45,
+          64
+        ],
+        "expected": [
+          "5:0",
+          "4:2",
+          "3:2",
+          "2:2",
+          "1:0"
+        ],
+        "positions": [
+          "3:2",
+          "4:2",
+          "2:2",
+          "5:0",
+          "1:0"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 65,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-C.f32",
+        "target": [
+          48,
+          52,
+          55,
+          60,
+          64
+        ],
+        "pitches": [
+          48,
+          52,
+          55,
+          60,
+          64
+        ],
+        "expected": [
+          "5:3",
+          "4:2",
+          "3:0",
+          "2:1",
+          "1:0"
+        ],
+        "positions": [
+          "5:3",
+          "4:2",
+          "3:0",
+          "2:1",
+          "1:0"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 72,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-Em.f32",
+        "target": [
+          40,
+          47,
+          52,
+          55,
+          59,
+          64
+        ],
+        "pitches": [
+          52,
+          47,
+          55,
+          64,
+          59
+        ],
+        "expected": [
+          "6:0",
+          "5:2",
+          "4:2",
+          "3:0",
+          "2:0",
+          "1:0"
+        ],
+        "positions": [
+          "4:2",
+          "5:2",
+          "3:0",
+          "1:0",
+          "2:0"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 70,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-G.f32",
+        "target": [
+          43,
+          47,
+          50,
+          55,
+          59,
+          67
+        ],
+        "pitches": [
+          55,
+          47,
+          50,
+          43,
+          59,
+          67
+        ],
+        "expected": [
+          "6:3",
+          "5:2",
+          "4:0",
+          "3:0",
+          "2:0",
+          "1:3"
+        ],
+        "positions": [
+          "3:0",
+          "5:2",
+          "4:0",
+          "6:3",
+          "2:0",
+          "1:3"
+        ],
+        "pitch": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 82,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-barre.f32",
+        "target": [
+          41,
+          48,
+          53,
+          57,
+          60,
+          65
+        ],
+        "pitches": [
+          53,
+          48,
+          57,
+          41,
+          65
+        ],
+        "expected": [
+          "6:1",
+          "5:3",
+          "4:3",
+          "3:2",
+          "2:1",
+          "1:1"
+        ],
+        "positions": [
+          "4:3",
+          "5:3",
+          "3:2",
+          "6:1",
+          "1:1"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 70,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-0-Am9.f32",
+        "target": [
+          45,
+          55,
+          60,
+          64,
+          71
+        ],
+        "pitches": [
+          55,
+          45,
+          60,
+          71,
+          64
+        ],
+        "expected": [
+          "6:5",
+          "4:5",
+          "3:5",
+          "2:5",
+          "1:7"
+        ],
+        "positions": [
+          "4:5",
+          "5:0",
+          "3:5",
+          "1:7",
+          "2:5"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 4,
+          "miss": 1,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 74,
+        "switches": 2,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-fifth.f32",
+        "target": [
+          48,
+          55
+        ],
+        "pitches": [
+          48,
+          55
+        ],
+        "expected": [
+          "5:3",
+          "4:5"
+        ],
+        "positions": [
+          "5:3",
+          "3:0"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 31,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-octave.f32",
+        "target": [
+          45,
+          57
+        ],
+        "pitches": [
+          45
+        ],
+        "expected": [
+          "6:5",
+          "4:7"
+        ],
+        "positions": [
+          "5:0"
+        ],
+        "pitch": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 19,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-unison.f32",
+        "target": [
+          64,
+          64
+        ],
+        "pitches": [
+          64
+        ],
+        "expected": [
+          "2:5",
+          "1:0"
+        ],
+        "positions": [
+          "1:0"
+        ],
+        "pitch": {
+          "hits": 1,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 1,
+          "miss": 1,
+          "extra": 0,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 19,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-semitone.f32",
+        "target": [
+          60,
+          59
+        ],
+        "pitches": [
+          59,
+          60
+        ],
+        "expected": [
+          "3:5",
+          "2:0"
+        ],
+        "positions": [
+          "3:4",
+          "2:1"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 31,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-third.f32",
+        "target": [
+          55,
+          59
+        ],
+        "pitches": [
+          59,
+          55
+        ],
+        "expected": [
+          "4:5",
+          "3:4"
+        ],
+        "positions": [
+          "2:0",
+          "3:0"
+        ],
+        "pitch": {
+          "hits": 2,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 32,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-power.f32",
+        "target": [
+          40,
+          47,
+          52
+        ],
+        "pitches": [
+          52,
+          47,
+          40,
+          68
+        ],
+        "expected": [
+          "6:0",
+          "5:2",
+          "4:2"
+        ],
+        "positions": [
+          "4:2",
+          "5:2",
+          "6:0",
+          "1:4"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 1,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 59,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-triad.f32",
+        "target": [
+          60,
+          64,
+          67
+        ],
+        "pitches": [
+          60,
+          64,
+          67
+        ],
+        "expected": [
+          "3:5",
+          "2:5",
+          "1:3"
+        ],
+        "positions": [
+          "3:5",
+          "2:5",
+          "1:3"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 45,
+        "switches": 1,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-D.f32",
+        "target": [
+          50,
+          57,
+          62,
+          66
+        ],
+        "pitches": [
+          62,
+          57,
+          66,
+          50
+        ],
+        "expected": [
+          "4:0",
+          "3:2",
+          "2:3",
+          "1:2"
+        ],
+        "positions": [
+          "2:3",
+          "3:2",
+          "1:2",
+          "4:0"
+        ],
+        "pitch": {
+          "hits": 4,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 4,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 58,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-A.f32",
+        "target": [
+          45,
+          52,
+          57,
+          61,
+          64
+        ],
+        "pitches": [
+          57,
+          52,
+          61,
+          45,
+          64
+        ],
+        "expected": [
+          "5:0",
+          "4:2",
+          "3:2",
+          "2:2",
+          "1:0"
+        ],
+        "positions": [
+          "3:2",
+          "4:2",
+          "2:2",
+          "5:0",
+          "1:0"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 65,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-C.f32",
+        "target": [
+          48,
+          52,
+          55,
+          60,
+          64
+        ],
+        "pitches": [
+          60,
+          52,
+          55,
+          48,
+          64
+        ],
+        "expected": [
+          "5:3",
+          "4:2",
+          "3:0",
+          "2:1",
+          "1:0"
+        ],
+        "positions": [
+          "2:1",
+          "4:2",
+          "3:0",
+          "5:3",
+          "1:0"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 66,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-Em.f32",
+        "target": [
+          40,
+          47,
+          52,
+          55,
+          59,
+          64
+        ],
+        "pitches": [
+          52,
+          47,
+          55,
+          64,
+          59,
+          40
+        ],
+        "expected": [
+          "6:0",
+          "5:2",
+          "4:2",
+          "3:0",
+          "2:0",
+          "1:0"
+        ],
+        "positions": [
+          "4:2",
+          "5:2",
+          "3:0",
+          "1:0",
+          "2:0",
+          "6:0"
+        ],
+        "pitch": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 76,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-G.f32",
+        "target": [
+          43,
+          47,
+          50,
+          55,
+          59,
+          67
+        ],
+        "pitches": [
+          59,
+          50,
+          47,
+          43
+        ],
+        "expected": [
+          "6:3",
+          "5:2",
+          "4:0",
+          "3:0",
+          "2:0",
+          "1:3"
+        ],
+        "positions": [
+          "2:0",
+          "4:0",
+          "5:2",
+          "6:3"
+        ],
+        "pitch": {
+          "hits": 4,
+          "miss": 2,
+          "extra": 0,
+          "exact": 0
+        },
+        "physical": {
+          "hits": 4,
+          "miss": 2,
+          "extra": 0,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 61,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-barre.f32",
+        "target": [
+          41,
+          48,
+          53,
+          57,
+          60,
+          65
+        ],
+        "pitches": [
+          65,
+          48,
+          57,
+          41,
+          60,
+          53
+        ],
+        "expected": [
+          "6:1",
+          "5:3",
+          "4:3",
+          "3:2",
+          "2:1",
+          "1:1"
+        ],
+        "positions": [
+          "1:1",
+          "5:3",
+          "3:2",
+          "6:0",
+          "2:1",
+          "4:3"
+        ],
+        "pitch": {
+          "hits": 6,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 5,
+          "miss": 1,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 66,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/Bridge-12-Am9.f32",
+        "target": [
+          45,
+          55,
+          60,
+          64,
+          71
+        ],
+        "pitches": [
+          64,
+          55,
+          45,
+          60,
+          71
+        ],
+        "expected": [
+          "6:5",
+          "4:5",
+          "3:5",
+          "2:5",
+          "1:7"
+        ],
+        "positions": [
+          "2:5",
+          "4:5",
+          "5:0",
+          "3:5",
+          "1:7"
+        ],
+        "pitch": {
+          "hits": 5,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 4,
+          "miss": 1,
+          "extra": 1,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 62,
+        "switches": 1,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      }
+    ]
+  },
+  {
+    "group": "triads",
+    "count": 69,
+    "pitch": {
+      "hits": 207,
+      "miss": 0,
+      "extra": 0,
+      "exact": 69
+    },
+    "physical": {
+      "hits": 200,
+      "miss": 7,
+      "extra": 7,
+      "exact": 66
+    },
+    "unplaced": 0,
+    "heldPairs": 8237,
+    "switches": 70,
+    "switchesAfter100ms": 33,
+    "clipsWithSwitches": 30,
+    "collisionFrames": 0,
+    "notesAfter500msSilence": 0,
+    "rows": [
+      {
+        "path": "notes/P1-0.f32",
+        "target": [
+          58,
+          62,
+          65
+        ],
+        "pitches": [
+          65,
+          62,
+          58
+        ],
+        "expected": [
+          "3:3",
+          "2:3",
+          "1:1"
+        ],
+        "positions": [
+          "1:1",
+          "2:3",
+          "3:3"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 109,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-1.f32",
+        "target": [
+          59,
+          63,
+          66
+        ],
+        "pitches": [
+          66,
+          63,
+          59
+        ],
+        "expected": [
+          "3:4",
+          "2:4",
+          "1:2"
+        ],
+        "positions": [
+          "1:2",
+          "2:4",
+          "3:4"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 105,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-3.f32",
+        "target": [
+          61,
+          65,
+          68
+        ],
+        "pitches": [
+          61,
+          65,
+          68
+        ],
+        "expected": [
+          "3:6",
+          "2:6",
+          "1:4"
+        ],
+        "positions": [
+          "3:6",
+          "2:6",
+          "1:4"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 104,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-4.f32",
+        "target": [
+          62,
+          66,
+          69
+        ],
+        "pitches": [
+          69,
+          66,
+          62
+        ],
+        "expected": [
+          "3:7",
+          "2:7",
+          "1:5"
+        ],
+        "positions": [
+          "1:5",
+          "2:7",
+          "3:7"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 116,
+        "switches": 3,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-5.f32",
+        "target": [
+          63,
+          67,
+          70
+        ],
+        "pitches": [
+          63,
+          67,
+          70
+        ],
+        "expected": [
+          "3:8",
+          "2:8",
+          "1:6"
+        ],
+        "positions": [
+          "3:8",
+          "2:8",
+          "1:6"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 107,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-6.f32",
+        "target": [
+          64,
+          68,
+          71
+        ],
+        "pitches": [
+          71,
+          68,
+          64
+        ],
+        "expected": [
+          "3:9",
+          "2:9",
+          "1:7"
+        ],
+        "positions": [
+          "1:7",
+          "2:9",
+          "3:9"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 116,
+        "switches": 3,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-7.f32",
+        "target": [
+          65,
+          69,
+          72
+        ],
+        "pitches": [
+          65,
+          69,
+          72
+        ],
+        "expected": [
+          "3:10",
+          "2:10",
+          "1:8"
+        ],
+        "positions": [
+          "3:10",
+          "2:10",
+          "1:8"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 94,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-8.f32",
+        "target": [
+          66,
+          70,
+          73
+        ],
+        "pitches": [
+          73,
+          70,
+          66
+        ],
+        "expected": [
+          "3:11",
+          "2:11",
+          "1:9"
+        ],
+        "positions": [
+          "1:9",
+          "2:11",
+          "3:11"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 127,
+        "switches": 3,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-9.f32",
+        "target": [
+          67,
+          71,
+          74
+        ],
+        "pitches": [
+          67,
+          71,
+          74
+        ],
+        "expected": [
+          "3:12",
+          "2:12",
+          "1:10"
+        ],
+        "positions": [
+          "3:12",
+          "2:12",
+          "1:10"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 113,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-10.f32",
+        "target": [
+          68,
+          72,
+          75
+        ],
+        "pitches": [
+          75,
+          68,
+          72
+        ],
+        "expected": [
+          "3:13",
+          "2:13",
+          "1:11"
+        ],
+        "positions": [
+          "1:11",
+          "3:13",
+          "2:13"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 126,
+        "switches": 3,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-11.f32",
+        "target": [
+          69,
+          73,
+          76
+        ],
+        "pitches": [
+          69,
+          76,
+          73
+        ],
+        "expected": [
+          "3:14",
+          "2:14",
+          "1:12"
+        ],
+        "positions": [
+          "3:14",
+          "1:12",
+          "2:14"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 122,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-13.f32",
+        "target": [
+          56,
+          61,
+          65
+        ],
+        "pitches": [
+          61,
+          65,
+          56
+        ],
+        "expected": [
+          "3:1",
+          "2:2",
+          "1:1"
+        ],
+        "positions": [
+          "2:2",
+          "1:1",
+          "3:1"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 93,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-15.f32",
+        "target": [
+          58,
+          63,
+          67
+        ],
+        "pitches": [
+          63,
+          67,
+          58
+        ],
+        "expected": [
+          "3:3",
+          "2:4",
+          "1:3"
+        ],
+        "positions": [
+          "2:4",
+          "1:3",
+          "3:3"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 102,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-17.f32",
+        "target": [
+          60,
+          65,
+          69
+        ],
+        "pitches": [
+          65,
+          69,
+          60
+        ],
+        "expected": [
+          "3:5",
+          "2:6",
+          "1:5"
+        ],
+        "positions": [
+          "2:6",
+          "1:5",
+          "3:5"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 118,
+        "switches": 3,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-18.f32",
+        "target": [
+          61,
+          66,
+          70
+        ],
+        "pitches": [
+          66,
+          61,
+          70
+        ],
+        "expected": [
+          "3:6",
+          "2:7",
+          "1:6"
+        ],
+        "positions": [
+          "2:7",
+          "3:6",
+          "1:6"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 91,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-19.f32",
+        "target": [
+          62,
+          67,
+          71
+        ],
+        "pitches": [
+          71,
+          67,
+          62
+        ],
+        "expected": [
+          "3:7",
+          "2:8",
+          "1:7"
+        ],
+        "positions": [
+          "1:7",
+          "2:8",
+          "3:7"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 116,
+        "switches": 3,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-21.f32",
+        "target": [
+          64,
+          69,
+          73
+        ],
+        "pitches": [
+          73,
+          69,
+          64
+        ],
+        "expected": [
+          "3:9",
+          "2:10",
+          "1:9"
+        ],
+        "positions": [
+          "1:9",
+          "2:10",
+          "3:9"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 128,
+        "switches": 3,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-22.f32",
+        "target": [
+          65,
+          70,
+          74
+        ],
+        "pitches": [
+          70,
+          65,
+          74
+        ],
+        "expected": [
+          "3:10",
+          "2:11",
+          "1:10"
+        ],
+        "positions": [
+          "2:11",
+          "3:10",
+          "1:10"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 113,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-23.f32",
+        "target": [
+          66,
+          71,
+          75
+        ],
+        "pitches": [
+          71,
+          66,
+          75
+        ],
+        "expected": [
+          "3:11",
+          "2:12",
+          "1:11"
+        ],
+        "positions": [
+          "2:12",
+          "3:11",
+          "1:11"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 106,
+        "switches": 3,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-24.f32",
+        "target": [
+          67,
+          72,
+          76
+        ],
+        "pitches": [
+          72,
+          67,
+          76
+        ],
+        "expected": [
+          "3:12",
+          "2:13",
+          "1:12"
+        ],
+        "positions": [
+          "2:13",
+          "3:12",
+          "1:12"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 105,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-26.f32",
+        "target": [
+          57,
+          60,
+          65
+        ],
+        "pitches": [
+          60,
+          65,
+          57
+        ],
+        "expected": [
+          "3:2",
+          "2:1",
+          "1:1"
+        ],
+        "positions": [
+          "2:1",
+          "1:1",
+          "3:2"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 113,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-28.f32",
+        "target": [
+          59,
+          62,
+          67
+        ],
+        "pitches": [
+          67,
+          62,
+          59
+        ],
+        "expected": [
+          "3:4",
+          "2:3",
+          "1:3"
+        ],
+        "positions": [
+          "1:3",
+          "2:3",
+          "3:4"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 91,
+        "switches": 1,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-30.f32",
+        "target": [
+          61,
+          64,
+          69
+        ],
+        "pitches": [
+          64,
+          69,
+          61
+        ],
+        "expected": [
+          "3:6",
+          "2:5",
+          "1:5"
+        ],
+        "positions": [
+          "2:5",
+          "1:5",
+          "3:6"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 103,
+        "switches": 2,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-31.f32",
+        "target": [
+          62,
+          65,
+          70
+        ],
+        "pitches": [
+          65,
+          62,
+          70
+        ],
+        "expected": [
+          "3:7",
+          "2:6",
+          "1:6"
+        ],
+        "positions": [
+          "2:6",
+          "3:7",
+          "1:6"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 90,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-32.f32",
+        "target": [
+          63,
+          66,
+          71
+        ],
+        "pitches": [
+          66,
+          71,
+          63
+        ],
+        "expected": [
+          "3:8",
+          "2:7",
+          "1:7"
+        ],
+        "positions": [
+          "2:7",
+          "1:7",
+          "3:8"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 117,
+        "switches": 2,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-33.f32",
+        "target": [
+          64,
+          67,
+          72
+        ],
+        "pitches": [
+          67,
+          72,
+          64
+        ],
+        "expected": [
+          "3:9",
+          "2:8",
+          "1:8"
+        ],
+        "positions": [
+          "2:8",
+          "1:8",
+          "3:9"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 98,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-34.f32",
+        "target": [
+          65,
+          68,
+          73
+        ],
+        "pitches": [
+          73,
+          68,
+          65
+        ],
+        "expected": [
+          "3:10",
+          "2:9",
+          "1:9"
+        ],
+        "positions": [
+          "1:9",
+          "2:9",
+          "3:10"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 106,
+        "switches": 3,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-35.f32",
+        "target": [
+          66,
+          69,
+          74
+        ],
+        "pitches": [
+          69,
+          66,
+          74
+        ],
+        "expected": [
+          "3:11",
+          "2:10",
+          "1:10"
+        ],
+        "positions": [
+          "2:10",
+          "3:11",
+          "1:10"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 103,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-36.f32",
+        "target": [
+          67,
+          70,
+          75
+        ],
+        "pitches": [
+          70,
+          67,
+          75
+        ],
+        "expected": [
+          "3:12",
+          "2:11",
+          "1:11"
+        ],
+        "positions": [
+          "2:11",
+          "3:12",
+          "1:11"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 122,
+        "switches": 2,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P1-37.f32",
+        "target": [
+          68,
+          71,
+          76
+        ],
+        "pitches": [
+          71,
+          68,
+          76
+        ],
+        "expected": [
+          "3:13",
+          "2:12",
+          "1:12"
+        ],
+        "positions": [
+          "2:12",
+          "3:13",
+          "1:12"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 95,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-0.f32",
+        "target": [
+          58,
+          62,
+          65
+        ],
+        "pitches": [
+          62,
+          58,
+          65
+        ],
+        "expected": [
+          "3:3",
+          "2:3",
+          "1:1"
+        ],
+        "positions": [
+          "2:3",
+          "3:3",
+          "1:1"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 108,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-1.f32",
+        "target": [
+          59,
+          63,
+          66
+        ],
+        "pitches": [
+          59,
+          63,
+          66
+        ],
+        "expected": [
+          "3:4",
+          "2:4",
+          "1:2"
+        ],
+        "positions": [
+          "3:4",
+          "2:4",
+          "1:2"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 128,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-2.f32",
+        "target": [
+          60,
+          64,
+          67
+        ],
+        "pitches": [
+          60,
+          64,
+          67
+        ],
+        "expected": [
+          "3:5",
+          "2:5",
+          "1:3"
+        ],
+        "positions": [
+          "3:5",
+          "1:0",
+          "2:8"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 1,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 131,
+        "switches": 1,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-3.f32",
+        "target": [
+          61,
+          65,
+          68
+        ],
+        "pitches": [
+          61,
+          65,
+          68
+        ],
+        "expected": [
+          "3:6",
+          "2:6",
+          "1:4"
+        ],
+        "positions": [
+          "3:6",
+          "2:6",
+          "1:4"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 135,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-4.f32",
+        "target": [
+          62,
+          66,
+          69
+        ],
+        "pitches": [
+          62,
+          66,
+          69
+        ],
+        "expected": [
+          "3:7",
+          "2:7",
+          "1:5"
+        ],
+        "positions": [
+          "3:7",
+          "2:7",
+          "1:5"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 130,
+        "switches": 2,
+        "switchesAfter100ms": 2,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-5.f32",
+        "target": [
+          63,
+          67,
+          70
+        ],
+        "pitches": [
+          63,
+          67,
+          70
+        ],
+        "expected": [
+          "3:8",
+          "2:8",
+          "1:6"
+        ],
+        "positions": [
+          "3:8",
+          "2:8",
+          "1:6"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 128,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-6.f32",
+        "target": [
+          64,
+          68,
+          71
+        ],
+        "pitches": [
+          64,
+          68,
+          71
+        ],
+        "expected": [
+          "3:9",
+          "2:9",
+          "1:7"
+        ],
+        "positions": [
+          "3:9",
+          "2:9",
+          "1:7"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 130,
+        "switches": 2,
+        "switchesAfter100ms": 2,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-7.f32",
+        "target": [
+          65,
+          69,
+          72
+        ],
+        "pitches": [
+          65,
+          72,
+          69
+        ],
+        "expected": [
+          "3:10",
+          "2:10",
+          "1:8"
+        ],
+        "positions": [
+          "3:10",
+          "1:8",
+          "2:10"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 138,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-8.f32",
+        "target": [
+          66,
+          70,
+          73
+        ],
+        "pitches": [
+          66,
+          70,
+          73
+        ],
+        "expected": [
+          "3:11",
+          "2:11",
+          "1:9"
+        ],
+        "positions": [
+          "3:11",
+          "2:11",
+          "1:9"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 129,
+        "switches": 2,
+        "switchesAfter100ms": 2,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-9.f32",
+        "target": [
+          67,
+          71,
+          74
+        ],
+        "pitches": [
+          67,
+          74,
+          71
+        ],
+        "expected": [
+          "3:12",
+          "2:12",
+          "1:10"
+        ],
+        "positions": [
+          "3:12",
+          "1:10",
+          "2:12"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 138,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-10.f32",
+        "target": [
+          68,
+          72,
+          75
+        ],
+        "pitches": [
+          72,
+          75,
+          68
+        ],
+        "expected": [
+          "3:13",
+          "2:13",
+          "1:11"
+        ],
+        "positions": [
+          "2:13",
+          "1:11",
+          "3:13"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 85,
+        "switches": 2,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-11.f32",
+        "target": [
+          69,
+          73,
+          76
+        ],
+        "pitches": [
+          73,
+          69,
+          76
+        ],
+        "expected": [
+          "3:14",
+          "2:14",
+          "1:12"
+        ],
+        "positions": [
+          "2:14",
+          "3:14",
+          "1:12"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 138,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-12.f32",
+        "target": [
+          70,
+          74,
+          77
+        ],
+        "pitches": [
+          74,
+          70,
+          77
+        ],
+        "expected": [
+          "3:15",
+          "2:15",
+          "1:13"
+        ],
+        "positions": [
+          "2:15",
+          "3:15",
+          "1:13"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 114,
+        "switches": 3,
+        "switchesAfter100ms": 2,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-13.f32",
+        "target": [
+          57,
+          60,
+          65
+        ],
+        "pitches": [
+          60,
+          57,
+          65
+        ],
+        "expected": [
+          "3:2",
+          "2:1",
+          "1:1"
+        ],
+        "positions": [
+          "2:1",
+          "3:2",
+          "1:1"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 126,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-14.f32",
+        "target": [
+          58,
+          61,
+          66
+        ],
+        "pitches": [
+          58,
+          61,
+          66
+        ],
+        "expected": [
+          "3:3",
+          "2:2",
+          "1:2"
+        ],
+        "positions": [
+          "3:3",
+          "2:2",
+          "1:2"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 138,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-15.f32",
+        "target": [
+          59,
+          62,
+          67
+        ],
+        "pitches": [
+          62,
+          59,
+          67
+        ],
+        "expected": [
+          "3:4",
+          "2:3",
+          "1:3"
+        ],
+        "positions": [
+          "2:3",
+          "3:4",
+          "1:3"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 120,
+        "switches": 1,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-16.f32",
+        "target": [
+          60,
+          63,
+          68
+        ],
+        "pitches": [
+          60,
+          63,
+          68
+        ],
+        "expected": [
+          "3:5",
+          "2:4",
+          "1:4"
+        ],
+        "positions": [
+          "3:5",
+          "2:4",
+          "1:4"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 134,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-17.f32",
+        "target": [
+          61,
+          64,
+          69
+        ],
+        "pitches": [
+          64,
+          61,
+          69
+        ],
+        "expected": [
+          "3:6",
+          "2:5",
+          "1:5"
+        ],
+        "positions": [
+          "1:0",
+          "3:6",
+          "2:10"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 1,
+          "miss": 2,
+          "extra": 2,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 124,
+        "switches": 2,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-18.f32",
+        "target": [
+          62,
+          65,
+          70
+        ],
+        "pitches": [
+          62,
+          65,
+          70
+        ],
+        "expected": [
+          "3:7",
+          "2:6",
+          "1:6"
+        ],
+        "positions": [
+          "3:7",
+          "2:6",
+          "1:6"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 138,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-19.f32",
+        "target": [
+          63,
+          66,
+          71
+        ],
+        "pitches": [
+          63,
+          66,
+          71
+        ],
+        "expected": [
+          "3:8",
+          "2:7",
+          "1:7"
+        ],
+        "positions": [
+          "3:8",
+          "2:7",
+          "1:7"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 126,
+        "switches": 2,
+        "switchesAfter100ms": 2,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-20.f32",
+        "target": [
+          64,
+          67,
+          72
+        ],
+        "pitches": [
+          64,
+          72,
+          67
+        ],
+        "expected": [
+          "3:9",
+          "2:8",
+          "1:8"
+        ],
+        "positions": [
+          "3:9",
+          "1:8",
+          "2:8"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 129,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-21.f32",
+        "target": [
+          65,
+          68,
+          73
+        ],
+        "pitches": [
+          65,
+          68,
+          73
+        ],
+        "expected": [
+          "3:10",
+          "2:9",
+          "1:9"
+        ],
+        "positions": [
+          "3:10",
+          "2:9",
+          "1:9"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 116,
+        "switches": 3,
+        "switchesAfter100ms": 2,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-22.f32",
+        "target": [
+          66,
+          69,
+          74
+        ],
+        "pitches": [
+          66,
+          74,
+          69
+        ],
+        "expected": [
+          "3:11",
+          "2:10",
+          "1:10"
+        ],
+        "positions": [
+          "3:11",
+          "1:10",
+          "2:10"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 138,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-23.f32",
+        "target": [
+          67,
+          70,
+          75
+        ],
+        "pitches": [
+          70,
+          67,
+          75
+        ],
+        "expected": [
+          "3:12",
+          "2:11",
+          "1:11"
+        ],
+        "positions": [
+          "2:11",
+          "3:12",
+          "1:11"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 118,
+        "switches": 3,
+        "switchesAfter100ms": 2,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-24.f32",
+        "target": [
+          68,
+          71,
+          76
+        ],
+        "pitches": [
+          71,
+          76,
+          68
+        ],
+        "expected": [
+          "3:13",
+          "2:12",
+          "1:12"
+        ],
+        "positions": [
+          "2:12",
+          "1:12",
+          "3:13"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 135,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-25.f32",
+        "target": [
+          69,
+          72,
+          77
+        ],
+        "pitches": [
+          72,
+          77,
+          69
+        ],
+        "expected": [
+          "3:14",
+          "2:13",
+          "1:13"
+        ],
+        "positions": [
+          "2:13",
+          "1:13",
+          "3:14"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 131,
+        "switches": 2,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-26.f32",
+        "target": [
+          56,
+          61,
+          65
+        ],
+        "pitches": [
+          61,
+          56,
+          65
+        ],
+        "expected": [
+          "3:1",
+          "2:2",
+          "1:1"
+        ],
+        "positions": [
+          "2:2",
+          "3:1",
+          "1:1"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 132,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-27.f32",
+        "target": [
+          57,
+          62,
+          66
+        ],
+        "pitches": [
+          62,
+          57,
+          66
+        ],
+        "expected": [
+          "3:2",
+          "2:3",
+          "1:2"
+        ],
+        "positions": [
+          "2:3",
+          "3:2",
+          "1:2"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 129,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-28.f32",
+        "target": [
+          58,
+          63,
+          67
+        ],
+        "pitches": [
+          58,
+          63,
+          67
+        ],
+        "expected": [
+          "3:3",
+          "2:4",
+          "1:3"
+        ],
+        "positions": [
+          "3:3",
+          "2:4",
+          "1:3"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 128,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-29.f32",
+        "target": [
+          59,
+          64,
+          68
+        ],
+        "pitches": [
+          59,
+          64,
+          68
+        ],
+        "expected": [
+          "3:4",
+          "2:5",
+          "1:4"
+        ],
+        "positions": [
+          "3:4",
+          "2:5",
+          "1:4"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 138,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-30.f32",
+        "target": [
+          60,
+          65,
+          69
+        ],
+        "pitches": [
+          60,
+          65,
+          69
+        ],
+        "expected": [
+          "3:5",
+          "2:6",
+          "1:5"
+        ],
+        "positions": [
+          "3:5",
+          "2:6",
+          "1:5"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 131,
+        "switches": 2,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-31.f32",
+        "target": [
+          61,
+          66,
+          70
+        ],
+        "pitches": [
+          61,
+          66,
+          70
+        ],
+        "expected": [
+          "3:6",
+          "2:7",
+          "1:6"
+        ],
+        "positions": [
+          "3:6",
+          "2:7",
+          "1:6"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 133,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-32.f32",
+        "target": [
+          62,
+          67,
+          71
+        ],
+        "pitches": [
+          62,
+          67,
+          71
+        ],
+        "expected": [
+          "3:7",
+          "2:8",
+          "1:7"
+        ],
+        "positions": [
+          "3:7",
+          "2:8",
+          "1:7"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 129,
+        "switches": 2,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-33.f32",
+        "target": [
+          63,
+          68,
+          72
+        ],
+        "pitches": [
+          63,
+          68,
+          72
+        ],
+        "expected": [
+          "3:8",
+          "2:9",
+          "1:8"
+        ],
+        "positions": [
+          "3:8",
+          "2:9",
+          "1:8"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 132,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-34.f32",
+        "target": [
+          64,
+          69,
+          73
+        ],
+        "pitches": [
+          64,
+          69,
+          73
+        ],
+        "expected": [
+          "3:9",
+          "2:10",
+          "1:9"
+        ],
+        "positions": [
+          "1:0",
+          "3:14",
+          "2:14"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 0,
+          "miss": 3,
+          "extra": 3,
+          "exact": 0
+        },
+        "unplaced": 0,
+        "heldPairs": 127,
+        "switches": 1,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-35.f32",
+        "target": [
+          65,
+          70,
+          74
+        ],
+        "pitches": [
+          65,
+          70,
+          74
+        ],
+        "expected": [
+          "3:10",
+          "2:11",
+          "1:10"
+        ],
+        "positions": [
+          "3:10",
+          "2:11",
+          "1:10"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 130,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-36.f32",
+        "target": [
+          66,
+          71,
+          75
+        ],
+        "pitches": [
+          66,
+          75,
+          71
+        ],
+        "expected": [
+          "3:11",
+          "2:12",
+          "1:11"
+        ],
+        "positions": [
+          "3:11",
+          "1:11",
+          "2:12"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 119,
+        "switches": 3,
+        "switchesAfter100ms": 1,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-37.f32",
+        "target": [
+          67,
+          72,
+          76
+        ],
+        "pitches": [
+          72,
+          67,
+          76
+        ],
+        "expected": [
+          "3:12",
+          "2:13",
+          "1:12"
+        ],
+        "positions": [
+          "2:13",
+          "3:12",
+          "1:12"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 130,
+        "switches": 0,
+        "switchesAfter100ms": 0,
+        "collisions": 0,
+        "stuck": 0
+      },
+      {
+        "path": "notes/P2-38.f32",
+        "target": [
+          68,
+          73,
+          77
+        ],
+        "pitches": [
+          73,
+          68,
+          77
+        ],
+        "expected": [
+          "3:13",
+          "2:14",
+          "1:13"
+        ],
+        "positions": [
+          "2:14",
+          "3:13",
+          "1:13"
+        ],
+        "pitch": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "physical": {
+          "hits": 3,
+          "miss": 0,
+          "extra": 0,
+          "exact": 1
+        },
+        "unplaced": 0,
+        "heldPairs": 125,
+        "switches": 3,
+        "switchesAfter100ms": 3,
+        "collisions": 0,
+        "stuck": 0
+      }
+    ]
+  }
+]

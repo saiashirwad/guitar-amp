@@ -12,6 +12,8 @@
 
 ## MIDI transcription
 
+[Dense chords and disappearing markers](dense-chords.md) covers the live voice verifier, 420 chord mixes, real performances, and checks for brief MIDI and fretboard errors in the all-fourths examples.
+
 [All fourths](fourths.md) covers the E A D G C F preset, tuner, two demos, repeatable attack and chord checks, and remaining octave errors.
 
 [MIDI-only release](midi-live.md) covers the active fretboard, tracking changes and annotated real performances. [Earlier fretboard study](live-frets.md) records the first calibration method and historical tab model. [Poly tracking](poly-recovery.md) explains the audible changes. The [TypeGPU comparison](typegpu.md) includes readback and a CPU baseline.
@@ -20,7 +22,9 @@
 
 ## Latest live tracking result
 
-The [97fb999 checkpoint](measurements/97fb999f2267-1797746174071.json) passed 86 tests. See [24 GuitarSet performances](midi-live.md#complete-performances), [isolated plucks](measurements/strings-97fb999.json) and [chord checks](measurements/live-chords-97fb999.json).
+The [dd2f769 checkpoint](measurements/dd2f769efcbd-1797756667700.json) passed 103 tests. Read the [release comparison](dense-chords.md#whole-performances).
+
+Earlier baseline at [97fb999](measurements/97fb999f2267-1797746174071.json) with 86 tests. See [24 GuitarSet performances](midi-live.md#complete-performances), [isolated plucks](measurements/strings-97fb999.json) and [chord checks](measurements/live-chords-97fb999.json).
 
 ## Decisions and evidence
 

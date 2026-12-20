@@ -1,0 +1,452 @@
+{
+  "rate": 48000,
+  "open": [
+    40,
+    45,
+    50,
+    55,
+    60,
+    65
+  ],
+  "mode": "bend",
+  "soloMs": 80,
+  "polyMs": 150,
+  "results": [
+    {
+      "pickup": "Neck",
+      "calibrated": false,
+      "isolated": {
+        "checks": 114,
+        "expected": 114,
+        "midi": {
+          "hits": 113,
+          "miss": 1,
+          "extra": 1,
+          "exact": 113
+        },
+        "positions": {
+          "hits": 38,
+          "miss": 76,
+          "extra": 76,
+          "exact": 38
+        },
+        "attacks": {
+          "hits": 113,
+          "miss": 1,
+          "extra": 1,
+          "exact": 113
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 0,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 113,
+          "p50": 16,
+          "p95": 21.3
+        },
+        "lastOffAfterMuteMs": {
+          "n": 114,
+          "p50": 7.3,
+          "p95": 7.3
+        }
+      },
+      "melody": {
+        "checks": 32,
+        "expected": 32,
+        "midi": {
+          "hits": 32,
+          "miss": 0,
+          "extra": 0,
+          "exact": 32
+        },
+        "positions": {
+          "hits": 10,
+          "miss": 22,
+          "extra": 22,
+          "exact": 10
+        },
+        "attacks": {
+          "hits": 32,
+          "miss": 0,
+          "extra": 0,
+          "exact": 32
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 0,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 32,
+          "p50": 21.3,
+          "p95": 32
+        },
+        "lastOffAfterMuteMs": {
+          "n": 2,
+          "p50": 10.7,
+          "p95": 10.7
+        }
+      },
+      "chords": {
+        "checks": 16,
+        "expected": 56,
+        "midi": {
+          "hits": 53,
+          "miss": 3,
+          "extra": 0,
+          "exact": 13
+        },
+        "positions": {
+          "hits": 53,
+          "miss": 3,
+          "extra": 0,
+          "exact": 13
+        },
+        "attacks": {
+          "hits": 55,
+          "miss": 1,
+          "extra": 2,
+          "exact": 14
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 1,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 55,
+          "p50": 64.7,
+          "p95": 138.7
+        },
+        "lastOffAfterMuteMs": {
+          "n": 16,
+          "p50": 12.7,
+          "p95": 12.7
+        }
+      }
+    },
+    {
+      "pickup": "Neck",
+      "calibrated": true,
+      "isolated": {
+        "checks": 114,
+        "expected": 114,
+        "midi": {
+          "hits": 113,
+          "miss": 1,
+          "extra": 1,
+          "exact": 113
+        },
+        "positions": {
+          "hits": 108,
+          "miss": 6,
+          "extra": 6,
+          "exact": 108
+        },
+        "attacks": {
+          "hits": 113,
+          "miss": 1,
+          "extra": 1,
+          "exact": 113
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 0,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 113,
+          "p50": 16,
+          "p95": 21.3
+        },
+        "lastOffAfterMuteMs": {
+          "n": 114,
+          "p50": 7.3,
+          "p95": 7.3
+        }
+      },
+      "melody": {
+        "checks": 32,
+        "expected": 32,
+        "midi": {
+          "hits": 32,
+          "miss": 0,
+          "extra": 0,
+          "exact": 32
+        },
+        "positions": {
+          "hits": 32,
+          "miss": 0,
+          "extra": 0,
+          "exact": 32
+        },
+        "attacks": {
+          "hits": 32,
+          "miss": 0,
+          "extra": 0,
+          "exact": 32
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 0,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 32,
+          "p50": 21.3,
+          "p95": 32
+        },
+        "lastOffAfterMuteMs": {
+          "n": 2,
+          "p50": 10.7,
+          "p95": 10.7
+        }
+      },
+      "chords": {
+        "checks": 16,
+        "expected": 56,
+        "midi": {
+          "hits": 53,
+          "miss": 3,
+          "extra": 0,
+          "exact": 13
+        },
+        "positions": {
+          "hits": 53,
+          "miss": 3,
+          "extra": 0,
+          "exact": 13
+        },
+        "attacks": {
+          "hits": 55,
+          "miss": 1,
+          "extra": 2,
+          "exact": 14
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 1,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 55,
+          "p50": 64.7,
+          "p95": 138.7
+        },
+        "lastOffAfterMuteMs": {
+          "n": 16,
+          "p50": 12.7,
+          "p95": 12.7
+        }
+      }
+    },
+    {
+      "pickup": "Bridge",
+      "calibrated": false,
+      "isolated": {
+        "checks": 114,
+        "expected": 114,
+        "midi": {
+          "hits": 114,
+          "miss": 0,
+          "extra": 0,
+          "exact": 114
+        },
+        "positions": {
+          "hits": 39,
+          "miss": 75,
+          "extra": 75,
+          "exact": 39
+        },
+        "attacks": {
+          "hits": 114,
+          "miss": 0,
+          "extra": 0,
+          "exact": 114
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 0,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 114,
+          "p50": 16,
+          "p95": 26.7
+        },
+        "lastOffAfterMuteMs": {
+          "n": 114,
+          "p50": 7.3,
+          "p95": 7.3
+        }
+      },
+      "melody": {
+        "checks": 32,
+        "expected": 32,
+        "midi": {
+          "hits": 32,
+          "miss": 0,
+          "extra": 0,
+          "exact": 32
+        },
+        "positions": {
+          "hits": 10,
+          "miss": 22,
+          "extra": 22,
+          "exact": 10
+        },
+        "attacks": {
+          "hits": 32,
+          "miss": 0,
+          "extra": 0,
+          "exact": 32
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 0,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 32,
+          "p50": 21.3,
+          "p95": 32
+        },
+        "lastOffAfterMuteMs": {
+          "n": 2,
+          "p50": 10.7,
+          "p95": 10.7
+        }
+      },
+      "chords": {
+        "checks": 16,
+        "expected": 56,
+        "midi": {
+          "hits": 55,
+          "miss": 1,
+          "extra": 0,
+          "exact": 15
+        },
+        "positions": {
+          "hits": 55,
+          "miss": 1,
+          "extra": 0,
+          "exact": 15
+        },
+        "attacks": {
+          "hits": 55,
+          "miss": 1,
+          "extra": 0,
+          "exact": 15
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 0,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 55,
+          "p50": 69.7,
+          "p95": 107.3
+        },
+        "lastOffAfterMuteMs": {
+          "n": 16,
+          "p50": 12.7,
+          "p95": 12.7
+        }
+      }
+    },
+    {
+      "pickup": "Bridge",
+      "calibrated": true,
+      "isolated": {
+        "checks": 114,
+        "expected": 114,
+        "midi": {
+          "hits": 114,
+          "miss": 0,
+          "extra": 0,
+          "exact": 114
+        },
+        "positions": {
+          "hits": 110,
+          "miss": 4,
+          "extra": 4,
+          "exact": 110
+        },
+        "attacks": {
+          "hits": 114,
+          "miss": 0,
+          "extra": 0,
+          "exact": 114
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 0,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 114,
+          "p50": 16,
+          "p95": 26.7
+        },
+        "lastOffAfterMuteMs": {
+          "n": 114,
+          "p50": 7.3,
+          "p95": 7.3
+        }
+      },
+      "melody": {
+        "checks": 32,
+        "expected": 32,
+        "midi": {
+          "hits": 32,
+          "miss": 0,
+          "extra": 0,
+          "exact": 32
+        },
+        "positions": {
+          "hits": 32,
+          "miss": 0,
+          "extra": 0,
+          "exact": 32
+        },
+        "attacks": {
+          "hits": 32,
+          "miss": 0,
+          "extra": 0,
+          "exact": 32
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 0,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 32,
+          "p50": 21.3,
+          "p95": 32
+        },
+        "lastOffAfterMuteMs": {
+          "n": 2,
+          "p50": 10.7,
+          "p95": 10.7
+        }
+      },
+      "chords": {
+        "checks": 16,
+        "expected": 56,
+        "midi": {
+          "hits": 55,
+          "miss": 1,
+          "extra": 0,
+          "exact": 15
+        },
+        "positions": {
+          "hits": 55,
+          "miss": 1,
+          "extra": 0,
+          "exact": 15
+        },
+        "attacks": {
+          "hits": 55,
+          "miss": 1,
+          "extra": 0,
+          "exact": 15
+        },
+        "leftOn": 0,
+        "attacksAfterMute": 0,
+        "unreleasedFrets": 0,
+        "firstOnMs": {
+          "n": 55,
+          "p50": 69.7,
+          "p95": 107.3
+        },
+        "lastOffAfterMuteMs": {
+          "n": 16,
+          "p50": 12.7,
+          "p95": 12.7
+        }
+      }
+    }
+  ]
+}

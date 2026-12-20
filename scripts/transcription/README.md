@@ -112,3 +112,31 @@ node scripts/transcription/fourths-demo.ts "$scratch/P1.wav"
 ```
 
 [Protocol, limitations, and release results](../../docs/fourths.md). Re-run the first command on `bf959cf` for the pre-detector baseline.
+
+## Dense chords and transient notes
+
+At `research/dense-chords`, use the prepared EGFxSet Clean and Guitar-TECHS folders above. The first two commands only require the bundled MP3s and FFmpeg. Run the timer on an idle machine. It measures the detector inside Node, excluding the browser and hardware.
+
+```sh
+node scripts/transcription/demo-audit.ts
+node scripts/transcription/poly-cost.ts
+node scripts/transcription/dense-check.ts "$scratch" > "$scratch/dense.json"
+node scripts/transcription/poly-audit.ts "$scratch" > "$scratch/audit.json"
+node scripts/transcription/live-chords.ts "$scratch" > "$scratch/chords.json"
+```
+
+For the previous detector, extract `bc5e724` in a separate directory and copy the files `demo-audit.ts`, `dense-check.ts`, `fourths-takes.ts`, `fourths-phrases.ts` and `poly-cost.ts` into its `scripts/transcription` directory. Run from that directory's project root. See [measurements and scoring](../../docs/dense-chords.md).
+
+### Training the live voice verifier
+
+Use a scratch environment with Python 3.12.1, NumPy 2.5.5, SciPy 1.18.1 and scikit-learn 1.10.0. The input folder needs both `techs/manifest.json` (Guitar-TECHS P1 and P2) for fitting and `manifest.json` (EGFxSet) for evaluation. Both must reference the prepared float recordings. Use absolute paths.
+
+```sh
+code="$PWD/scripts/transcription"
+python3 -m venv "$scratch/voice-venv"
+"$scratch/voice-venv/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 scikit-learn==1.10.0
+(cd "$scratch" && OPENBLAS_NUM_THREADS=1 ./voice-venv/bin/python "$code/train_voices.py")
+cmp "$scratch/voice-model.json" src/midi/voice-model.json
+```
+
+The seeded run reached its 42-iteration budget and emitted a convergence warning. We reproduced identical weights twice on Zo. Numeric libraries, file order or hardware can change the result. The command leaves the live weights untouched. Retest the full detector in isolation before using different weights.

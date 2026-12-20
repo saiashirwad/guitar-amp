@@ -1,0 +1,1617 @@
+{
+  "sha": "bc5e7245e1673287726869891e740e78f18afc41",
+  "dense": {
+    "rate": 48000,
+    "open": [
+      40,
+      45,
+      50,
+      55,
+      60,
+      65
+    ],
+    "muteSample": 9120,
+    "heldSample": 7168,
+    "seconds": 12.914769313999999,
+    "audioSeconds": 325.92,
+    "summary": {
+      "dense": {
+        "cases": 144,
+        "expected": 720,
+        "attack": {
+          "hits": 543,
+          "extras": 102,
+          "exact": 23,
+          "f1": 0.7956043956043956
+        },
+        "hold": {
+          "hits": 478,
+          "extras": 41,
+          "exact": 11,
+          "f1": 0.7715899919289749
+        },
+        "postMute": 6,
+        "leftOn": 0,
+        "switches": 243,
+        "falseOctave": 0,
+        "falseOctaveCases": 0
+      },
+      "omit": {
+        "cases": 132,
+        "expected": 552,
+        "attack": {
+          "hits": 454,
+          "extras": 105,
+          "exact": 39,
+          "f1": 0.8172817281728173
+        },
+        "hold": {
+          "hits": 414,
+          "extras": 48,
+          "exact": 33,
+          "f1": 0.8165680473372781
+        },
+        "postMute": 5,
+        "leftOn": 0,
+        "switches": 174,
+        "falseOctave": 20,
+        "falseOctaveCases": 20
+      },
+      "thin": {
+        "cases": 144,
+        "expected": 360,
+        "attack": {
+          "hits": 297,
+          "extras": 54,
+          "exact": 71,
+          "f1": 0.8354430379746836
+        },
+        "hold": {
+          "hits": 269,
+          "extras": 22,
+          "exact": 63,
+          "f1": 0.82642089093702
+        },
+        "postMute": 2,
+        "leftOn": 0,
+        "switches": 86,
+        "falseOctave": 0,
+        "falseOctaveCases": 0
+      }
+    },
+    "denseBySize": {
+      "4": {
+        "cases": 48,
+        "expected": 192,
+        "attack": {
+          "hits": 151,
+          "extras": 18,
+          "exact": 13,
+          "f1": 0.8365650969529086
+        },
+        "hold": {
+          "hits": 138,
+          "extras": 12,
+          "exact": 7,
+          "f1": 0.8070175438596491
+        },
+        "postMute": 0,
+        "leftOn": 0,
+        "switches": 49,
+        "falseOctave": 0,
+        "falseOctaveCases": 0
+      },
+      "5": {
+        "cases": 48,
+        "expected": 240,
+        "attack": {
+          "hits": 191,
+          "extras": 33,
+          "exact": 9,
+          "f1": 0.8232758620689655
+        },
+        "hold": {
+          "hits": 164,
+          "extras": 10,
+          "exact": 4,
+          "f1": 0.7922705314009661
+        },
+        "postMute": 3,
+        "leftOn": 0,
+        "switches": 92,
+        "falseOctave": 0,
+        "falseOctaveCases": 0
+      },
+      "6": {
+        "cases": 48,
+        "expected": 288,
+        "attack": {
+          "hits": 201,
+          "extras": 51,
+          "exact": 1,
+          "f1": 0.7444444444444445
+        },
+        "hold": {
+          "hits": 176,
+          "extras": 19,
+          "exact": 0,
+          "f1": 0.7287784679089027
+        },
+        "postMute": 3,
+        "leftOn": 0,
+        "switches": 102,
+        "falseOctave": 0,
+        "falseOctaveCases": 0
+      }
+    }
+  },
+  "demo": [
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "pad": 0,
+      "matched": 16,
+      "misses": [],
+      "extra": [],
+      "shown": 16,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "pad": 128,
+      "matched": 16,
+      "misses": [],
+      "extra": [],
+      "shown": 16,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "pad": 256,
+      "matched": 16,
+      "misses": [],
+      "extra": [],
+      "shown": 16,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 44100,
+      "mode": "solo",
+      "pad": 384,
+      "matched": 16,
+      "misses": [],
+      "extra": [],
+      "shown": 16,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "pad": 0,
+      "matched": 18,
+      "misses": [],
+      "extra": [
+        {
+          "key": 67,
+          "ms": 8324
+        },
+        {
+          "key": 74,
+          "ms": 8324
+        }
+      ],
+      "shown": 20,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "pad": 128,
+      "matched": 18,
+      "misses": [],
+      "extra": [
+        {
+          "key": 67,
+          "ms": 8321
+        },
+        {
+          "key": 74,
+          "ms": 8321
+        }
+      ],
+      "shown": 20,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "pad": 256,
+      "matched": 18,
+      "misses": [],
+      "extra": [
+        {
+          "key": 67,
+          "ms": 8319
+        },
+        {
+          "key": 74,
+          "ms": 8319
+        }
+      ],
+      "shown": 20,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 44100,
+      "mode": "poly",
+      "pad": 384,
+      "matched": 18,
+      "misses": [],
+      "extra": [
+        {
+          "key": 67,
+          "ms": 8327
+        },
+        {
+          "key": 74,
+          "ms": 8327
+        }
+      ],
+      "shown": 20,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "pad": 0,
+      "matched": 16,
+      "misses": [],
+      "extra": [],
+      "shown": 16,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "pad": 128,
+      "matched": 16,
+      "misses": [],
+      "extra": [],
+      "shown": 16,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "pad": 256,
+      "matched": 16,
+      "misses": [],
+      "extra": [],
+      "shown": 16,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 48000,
+      "mode": "solo",
+      "pad": 384,
+      "matched": 16,
+      "misses": [],
+      "extra": [],
+      "shown": 16,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "pad": 0,
+      "matched": 18,
+      "misses": [],
+      "extra": [
+        {
+          "key": 76,
+          "ms": 1483
+        },
+        {
+          "key": 67,
+          "ms": 8309
+        },
+        {
+          "key": 74,
+          "ms": 8309
+        }
+      ],
+      "shown": 21,
+      "switches": 8,
+      "wrongStrings": 9,
+      "stuck": 0
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "pad": 128,
+      "matched": 18,
+      "misses": [],
+      "extra": [
+        {
+          "key": 67,
+          "ms": 8307
+        },
+        {
+          "key": 74,
+          "ms": 8307
+        }
+      ],
+      "shown": 20,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "pad": 256,
+      "matched": 18,
+      "misses": [],
+      "extra": [
+        {
+          "key": 67,
+          "ms": 8304
+        },
+        {
+          "key": 74,
+          "ms": 8304
+        }
+      ],
+      "shown": 20,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    },
+    {
+      "rate": 48000,
+      "mode": "poly",
+      "pad": 384,
+      "matched": 18,
+      "misses": [],
+      "extra": [
+        {
+          "key": 57,
+          "ms": 771
+        },
+        {
+          "key": 67,
+          "ms": 8323
+        },
+        {
+          "key": 74,
+          "ms": 8323
+        }
+      ],
+      "shown": 21,
+      "switches": 7,
+      "wrongStrings": 7,
+      "stuck": 0
+    }
+  ],
+  "polyCost": {
+    "rate": 48000,
+    "quantum": 128,
+    "hop": 512,
+    "passes": 6,
+    "observations": 4860,
+    "units": "ms",
+    "budget": 2.6666666666666665,
+    "p50": 0.3598,
+    "p95": 0.5286,
+    "p99": 0.7113,
+    "overBudget": 0
+  },
+  "polyAudit": {
+    "simd": true,
+    "rows": [
+      {
+        "rate": 44100,
+        "mode": "solo",
+        "lowest": 28,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 55.15
+      },
+      {
+        "rate": 44100,
+        "mode": "solo",
+        "lowest": 30,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 49.34
+      },
+      {
+        "rate": 44100,
+        "mode": "solo",
+        "lowest": 33,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 42.09
+      },
+      {
+        "rate": 44100,
+        "mode": "solo",
+        "lowest": 35,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 37.73
+      },
+      {
+        "rate": 44100,
+        "mode": "solo",
+        "lowest": 36,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 36.28
+      },
+      {
+        "rate": 44100,
+        "mode": "solo",
+        "lowest": 38,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 33.38
+      },
+      {
+        "rate": 44100,
+        "mode": "solo",
+        "lowest": 40,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 30.48
+      },
+      {
+        "rate": 44100,
+        "mode": "poly",
+        "lowest": 28,
+        "firstCorrect": 42,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 81.27
+      },
+      {
+        "rate": 44100,
+        "mode": "poly",
+        "lowest": 30,
+        "firstCorrect": 42,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 81.27
+      },
+      {
+        "rate": 44100,
+        "mode": "poly",
+        "lowest": 33,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 76.92
+      },
+      {
+        "rate": 44100,
+        "mode": "poly",
+        "lowest": 35,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 69.66
+      },
+      {
+        "rate": 44100,
+        "mode": "poly",
+        "lowest": 36,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 53.7
+      },
+      {
+        "rate": 44100,
+        "mode": "poly",
+        "lowest": 38,
+        "firstCorrect": 47,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 55.15
+      },
+      {
+        "rate": 44100,
+        "mode": "poly",
+        "lowest": 40,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 46.44
+      },
+      {
+        "rate": 48000,
+        "mode": "solo",
+        "lowest": 28,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 54.67
+      },
+      {
+        "rate": 48000,
+        "mode": "solo",
+        "lowest": 30,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 49.33
+      },
+      {
+        "rate": 48000,
+        "mode": "solo",
+        "lowest": 33,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 41.33
+      },
+      {
+        "rate": 48000,
+        "mode": "solo",
+        "lowest": 35,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 37.33
+      },
+      {
+        "rate": 48000,
+        "mode": "solo",
+        "lowest": 36,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 36
+      },
+      {
+        "rate": 48000,
+        "mode": "solo",
+        "lowest": 38,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 33.33
+      },
+      {
+        "rate": 48000,
+        "mode": "solo",
+        "lowest": 40,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 29.33
+      },
+      {
+        "rate": 48000,
+        "mode": "poly",
+        "lowest": 28,
+        "firstCorrect": 42,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 81.33
+      },
+      {
+        "rate": 48000,
+        "mode": "poly",
+        "lowest": 30,
+        "firstCorrect": 41,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 74.67
+      },
+      {
+        "rate": 48000,
+        "mode": "poly",
+        "lowest": 33,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 73.33
+      },
+      {
+        "rate": 48000,
+        "mode": "poly",
+        "lowest": 35,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 64
+      },
+      {
+        "rate": 48000,
+        "mode": "poly",
+        "lowest": 36,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 50.67
+      },
+      {
+        "rate": 48000,
+        "mode": "poly",
+        "lowest": 38,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 53.33
+      },
+      {
+        "rate": 48000,
+        "mode": "poly",
+        "lowest": 40,
+        "firstCorrect": 48,
+        "lastCorrect": 48,
+        "trials": 48,
+        "maxFirstMs": 49.33
+      }
+    ],
+    "recordings": [
+      {
+        "folder": ".",
+        "ms": 80,
+        "count": 240,
+        "exact": 239,
+        "hits": 239,
+        "extra": 1,
+        "missing": 1,
+        "anyWrongPitch": 5
+      },
+      {
+        "folder": ".",
+        "ms": 240,
+        "count": 240,
+        "exact": 239,
+        "hits": 239,
+        "extra": 1,
+        "missing": 1,
+        "anyWrongPitch": 5
+      },
+      {
+        "folder": "techs",
+        "ms": 80,
+        "count": 240,
+        "exact": 240,
+        "hits": 240,
+        "extra": 0,
+        "missing": 0,
+        "anyWrongPitch": 0
+      },
+      {
+        "folder": "techs",
+        "ms": 240,
+        "count": 240,
+        "exact": 240,
+        "hits": 240,
+        "extra": 0,
+        "missing": 0,
+        "anyWrongPitch": 0
+      },
+      {
+        "folder": "chords",
+        "ms": 80,
+        "count": 56,
+        "exact": 10,
+        "hits": 83,
+        "extra": 3,
+        "missing": 125
+      },
+      {
+        "folder": "chords",
+        "ms": 240,
+        "count": 56,
+        "exact": 27,
+        "hits": 161,
+        "extra": 0,
+        "missing": 47
+      },
+      {
+        "folder": "triads",
+        "ms": 500,
+        "count": 69,
+        "exact": 66,
+        "hits": 204,
+        "extra": 0,
+        "missing": 3
+      }
+    ]
+  },
+  "browser": {
+    "solo": {
+      "error": "",
+      "frames": [
+        [
+          565,
+          "E2 string 6 fret 0"
+        ],
+        [
+          976,
+          "Guitar fretboard"
+        ],
+        [
+          1027,
+          "A2 string 6 fret 5 estimated"
+        ],
+        [
+          1077,
+          "A2 string 5 fret 0"
+        ],
+        [
+          1460,
+          "Guitar fretboard"
+        ],
+        [
+          1510,
+          "D3 string 5 fret 5 estimated"
+        ],
+        [
+          1543,
+          "D3 string 4 fret 0"
+        ],
+        [
+          1943,
+          "Guitar fretboard"
+        ],
+        [
+          1994,
+          "G3 string 4 fret 5 estimated"
+        ],
+        [
+          2027,
+          "G3 string 3 fret 0"
+        ],
+        [
+          2427,
+          "Guitar fretboard"
+        ],
+        [
+          2476,
+          "C4 string 3 fret 5 estimated"
+        ],
+        [
+          2510,
+          "C4 string 2 fret 0 estimated"
+        ],
+        [
+          2893,
+          "Guitar fretboard"
+        ],
+        [
+          2943,
+          "F4 string 2 fret 5 estimated"
+        ],
+        [
+          2976,
+          "F4 string 1 fret 0"
+        ],
+        [
+          3376,
+          "Guitar fretboard"
+        ],
+        [
+          3426,
+          "G4 string 1 fret 2 estimated"
+        ],
+        [
+          3460,
+          "G4 string 1 fret 2"
+        ],
+        [
+          3860,
+          "Guitar fretboard"
+        ],
+        [
+          3910,
+          "A4 string 1 fret 4 estimated"
+        ],
+        [
+          3943,
+          "A4 string 1 fret 4"
+        ],
+        [
+          4343,
+          "Guitar fretboard"
+        ],
+        [
+          4393,
+          "C5 string 1 fret 7 estimated"
+        ],
+        [
+          4427,
+          "C5 string 1 fret 7"
+        ],
+        [
+          4826,
+          "Guitar fretboard"
+        ],
+        [
+          4876,
+          "A4 string 2 fret 9 estimated"
+        ],
+        [
+          4910,
+          "A4 string 1 fret 4"
+        ],
+        [
+          5310,
+          "Guitar fretboard"
+        ],
+        [
+          5359,
+          "G4 string 1 fret 2 estimated"
+        ],
+        [
+          5393,
+          "G4 string 1 fret 2"
+        ],
+        [
+          5777,
+          "Guitar fretboard"
+        ],
+        [
+          5827,
+          "F4 string 1 fret 0 estimated"
+        ],
+        [
+          5877,
+          "F4 string 1 fret 0"
+        ],
+        [
+          6260,
+          "Guitar fretboard"
+        ],
+        [
+          6309,
+          "E4 string 2 fret 4 estimated"
+        ],
+        [
+          6743,
+          "Guitar fretboard"
+        ],
+        [
+          6794,
+          "D4 string 2 fret 2 estimated"
+        ],
+        [
+          6827,
+          "D4 string 3 fret 7 estimated"
+        ],
+        [
+          7227,
+          "Guitar fretboard"
+        ],
+        [
+          7276,
+          "C4 string 2 fret 0 estimated"
+        ],
+        [
+          7709,
+          "Guitar fretboard"
+        ],
+        [
+          7748,
+          "A3 string 3 fret 2 estimated"
+        ],
+        [
+          7793,
+          "A3 string 3 fret 2"
+        ],
+        [
+          8193,
+          "Guitar fretboard"
+        ],
+        [
+          8245,
+          "E2 string 6 fret 0"
+        ],
+        [
+          8709,
+          "Guitar fretboard"
+        ],
+        [
+          8741,
+          "A2 string 6 fret 5 estimated"
+        ],
+        [
+          8777,
+          "A2 string 5 fret 0"
+        ],
+        [
+          9194,
+          "Guitar fretboard"
+        ],
+        [
+          9243,
+          "D3 string 5 fret 5 estimated"
+        ],
+        [
+          9277,
+          "D3 string 4 fret 0"
+        ],
+        [
+          9559,
+          "Guitar fretboard"
+        ]
+      ],
+      "notes": [
+        [
+          540,
+          144,
+          40,
+          89
+        ],
+        [
+          973,
+          128,
+          40,
+          0
+        ],
+        [
+          1019,
+          144,
+          45,
+          84
+        ],
+        [
+          1453,
+          128,
+          45,
+          0
+        ],
+        [
+          1499,
+          144,
+          50,
+          90
+        ],
+        [
+          1933,
+          128,
+          50,
+          0
+        ],
+        [
+          1986,
+          144,
+          55,
+          82
+        ],
+        [
+          2415,
+          128,
+          55,
+          0
+        ],
+        [
+          2468,
+          144,
+          60,
+          90
+        ],
+        [
+          2892,
+          128,
+          60,
+          0
+        ],
+        [
+          2938,
+          144,
+          65,
+          86
+        ],
+        [
+          3374,
+          128,
+          65,
+          0
+        ],
+        [
+          3420,
+          144,
+          67,
+          88
+        ],
+        [
+          3855,
+          128,
+          67,
+          0
+        ],
+        [
+          3902,
+          144,
+          69,
+          90
+        ],
+        [
+          4334,
+          128,
+          69,
+          0
+        ],
+        [
+          4387,
+          144,
+          72,
+          89
+        ],
+        [
+          4817,
+          128,
+          72,
+          0
+        ],
+        [
+          4862,
+          144,
+          69,
+          90
+        ],
+        [
+          5298,
+          128,
+          69,
+          0
+        ],
+        [
+          5345,
+          144,
+          67,
+          84
+        ],
+        [
+          5774,
+          128,
+          67,
+          0
+        ],
+        [
+          5826,
+          144,
+          65,
+          85
+        ],
+        [
+          6256,
+          128,
+          65,
+          0
+        ],
+        [
+          6308,
+          144,
+          64,
+          92
+        ],
+        [
+          6738,
+          128,
+          64,
+          0
+        ],
+        [
+          6784,
+          144,
+          62,
+          92
+        ],
+        [
+          7214,
+          128,
+          62,
+          0
+        ],
+        [
+          7272,
+          144,
+          60,
+          92
+        ],
+        [
+          7696,
+          128,
+          60,
+          0
+        ],
+        [
+          7747,
+          144,
+          57,
+          86
+        ],
+        [
+          8192,
+          128,
+          57,
+          0
+        ],
+        [
+          8244,
+          144,
+          40,
+          89
+        ],
+        [
+          8693,
+          128,
+          40,
+          0
+        ],
+        [
+          8740,
+          144,
+          45,
+          84
+        ],
+        [
+          9185,
+          128,
+          45,
+          0
+        ],
+        [
+          9234,
+          144,
+          50,
+          90
+        ],
+        [
+          9546,
+          128,
+          50,
+          0
+        ]
+      ]
+    },
+    "poly": {
+      "error": "",
+      "frames": [
+        [
+          265,
+          "A3 string 3 fret 2 estimated"
+        ],
+        [
+          321,
+          "F4 string 1 fret 0 estimated, C4 string 2 fret 0 estimated, A3 string 3 fret 2 estimated"
+        ],
+        [
+          1571,
+          "Guitar fretboard"
+        ],
+        [
+          1706,
+          "A3 string 3 fret 2 estimated"
+        ],
+        [
+          1754,
+          "F4 string 1 fret 0 estimated, D4 string 2 fret 2 estimated, A3 string 3 fret 2 estimated"
+        ],
+        [
+          3021,
+          "Guitar fretboard"
+        ],
+        [
+          3145,
+          "B3 string 3 fret 4 estimated"
+        ],
+        [
+          3171,
+          "B3 string 4 fret 9 estimated"
+        ],
+        [
+          3204,
+          "D4 string 2 fret 2 estimated, B3 string 3 fret 4 estimated"
+        ],
+        [
+          3221,
+          "G4 string 1 fret 2 estimated, D4 string 2 fret 2 estimated, B3 string 3 fret 4 estimated"
+        ],
+        [
+          4455,
+          "Guitar fretboard"
+        ],
+        [
+          4585,
+          "C4 string 2 fret 0 estimated"
+        ],
+        [
+          4621,
+          "E4 string 2 fret 4 estimated, C4 string 3 fret 5 estimated"
+        ],
+        [
+          4638,
+          "G4 string 1 fret 2 estimated, E4 string 2 fret 4 estimated, C4 string 3 fret 5 estimated"
+        ],
+        [
+          5888,
+          "Guitar fretboard"
+        ],
+        [
+          6024,
+          "B3 string 3 fret 4 estimated"
+        ],
+        [
+          6037,
+          "B3 string 4 fret 9 estimated"
+        ],
+        [
+          6071,
+          "D4 string 2 fret 2 estimated, B3 string 3 fret 4 estimated"
+        ],
+        [
+          6104,
+          "G4 string 1 fret 2 estimated, D4 string 2 fret 2 estimated, B3 string 3 fret 4 estimated"
+        ],
+        [
+          7337,
+          "Guitar fretboard"
+        ],
+        [
+          7463,
+          "G3 string 3 fret 0 estimated"
+        ],
+        [
+          7487,
+          "G3 string 3 fret 0"
+        ],
+        [
+          7504,
+          "C4 string 2 fret 0 estimated, G3 string 3 fret 0 estimated"
+        ],
+        [
+          7571,
+          "F4 string 1 fret 0 estimated, C4 string 2 fret 0 estimated, G3 string 3 fret 0 estimated"
+        ],
+        [
+          8538,
+          "F4 string 1 fret 0 estimated, C4 string 2 fret 0 estimated"
+        ],
+        [
+          8554,
+          "D5 string 1 fret 9 estimated, G4 string 2 fret 7 estimated, F4 string 3 fret 10 estimated, C4 string 4 fret 10 estimated"
+        ],
+        [
+          8787,
+          "Guitar fretboard"
+        ],
+        [
+          8901,
+          "A3 string 5 fret 12 estimated"
+        ],
+        [
+          8921,
+          "A3 string 3 fret 2 estimated"
+        ],
+        [
+          8971,
+          "F4 string 1 fret 0 estimated, C4 string 2 fret 0 estimated, A3 string 3 fret 2 estimated"
+        ],
+        [
+          9421,
+          "Guitar fretboard"
+        ]
+      ],
+      "notes": [
+        [
+          264,
+          144,
+          57,
+          44
+        ],
+        [
+          308,
+          145,
+          60,
+          88
+        ],
+        [
+          320,
+          146,
+          65,
+          66
+        ],
+        [
+          1564,
+          128,
+          57,
+          0
+        ],
+        [
+          1564,
+          129,
+          60,
+          0
+        ],
+        [
+          1564,
+          130,
+          65,
+          0
+        ],
+        [
+          1705,
+          144,
+          57,
+          44
+        ],
+        [
+          1751,
+          145,
+          62,
+          69
+        ],
+        [
+          1751,
+          146,
+          65,
+          61
+        ],
+        [
+          3004,
+          128,
+          57,
+          0
+        ],
+        [
+          3004,
+          129,
+          62,
+          0
+        ],
+        [
+          3004,
+          130,
+          65,
+          0
+        ],
+        [
+          3144,
+          144,
+          59,
+          41
+        ],
+        [
+          3190,
+          145,
+          62,
+          70
+        ],
+        [
+          3213,
+          146,
+          67,
+          67
+        ],
+        [
+          4443,
+          128,
+          59,
+          0
+        ],
+        [
+          4443,
+          129,
+          62,
+          0
+        ],
+        [
+          4443,
+          130,
+          67,
+          0
+        ],
+        [
+          4584,
+          144,
+          60,
+          47
+        ],
+        [
+          4618,
+          145,
+          64,
+          69
+        ],
+        [
+          4630,
+          146,
+          67,
+          58
+        ],
+        [
+          5883,
+          128,
+          60,
+          0
+        ],
+        [
+          5883,
+          129,
+          64,
+          0
+        ],
+        [
+          5883,
+          130,
+          67,
+          0
+        ],
+        [
+          6023,
+          144,
+          59,
+          40
+        ],
+        [
+          6069,
+          145,
+          62,
+          70
+        ],
+        [
+          6093,
+          146,
+          67,
+          67
+        ],
+        [
+          7323,
+          128,
+          59,
+          0
+        ],
+        [
+          7323,
+          129,
+          62,
+          0
+        ],
+        [
+          7323,
+          130,
+          67,
+          0
+        ],
+        [
+          7463,
+          144,
+          55,
+          43
+        ],
+        [
+          7497,
+          145,
+          60,
+          77
+        ],
+        [
+          7555,
+          146,
+          65,
+          52
+        ],
+        [
+          8527,
+          128,
+          55,
+          0
+        ],
+        [
+          8539,
+          144,
+          67,
+          41
+        ],
+        [
+          8539,
+          147,
+          74,
+          33
+        ],
+        [
+          8771,
+          129,
+          60,
+          0
+        ],
+        [
+          8771,
+          130,
+          65,
+          0
+        ],
+        [
+          8771,
+          128,
+          67,
+          0
+        ],
+        [
+          8771,
+          131,
+          74,
+          0
+        ],
+        [
+          8900,
+          144,
+          57,
+          29
+        ],
+        [
+          8958,
+          145,
+          60,
+          87
+        ],
+        [
+          8969,
+          146,
+          65,
+          65
+        ],
+        [
+          9406,
+          128,
+          57,
+          0
+        ],
+        [
+          9406,
+          129,
+          60,
+          0
+        ],
+        [
+          9406,
+          130,
+          65,
+          0
+        ]
+      ]
+    }
+  }
+}

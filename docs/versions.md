@@ -38,6 +38,9 @@ Each commit link resolves to the full SHA. Tags below use the `research/` prefix
 | [`1c3c379`](https://github.com/saiashirwad/guitar-amp/commit/1c3c37935e810af0d8199988faf37cef7e7fc68c) | — | [Two calibrated demo clips](riffs.md#all-fourths) and [intermediate replay](measurements/fourths-1c3c379.json). |
 | [`d3e933c`](https://github.com/saiashirwad/guitar-amp/commit/d3e933cceb545effbd3b4a85cbb0325aa7987242) | — | Mute handling, bend limit and compact calibration controls. [98 checks](measurements/d3e933cceb54-1797747211747.json). |
 | [`bc5e724`](https://github.com/saiashirwad/guitar-amp/commit/bc5e7245e1673287726869891e740e78f18afc41) | fourths | [Zo release](fourths.md) with chord fit correction. [99 checks](measurements/bc5e7245e167-1797747285716.json) and [live replay](measurements/fourths-bc5e724.json). |
+| [`49d385a`](https://github.com/saiashirwad/guitar-amp/commit/49d385ae0c84b5fec13af6d33404f105bcfd3635) | — | Stabilize ambiguous markers and add full demo and dense strum probes. [Before traces](measurements/dense-bc5e724.json). |
+| [`c797eb3`](https://github.com/saiashirwad/guitar-amp/commit/c797eb3f04b361fc51cb4765b8bc3807531747ab) | — | Per-voice harmonic verifier and decay protection. [102 checks](measurements/c797eb3f04b3-1797756367320.json). |
+| [`dd2f769`](https://github.com/saiashirwad/guitar-amp/commit/dd2f769efcbdeee3756aa0aa0cdc7b5a4bf02e67) | dense-chords | [Zo release](dense-chords.md) with slot recovery, [103 checks](measurements/dd2f769efcbd-1797756667700.json) and [replay traces](measurements/dense-dd2f769.json). |
 
 ## Recover a version
 
