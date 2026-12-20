@@ -193,3 +193,37 @@ test("Solo detects a quiet repick after a louder note without retriggering on a 
   assert.ok(attacks[0].time >= 0.4 && attacks[0].time < 0.43);
   assert.ok(attacks[0].pitch.velocity < frames[20].pitch.velocity);
 });
+
+test("Solo follows a bending high E over a quieter ringing A", () => {
+  let phase = 0;
+  const bend = (t: number) => Math.max(0, t - 0.2) * 4;
+  const samples = Float32Array.from({ length: 24000 }, (_, i) => {
+    const t = i / 48000;
+    phase += (2 * Math.PI * 330 * 2 ** (bend(t) / 12)) / 48000;
+    const ring = Math.min(1, t * 20) * Math.sin(2 * Math.PI * 110 * t);
+    return 0.12 * (Math.sin(phase) + 0.3 * ring);
+  });
+  for (const { time, pitch } of track(samples)) {
+    if (time < 0.03) continue;
+    assert.ok(pitch && Math.abs(pitch.midi - 64 - bend(time)) < 0.45);
+    assert.ok(!pitch.attack);
+  }
+});
+
+test("Solo ignores a brief third harmonic on damping but accepts a soft new note after a rest", () => {
+  const samples = Float32Array.from({ length: 24000 }, (_, i) => {
+    const t = i / 48000;
+    if (t < 0.2) return 0.24 * Math.sin(2 * Math.PI * 220 * t);
+    if (t < 0.222) return 0.018 * Math.sin(2 * Math.PI * 660 * t);
+    if (t < 0.3) return 0;
+    return 0.019 * Math.sin(2 * Math.PI * 330 * t);
+  });
+  const frames = track(samples);
+  for (const { time, pitch } of frames) {
+    if (time < 0.3 && pitch) assert.equal(Math.round(pitch.midi), 57);
+    if (time >= 0.32) assert.equal(Math.round(pitch?.midi ?? 0), 64);
+  }
+  assert.ok(
+    frames.some(({ time, pitch }) => time > 0.24 && time < 0.3 && !pitch),
+  );
+});

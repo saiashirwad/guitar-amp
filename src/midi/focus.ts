@@ -44,6 +44,8 @@ export class Focus {
       const max = Math.max(...pitches.map((n) => n.velocity));
       for (const p of pitches) {
         const held = before.some((n) => Math.abs(n.midi - p.midi) < 0.65);
+        // A gap can sustain a sounding voice but cannot confirm a new one.
+        if (p.bridged && !held) continue;
         const primary = p === top;
         let confirmations = primary ? 2 : 3;
         if (!primary) {

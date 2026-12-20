@@ -7,6 +7,8 @@ export interface Tuning {
   /** Frequency of the lowest sounding open string, including any capo. */
   floorHz?: number;
   strings?: number;
+  lowestKey?: number;
+  highestKey?: number;
 }
 export interface Tracking extends Tuning {
   epoch: number;
@@ -30,13 +32,17 @@ export class Listener {
   private count = 0;
   private tracker: Tracker | SoloTracker;
   private focus?: Focus;
-  private audible = false;
+  private previous: Pitch[] = [];
+  private low: number;
+  private high: number;
   constructor(
     rate: number,
     mode: ListenMode,
     kernel?: WebAssembly.Module,
     tuning: Tuning = {},
   ) {
+    this.low = tuning.lowestKey ?? -Infinity;
+    this.high = tuning.highestKey ?? Infinity;
     this.decimation = Math.max(1, Math.round(rate / 48000));
     const native = rate / this.decimation;
     const solo = mode === "solo";
@@ -62,9 +68,19 @@ export class Listener {
       const raw = this.tracker.analyze(
         this.ring.subarray(this.cursor, this.cursor + size),
       );
-      const pitches = this.focus ? this.focus.select(raw, false) : raw;
-      if (pitches.length || this.audible) result = pitches;
-      this.audible = pitches.length > 0;
+      const detected = this.focus ? this.focus.select(raw, false) : raw;
+      // A bend can cross the end of the neck. Only allow a pitch outside
+      // the configured range when it continues a sounding string.
+      const pitches = detected.filter((p) => {
+        const key = Math.round(p.midi);
+        return (
+          (key >= this.low && key <= this.high) ||
+          (!p.attack &&
+            this.previous.some((q) => Math.abs(p.midi - q.midi) <= 0.82))
+        );
+      });
+      if (pitches.length || this.previous.length) result = pitches;
+      this.previous = pitches;
     }
     return result;
   }

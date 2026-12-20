@@ -14,9 +14,11 @@ export interface Pitch {
   velocity: number;
 }
 
-/** Two or more as-yet unexplained partials support this candidate. */
 export interface Candidate extends Pitch {
+  /** Two or more as-yet unexplained partials support this candidate. */
   supported?: boolean;
+  /** Carried across a brief gap without a fresh measurement. */
+  bridged?: boolean;
 }
 
 const size = 8192;
@@ -317,8 +319,9 @@ export class Tracker {
     } else this.steady = 0;
     this.last = pitches;
     this.held = current;
-    return current.map((n, i) =>
-      repick && i === 0 ? { ...n.pitch, attack: true } : n.pitch,
-    );
+    return current.map((n, i) => {
+      if (n.misses) return { ...n.pitch, bridged: true };
+      return repick && i === 0 ? { ...n.pitch, attack: true } : n.pitch;
+    });
   }
 }

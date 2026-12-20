@@ -65,6 +65,24 @@ export class StringLesson {
         error: "Heard " + label(pitch) + ". Check tuning and try again.",
       };
     const n = stretchFrames(this.rate, target);
+    // Sample the attack and sustain evenly. Drop the extreme fits to
+    // limit pick noise and fading partials, then average on the log scale
+    // used to compare strings. Only the lesson has this extra audio.
+    const fits: number[] = [];
+    for (let i = 0; i <= 4; i++) {
+      const offset = Math.floor(((this.packet.length - n) * i) / 4);
+      const value = this.fit.fit(
+        this.packet.subarray(offset, offset + n),
+        target,
+      );
+      if (value !== null) fits.push(value);
+    }
+    if (fits.length >= 3) {
+      const middle = fits.sort((a, b) => a - b).slice(1, -1);
+      const sum = middle.reduce((s, value) => s + Math.log(value), 0);
+      return { stiffness: Math.exp(sum / middle.length) };
+    }
+    // With sparse harmonics keep the first valid attack fit.
     for (const offset of [0, Math.floor(n / 2), n]) {
       const stiffness = this.fit.fit(
         this.packet.subarray(offset, offset + n),

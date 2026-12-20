@@ -53,6 +53,8 @@ export function detectorTuning(setup?: Setup) {
     ? {
         floorHz: hz(Math.min(...setup.open) + setup.capo),
         strings: setup.open.length,
+        lowestKey: Math.min(...setup.open) + setup.capo,
+        highestKey: Math.max(...setup.open) + setup.frets,
       }
     : {};
 }

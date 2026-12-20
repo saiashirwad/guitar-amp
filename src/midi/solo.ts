@@ -139,7 +139,13 @@ export class SoloTracker {
       const offset = (0.5 * (a - c)) / (a + c - 2 * b);
       const lag = i + offset;
       const confidence = b + 0.25 * (c - a) * offset;
-      if (confidence < maxScore * 0.954) continue;
+      if (confidence < maxScore * 0.954) {
+        // With a quieter string ringing underneath a bend, a much longer
+        // period can win. Keep a strong local peak following the bend.
+        if (!this.note || confidence < maxScore * 0.75) continue;
+        const midi = 69 + 12 * Math.log2(rate / lag / 440);
+        if (Math.abs(midi - this.note.midi) >= 0.8) continue;
+      }
       return {
         midi: 69 + 12 * Math.log2(this.resolve(rate / lag) / 440),
         confidence,
@@ -166,7 +172,9 @@ export class SoloTracker {
     this.dipAge = rms < this.level * 0.78 ? 0 : this.dipAge + 1;
     const repick = this.dipAge <= 2 && high > Math.max(0.0006, this.treble * 4);
     this.treble += 0.25 * (high - this.treble);
-    this.peak = Math.max(this.peak * 0.988, rms);
+    // A distinct onset after a rest can be much softer than the last note.
+    if (!this.note && rms > 4 * this.level && rms > 0.003) this.peak = rms;
+    else this.peak = Math.max(this.peak * 0.988, rms);
     this.sincePick++;
     this.pickAge++;
     if (
@@ -194,7 +202,7 @@ export class SoloTracker {
         (distance < 1
           ? 0.68
           : this.note
-            ? 0.79
+            ? 0.9
             : measured.midi > 64
               ? 0.81
               : 0.92)
@@ -216,7 +224,10 @@ export class SoloTracker {
         : confidence > (midi < 48 ? 0.982 : 0.955)
           ? 1
           : 2;
-      if (this.confirmations < required) {
+      // Brief partials exposed as a string is muted can sound periodic.
+      // Demand a stable pitch for five hops only in this quiet tail.
+      const quiet = rms < this.peak * 0.2;
+      if (this.confirmations < (quiet ? 5 : required)) {
         if (this.note && ++this.missed <= 4) return [this.note];
         this.note = undefined;
         return [];
