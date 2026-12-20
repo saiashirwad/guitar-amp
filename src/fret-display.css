@@ -71,6 +71,7 @@
   background: #ffc456;
   color: #212619;
 }
+#open-strings .tuning select,
 #open-strings .learned select {
   background: #c4ed78;
   color: #252621;

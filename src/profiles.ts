@@ -3,7 +3,7 @@ import { validSetup } from "./midi/setup.ts";
 import type { Rig } from "./amp/audio.ts";
 import { calibrate, duration, stages } from "./midi/calibration.ts";
 import { label } from "./midi/notes.ts";
-import { type Guitar, defaultGuitar } from "./midi/touch.ts";
+import { type Guitar, defaultGuitar, withFourths } from "./midi/touch.ts";
 
 const $ = <T extends HTMLElement = HTMLButtonElement>(s: string) =>
   document.querySelector<T>(s)!;
@@ -31,6 +31,10 @@ function restore(): { list: Guitar[]; selected: number } {
 
 export function profiles(rig: Rig) {
   let saved = restore();
+  const url = new URL(location.href);
+  if (url.searchParams.get("tuning") === "fourths") {
+    saved = withFourths(saved);
+  }
   let draft = structuredClone(saved);
   const modal = $<HTMLDialogElement>("#profiles"),
     guitars = $<HTMLSelectElement>("#guitars");
@@ -56,6 +60,7 @@ export function profiles(rig: Rig) {
     if (learning !== undefined || strings.running) return;
     $("#touch-pane").hidden = $("#learn").hidden = stringsVisible;
     $("#strings-pane").hidden = $("#learn-strings").hidden = !stringsVisible;
+    if (modal.open) strings.monitor(stringsVisible);
     $("#touch-tab").setAttribute("aria-pressed", String(!stringsVisible));
     $("#strings-tab").setAttribute("aria-pressed", String(stringsVisible));
   }
@@ -68,6 +73,7 @@ export function profiles(rig: Rig) {
     position = 0;
     learning = undefined;
     learn.disabled = !rig.connected;
+    $("#add-guitar").disabled = guitars.disabled = false;
     $("#save-guitar").disabled = false;
     $("#strings-tab").disabled = false;
     learn.textContent = "Calibrate";
@@ -112,6 +118,8 @@ export function profiles(rig: Rig) {
   rig.onPeak = (peak, block, rate) => {
     level.value = Math.max(level.value * 0.88, Math.sqrt(peak));
     if (block && strings.running) return strings.push(block, rate);
+    if (block && modal.open && !$("#strings-pane").hidden)
+      return strings.tune(block, rate);
     if (!block || learning === undefined) return;
     samples ??= new Float32Array(rate * duration);
     const count = Math.min(samples.length - position, block.length);
@@ -143,6 +151,7 @@ export function profiles(rig: Rig) {
     message.textContent = stages[0].prompt;
     learn.disabled = true;
     $("#strings-tab").disabled = true;
+    $("#add-guitar").disabled = guitars.disabled = true;
     $("#save-guitar").disabled = true;
     learn.textContent = stages[0].end + " s";
     learning = window.setTimeout(
@@ -159,7 +168,7 @@ export function profiles(rig: Rig) {
     draft = structuredClone(saved);
     show();
     level.value = 0;
-    rig.monitor(rig.connected);
+    strings.monitor(tab);
     modal.showModal();
   }
   $("#touch").onclick = () => open(false);
@@ -180,6 +189,10 @@ export function profiles(rig: Rig) {
     saved = structuredClone(draft);
     try {
       localStorage.setItem(storeKey, JSON.stringify(saved));
+      if (url.searchParams.get("tuning") === "fourths") {
+        url.searchParams.delete("tuning");
+        history.replaceState(history.state, "", url);
+      }
     } catch {
       $("#error").textContent = "Guitar profiles will last until you reload.";
     }

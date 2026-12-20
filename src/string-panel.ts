@@ -2,6 +2,7 @@ import type { Rig } from "./amp/audio.ts";
 import type { Guitar } from "./midi/touch.ts";
 import { label } from "./midi/notes.ts";
 import { tunings, tuningName, standard } from "./midi/setup.ts";
+import { OpenStringTuner } from "./midi/tuner.ts";
 import { StringLesson } from "./midi/string-lesson.ts";
 
 const byId = <T extends HTMLElement = HTMLButtonElement>(id: string) =>
@@ -20,6 +21,18 @@ export function stringPanel(
     learn = byId("learn-strings"),
     status = byId("pluck");
   let running = false;
+  let tuner: OpenStringTuner | undefined;
+  let resting = "";
+  let holdUntil = 0;
+  function clearReading() {
+    tuner = undefined;
+    strings.querySelector(".tuning")?.classList.remove("tuning");
+    status.textContent = resting;
+  }
+  function monitor(visible: boolean) {
+    clearReading();
+    rig.monitor(rig.connected, visible && rig.connected);
+  }
   let learned: number[] = [];
   let lesson: StringLesson | undefined;
   let timeout: number | undefined;
@@ -58,11 +71,13 @@ export function stringPanel(
         return row;
       }),
     );
-    status.textContent = s.stiffness
+    tuner = undefined;
+    resting = s.stiffness
       ? "Strings learned · " + s.open.map((m) => label(m + s.capo)).join(" ")
       : rig.connected
-        ? "Mute between plucks. Start with the lowest string."
+        ? "Pluck an open string to check tuning."
         : "Connect a guitar to learn its strings.";
+    status.textContent = resting;
     learn.disabled = !rig.connected;
     learn.textContent = s.stiffness ? "Relearn strings" : "Learn strings";
   }
@@ -103,7 +118,7 @@ export function stringPanel(
     clearTimeout(timeout);
     lesson = undefined;
     learned = [];
-    rig.monitor(rig.connected);
+    monitor(true);
     for (const id of ["save-guitar", "guitars", "add-guitar", "touch-tab"])
       byId(id).disabled = false;
     byId<HTMLFieldSetElement>("setup-fields").disabled = false;
@@ -128,12 +143,14 @@ export function stringPanel(
     clearTimeout(timeout);
     timeout = window.setTimeout(() => {
       stop();
-      status.textContent = "No clear input. Check the channel and try again.";
+      status.textContent = resting =
+        "No clear input. Check the channel and try again.";
     }, 30000);
   }
   learn.onclick = () => {
     if (running) return stop();
     if (!rig.connected) return;
+    clearReading();
     running = true;
     for (const id of ["save-guitar", "guitars", "add-guitar", "touch-tab"])
       byId(id).disabled = true;
@@ -145,6 +162,30 @@ export function stringPanel(
   return {
     draw,
     stop,
+    monitor,
+    tune(block: Float32Array, rate: number) {
+      tuner ??= new OpenStringTuner(rate, setup());
+      const reading = tuner.push(block);
+      if (reading === undefined) return;
+      // Keep short plucks legible through a brief mute.
+      if (reading) holdUntil = performance.now() + 1200;
+      else if (performance.now() < holdUntil) return;
+      const active = reading ? setup().open.length - reading.string : -1;
+      Array.from(strings.children).forEach((row, i) =>
+        row.classList.toggle("tuning", i === active),
+      );
+      if (!reading) {
+        if (status.textContent !== resting) status.textContent = resting;
+        return;
+      }
+      const { string, target, cents } = reading;
+      const deviation =
+        Math.abs(cents) <= 3
+          ? "In tune"
+          : Math.abs(cents) + "¢ " + (cents < 0 ? "flat" : "sharp");
+      const message = "S" + string + " · " + label(target) + " · " + deviation;
+      if (status.textContent !== message) status.textContent = message;
+    },
     get running() {
       return running;
     },
@@ -164,7 +205,8 @@ export function stringPanel(
         s.stiffness = learned;
         stop();
         apply();
-        status.textContent = "All strings learned. Save to keep this setup.";
+        status.textContent = resting =
+          "All strings learned. Save to keep this setup.";
       } else prompt();
     },
   };

@@ -1,4 +1,5 @@
 import type { Setup } from "./position.ts";
+import { fourths, tuningName } from "./setup.ts";
 export interface Guitar {
   setup?: Setup;
   pickup?: string;
@@ -14,7 +15,30 @@ export interface Guitar {
   };
 }
 export function defaultGuitar(name = "Guitar 1"): Guitar {
-  return { name, gainDb: 0, sensitivity: 50, threshold: 0 };
+  return { name, gainDb: 0, sensitivity: 50, threshold: 0, setup: fourths() };
+}
+
+export interface GuitarProfiles {
+  list: Guitar[];
+  selected: number;
+}
+
+// A direct link can open a fourths setup without invalidating calibration on
+// another instrument. As with other profile changes, Save persists it.
+export function withFourths(profiles: GuitarProfiles): GuitarProfiles {
+  const { list, selected } = profiles;
+  const isFourths = (g: Guitar) =>
+    g.setup && tuningName(g.setup) === "All fourths";
+  const active = list[selected];
+  if (isFourths(active)) return profiles;
+  const match = list.findIndex(isFourths);
+  if (match >= 0) return { list, selected: match };
+  const setup = fourths();
+  setup.frets = active.setup?.frets ?? setup.frets;
+  return {
+    list: [...list, { ...active, name: "All fourths", setup }],
+    selected: list.length,
+  };
 }
 export function gain(guitar: Pick<Guitar, "gainDb">) {
   return 10 ** (guitar.gainDb / 20);
