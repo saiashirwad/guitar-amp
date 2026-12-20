@@ -1,0 +1,66 @@
+# MIDI transcription probes
+
+[Question, results and limits](../../docs/transcription.md) · [Detector at measurement time](https://github.com/saiashirwad/guitar-amp/tree/633d4dde6beb871b715b40de61dc3a0c9e0773c3/src/midi)
+
+These scripts run outside the shipped app. They never open a guitar or read a saved session. Run commands from the repository root with Node 26.15.1 and FFmpeg. The real-audio study also used Linux x86-64, Python 3.12.1, curl and ONNX Runtime Web 1.21.0. All downloads and intermediates belong in a private scratch directory. Review upstream licenses before reuse. No training weights, recordings or third-party source files are included.
+
+## Detector floor
+
+The standard test is self-contained after `npm ci`. The second command changes only the frequency floors loaded by this Node process. A source mismatch aborts the probe. Also accepts 59 Hz.
+
+```sh
+node scripts/transcription/probe.ts > /tmp/tuning-base.json
+MIN_HZ=53 node --import ./scripts/transcription/lower.mjs scripts/transcription/probe.ts > /tmp/tuning-53.json
+```
+
+Compare [baseline](../../docs/measurements/tuning-633d4dd.json) and [53 Hz](../../docs/measurements/tuning-633d4dd-53hz.json). The revision field records the checkout used to execute the probe. Each isolated run covers six spectra and four start offsets. The strum test checks the reconstructed Focus path against the normal Listener. It counts a grid-aligned onset only once.
+
+## Real audio and model
+
+Use a new shell. Allow roughly 1 GB of space plus Python and Node dependencies. These steps use the [EGFxSet](https://egfxset.github.io/) Clean archive and [Guitar-TECHS](https://zenodo.org/records/14963133) single-note and major-triad files. The triad script reads just four ZIP members with HTTP range requests. If serving ranges is disabled, extract `midi_Set1_maj.mid` and `directinput_Set1_maj.wav` from each player's chords archive into `triads/` under the names `P1.mid`, `P1.wav`, `P2.mid`, `P2.wav`.
+
+```sh
+set -eu
+code="$PWD/scripts/transcription"
+scratch="$(mktemp -d)"
+echo "$scratch"
+cd "$scratch"
+mkdir techs chords triads
+python3.12 -m venv env
+py="$scratch/env/bin/python"
+"$py" -m pip install numpy==2.5.5 soundfile==0.14.0 mido==1.3.3
+curl -fLsS --retry 2 'https://zenodo.org/records/7044411/files/Clean.zip?download=1' -o Clean.zip
+for player in P1 P2; do
+  file="${player}_singlenotes.zip"
+  curl -fLsS --retry 2 "https://zenodo.org/records/14963133/files/$file?download=1" -o "techs/$file"
+done
+"$py" "$code/prepare.py"
+(cd techs && "$py" "$code/techs.py")
+(cd chords && "$py" "$code/chords.py")
+(cd triads && "$py" "$code/triads.py")
+for folder in . techs chords triads; do
+  (cd "$folder" && node "$code/listen.ts" > listener.jsonl)
+done
+for folder in . techs; do
+  (cd "$folder" && "$py" "$code/stretch.py" > stretch.jsonl)
+done
+```
+
+For the shadow comparison use the public [browser demo](https://blog.mgechev.com/2026/12/18/sota-realtime-guitar-tablature/) assets. The probe verifies pinned SHA-256 values before importing either upstream JavaScript file or loading weights. If the public assets change, examine the new code and treat the run as a new model version. Use a disposable environment without secrets for external code.
+
+```sh
+printf '%s\n' '{"private":true,"type":"module"}' > package.json
+npm install --ignore-scripts --save-exact onnxruntime-web@1.21.0
+url=https://blog.mgechev.com/assets/guitar-ml
+for file in beam_decoder.js onnx_engine.js basic_pitch.onnx guitar_v9_int8.onnx; do
+  curl -fLsS --retry 2 "$url/$file" -o "$file"
+  ln -s "../$file" "chords/$file"
+  ln -s "../$file" "triads/$file"
+done
+for folder in . chords triads; do
+  (cd "$folder" && node "$code/shadow.mjs" > shadow.jsonl)
+done
+"$py" "$code/score.py" > results.json
+```
+
+Compare with [recorded aggregates](../../docs/measurements/positions-633d4dd.json). Latencies vary by host. Each model call gets two seconds ending at the checkpoint, padded on the left, with no previous decoder state. Every pitch-set match requires the complete set of integer pitches, octave included, with no extras. Unisons count once in a set and twice in the string comparison. The exact tab check includes unused strings. In the isolated-note rows, `exactFirst` counts the first non-empty detector report and `firstExactMs` is conditional on the detector ever reaching the target by 240 ms. `kept` counts positions passing the exploratory confidence rule. The score script checks the expected populations before writing the report.

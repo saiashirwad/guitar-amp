@@ -1,0 +1,640 @@
+{
+  "singles": {
+    "Bridge": {
+      "solo": {
+        "n": 120,
+        "exactFirst": 119,
+        "everExact": 120,
+        "firstExactMs": {
+          "p50": 15.885,
+          "p95": 25.724
+        },
+        "exactAt": {
+          "40": 120,
+          "80": 120,
+          "160": 120,
+          "240": 120
+        }
+      },
+      "poly": {
+        "n": 120,
+        "exactFirst": 117,
+        "everExact": 120,
+        "firstExactMs": {
+          "p50": 30.917,
+          "p95": 42.403
+        },
+        "exactAt": {
+          "40": 93,
+          "80": 120,
+          "160": 119,
+          "240": 119
+        }
+      },
+      "openCalibration": {
+        "40": {
+          "n": 114,
+          "exact": 110,
+          "multipleCandidates": 105,
+          "exactMultiple": 101,
+          "kept": 73,
+          "keptExact": 73
+        },
+        "80": {
+          "n": 114,
+          "exact": 98,
+          "multipleCandidates": 105,
+          "exactMultiple": 89,
+          "kept": 76,
+          "keptExact": 75
+        },
+        "160": {
+          "n": 114,
+          "exact": 99,
+          "multipleCandidates": 105,
+          "exactMultiple": 90,
+          "kept": 81,
+          "keptExact": 81
+        },
+        "240": {
+          "n": 114,
+          "exact": 104,
+          "multipleCandidates": 105,
+          "exactMultiple": 95,
+          "kept": 81,
+          "keptExact": 81
+        }
+      },
+      "pooledOpenCalibration40": {
+        "n": 114,
+        "exact": 106,
+        "multipleCandidates": 105,
+        "exactMultiple": 97,
+        "kept": 75,
+        "keptExact": 75
+      }
+    },
+    "Neck": {
+      "solo": {
+        "n": 120,
+        "exactFirst": 119,
+        "everExact": 119,
+        "firstExactMs": {
+          "p50": 14.979,
+          "p95": 25.402
+        },
+        "exactAt": {
+          "40": 119,
+          "80": 119,
+          "160": 119,
+          "240": 119
+        }
+      },
+      "poly": {
+        "n": 120,
+        "exactFirst": 99,
+        "everExact": 119,
+        "firstExactMs": {
+          "p50": 30.0,
+          "p95": 49.377
+        },
+        "exactAt": {
+          "40": 94,
+          "80": 119,
+          "160": 119,
+          "240": 119
+        }
+      },
+      "openCalibration": {
+        "40": {
+          "n": 114,
+          "exact": 101,
+          "multipleCandidates": 105,
+          "exactMultiple": 92,
+          "kept": 39,
+          "keptExact": 39
+        },
+        "80": {
+          "n": 114,
+          "exact": 98,
+          "multipleCandidates": 105,
+          "exactMultiple": 89,
+          "kept": 54,
+          "keptExact": 53
+        },
+        "160": {
+          "n": 114,
+          "exact": 95,
+          "multipleCandidates": 105,
+          "exactMultiple": 86,
+          "kept": 67,
+          "keptExact": 66
+        },
+        "240": {
+          "n": 114,
+          "exact": 98,
+          "multipleCandidates": 105,
+          "exactMultiple": 89,
+          "kept": 70,
+          "keptExact": 69
+        }
+      },
+      "pooledOpenCalibration40": {
+        "n": 114,
+        "exact": 99,
+        "multipleCandidates": 105,
+        "exactMultiple": 90,
+        "kept": 59,
+        "keptExact": 58
+      }
+    },
+    "P1": {
+      "solo": {
+        "n": 120,
+        "exactFirst": 120,
+        "everExact": 120,
+        "firstExactMs": {
+          "p50": 11.0,
+          "p95": 16.333
+        },
+        "exactAt": {
+          "40": 120,
+          "80": 120,
+          "160": 120,
+          "240": 120
+        }
+      },
+      "poly": {
+        "n": 120,
+        "exactFirst": 116,
+        "everExact": 120,
+        "firstExactMs": {
+          "p50": 37.667,
+          "p95": 48.333
+        },
+        "exactAt": {
+          "40": 112,
+          "80": 120,
+          "160": 120,
+          "240": 120
+        }
+      },
+      "openCalibration": {
+        "40": {
+          "n": 114,
+          "exact": 85,
+          "multipleCandidates": 105,
+          "exactMultiple": 76,
+          "kept": 48,
+          "keptExact": 47
+        },
+        "80": {
+          "n": 114,
+          "exact": 88,
+          "multipleCandidates": 105,
+          "exactMultiple": 79,
+          "kept": 57,
+          "keptExact": 56
+        },
+        "160": {
+          "n": 114,
+          "exact": 95,
+          "multipleCandidates": 105,
+          "exactMultiple": 86,
+          "kept": 59,
+          "keptExact": 57
+        },
+        "240": {
+          "n": 114,
+          "exact": 99,
+          "multipleCandidates": 105,
+          "exactMultiple": 90,
+          "kept": 63,
+          "keptExact": 62
+        }
+      },
+      "pooledOpenCalibration40": {
+        "n": 114,
+        "exact": 83,
+        "multipleCandidates": 105,
+        "exactMultiple": 74,
+        "kept": 49,
+        "keptExact": 49
+      }
+    },
+    "P2": {
+      "solo": {
+        "n": 120,
+        "exactFirst": 119,
+        "everExact": 120,
+        "firstExactMs": {
+          "p50": 16.333,
+          "p95": 21.667
+        },
+        "exactAt": {
+          "40": 120,
+          "80": 120,
+          "160": 120,
+          "240": 120
+        }
+      },
+      "poly": {
+        "n": 120,
+        "exactFirst": 120,
+        "everExact": 120,
+        "firstExactMs": {
+          "p50": 37.667,
+          "p95": 48.333
+        },
+        "exactAt": {
+          "40": 87,
+          "80": 120,
+          "160": 120,
+          "240": 120
+        }
+      },
+      "openCalibration": {
+        "40": {
+          "n": 114,
+          "exact": 102,
+          "multipleCandidates": 105,
+          "exactMultiple": 93,
+          "kept": 71,
+          "keptExact": 71
+        },
+        "80": {
+          "n": 114,
+          "exact": 101,
+          "multipleCandidates": 105,
+          "exactMultiple": 92,
+          "kept": 49,
+          "keptExact": 49
+        },
+        "160": {
+          "n": 114,
+          "exact": 99,
+          "multipleCandidates": 105,
+          "exactMultiple": 90,
+          "kept": 66,
+          "keptExact": 66
+        },
+        "240": {
+          "n": 114,
+          "exact": 101,
+          "multipleCandidates": 105,
+          "exactMultiple": 92,
+          "kept": 62,
+          "keptExact": 62
+        }
+      },
+      "pooledOpenCalibration40": {
+        "n": 114,
+        "exact": 96,
+        "multipleCandidates": 105,
+        "exactMultiple": 87,
+        "kept": 57,
+        "keptExact": 57
+      }
+    }
+  },
+  "v9EGFxSet": {
+    "80": {
+      "n": 240,
+      "pitch": 146,
+      "exact": 93,
+      "silent": 94,
+      "multiple": 0,
+      "frettedOnly": 228,
+      "exactFretted": 83
+    },
+    "240": {
+      "n": 240,
+      "pitch": 210,
+      "exact": 152,
+      "silent": 29,
+      "multiple": 0,
+      "frettedOnly": 228,
+      "exactFretted": 143
+    }
+  },
+  "v9EGFxSetMs": {
+    "raw": {
+      "p50": 266.776,
+      "p95": 271.667
+    },
+    "wall": {
+      "p50": 268.371,
+      "p95": 273.248
+    }
+  },
+  "chords": {
+    "80": {
+      "n": 56,
+      "poly": {
+        "exactSet": 9,
+        "tp": 87,
+        "fp": 15,
+        "fn": 121
+      },
+      "v9": {
+        "exactSet": 6,
+        "tp": 46,
+        "fp": 0,
+        "fn": 162
+      },
+      "v9Tab": 2
+    },
+    "240": {
+      "n": 56,
+      "poly": {
+        "exactSet": 15,
+        "tp": 138,
+        "fp": 2,
+        "fn": 70
+      },
+      "v9": {
+        "exactSet": 50,
+        "tp": 200,
+        "fp": 0,
+        "fn": 8
+      },
+      "v9Tab": 42
+    }
+  },
+  "performed500": {
+    "n": 69,
+    "poly": {
+      "exactSet": 54,
+      "tp": 189,
+      "fp": 4,
+      "fn": 18
+    },
+    "v9": {
+      "exactSet": 68,
+      "tp": 206,
+      "fp": 1,
+      "fn": 1
+    },
+    "v9Tab": 62
+  },
+  "performers500": {
+    "P1": {
+      "n": 30,
+      "poly": {
+        "exactSet": 29,
+        "tp": 90,
+        "fp": 1,
+        "fn": 0
+      },
+      "v9": {
+        "exactSet": 30,
+        "tp": 90,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 29
+    },
+    "P2": {
+      "n": 39,
+      "poly": {
+        "exactSet": 25,
+        "tp": 99,
+        "fp": 3,
+        "fn": 18
+      },
+      "v9": {
+        "exactSet": 38,
+        "tp": 116,
+        "fp": 1,
+        "fn": 1
+      },
+      "v9Tab": 33
+    }
+  },
+  "shapes240": {
+    "A": {
+      "n": 4,
+      "poly": {
+        "exactSet": 0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 8
+      },
+      "v9": {
+        "exactSet": 4,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 4
+    },
+    "Am9": {
+      "n": 4,
+      "poly": {
+        "exactSet": 1,
+        "tp": 17,
+        "fp": 0,
+        "fn": 3
+      },
+      "v9": {
+        "exactSet": 3,
+        "tp": 19,
+        "fp": 0,
+        "fn": 1
+      },
+      "v9Tab": 3
+    },
+    "C": {
+      "n": 4,
+      "poly": {
+        "exactSet": 0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 8
+      },
+      "v9": {
+        "exactSet": 4,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 4
+    },
+    "D": {
+      "n": 4,
+      "poly": {
+        "exactSet": 0,
+        "tp": 9,
+        "fp": 0,
+        "fn": 7
+      },
+      "v9": {
+        "exactSet": 4,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 4
+    },
+    "Em": {
+      "n": 4,
+      "poly": {
+        "exactSet": 0,
+        "tp": 13,
+        "fp": 0,
+        "fn": 11
+      },
+      "v9": {
+        "exactSet": 4,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 4
+    },
+    "G": {
+      "n": 4,
+      "poly": {
+        "exactSet": 0,
+        "tp": 16,
+        "fp": 0,
+        "fn": 8
+      },
+      "v9": {
+        "exactSet": 4,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 4
+    },
+    "barre": {
+      "n": 4,
+      "poly": {
+        "exactSet": 0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 12
+      },
+      "v9": {
+        "exactSet": 3,
+        "tp": 22,
+        "fp": 0,
+        "fn": 2
+      },
+      "v9Tab": 3
+    },
+    "fifth": {
+      "n": 4,
+      "poly": {
+        "exactSet": 4,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9": {
+        "exactSet": 4,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 4
+    },
+    "octave": {
+      "n": 4,
+      "poly": {
+        "exactSet": 0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 4
+      },
+      "v9": {
+        "exactSet": 1,
+        "tp": 4,
+        "fp": 0,
+        "fn": 4
+      },
+      "v9Tab": 0
+    },
+    "power": {
+      "n": 4,
+      "poly": {
+        "exactSet": 0,
+        "tp": 8,
+        "fp": 0,
+        "fn": 4
+      },
+      "v9": {
+        "exactSet": 4,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 4
+    },
+    "semitone": {
+      "n": 4,
+      "poly": {
+        "exactSet": 0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 4
+      },
+      "v9": {
+        "exactSet": 3,
+        "tp": 7,
+        "fp": 0,
+        "fn": 1
+      },
+      "v9Tab": 0
+    },
+    "third": {
+      "n": 4,
+      "poly": {
+        "exactSet": 4,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9": {
+        "exactSet": 4,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 4
+    },
+    "triad": {
+      "n": 4,
+      "poly": {
+        "exactSet": 4,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9": {
+        "exactSet": 4,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 4
+    },
+    "unison": {
+      "n": 4,
+      "poly": {
+        "exactSet": 2,
+        "tp": 3,
+        "fp": 2,
+        "fn": 1
+      },
+      "v9": {
+        "exactSet": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "v9Tab": 0
+    }
+  }
+}
