@@ -218,6 +218,19 @@ export class Tracker {
         // Reward concordant peaks, never invent a lower octave from an isolated tone.
         if (first) score += Math.min(first, second + third) * 0.8;
         else score += Math.min(second, third, fourth) * 0.85;
+        // A bright pickup can make a string's second or third partial win
+        // the search and then leave its fundamental as a separate voice.
+        // Taper that advantage only while a lower peak is still unexplained.
+        if (
+          hz > 440 &&
+          peaks.some(
+            (p) =>
+              p.remaining > loudest * 0.1 &&
+              (Math.abs(p.hz - hz / 2) < p.tolerance ||
+                Math.abs(p.hz - hz / 3) < p.tolerance),
+          )
+        )
+          score *= Math.max(0.55, 440 / hz);
         if (hz > 740 && !second && !third) score *= 0.5;
         // Favor a stable fundamental when one of its own partials swells.
         if (

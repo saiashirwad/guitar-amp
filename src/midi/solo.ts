@@ -96,7 +96,11 @@ export class SoloTracker {
   }
 
   private measure(samples: Float32Array) {
-    const { stride, minimum, maximum, overlap, rate } = this;
+    const { stride, maximum, overlap, rate } = this;
+    // Leave room for a whole-step bend from fret 24 of a high F string.
+    // Searching shorter periods on lower notes invites spurious harmonics.
+    const minimum =
+      this.note && this.note.midi > 86 ? Math.floor(rate / 1650) : this.minimum;
     const { wave, score, evaluate } = this.correlator;
     // Filter before decimation. Read backwards so the endpoint stays fixed;
     // warm up the filter outside of the compared section.
@@ -171,19 +175,20 @@ export class SoloTracker {
     const high = Math.sqrt(highEnergy / 256);
     this.dipAge = rms < this.level * 0.78 ? 0 : this.dipAge + 1;
     const repick = this.dipAge <= 2 && high > Math.max(0.0006, this.treble * 4);
+    // A pick on a bright string may barely lift the treble above sustain.
+    // Accept a smaller rise only with an amplitude rebound and a break
+    // in the periodic waveform, so vibrato and level dips alone don't fire.
+    const rebound =
+      this.dipAge <= 2 &&
+      high > Math.max(0.0006, this.treble * 1.5) &&
+      rms > this.level * 1.25;
+    const surge = rms > this.level * 2.05;
     this.treble += 0.25 * (high - this.treble);
     // A distinct onset after a rest can be much softer than the last note.
     if (!this.note && rms > 4 * this.level && rms > 0.003) this.peak = rms;
     else this.peak = Math.max(this.peak * 0.988, rms);
     this.sincePick++;
     this.pickAge++;
-    if (
-      this.note &&
-      (rms > this.level * 2.05 || repick) &&
-      rms > 0.003 &&
-      this.sincePick > 10
-    )
-      this.pickAge = 0;
     this.level += 0.32 * (rms - this.level);
     if (rms < Math.max(0.00085, 0.018 * this.peak)) {
       this.note = undefined;
@@ -192,6 +197,16 @@ export class SoloTracker {
       return [];
     }
     const measured = this.measure(samples);
+    if (
+      this.note &&
+      rms > 0.003 &&
+      this.sincePick > 10 &&
+      (surge ||
+        repick ||
+        (rebound &&
+          (this.missed > 0 || !measured || measured.confidence < 0.8)))
+    )
+      this.pickAge = 0;
     const distance =
       measured && this.note
         ? Math.abs(this.note.midi - measured.midi)

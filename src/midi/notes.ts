@@ -86,7 +86,10 @@ export class Notes {
         // Preserve small vibrato as well as full bends.
         midi = Math.round(center) + delta;
       }
-      if (voice && Math.abs(midi - voice.key) > (mode === "snap" ? 0.5 : 2)) {
+      // The wheel saturates at ±2. A few cents of overshoot at the top
+      // of a whole-step bend should not fire a second attack.
+      const limit = mode === "snap" ? 0.5 : mode === "bend" ? 2.08 : 2;
+      if (voice && Math.abs(midi - voice.key) > limit) {
         this.release(ch, voice);
         voice = undefined;
       }

@@ -16,6 +16,21 @@ function strings(rate: number, notes: number[], weights: number[]) {
 }
 
 for (const rate of [44100, 48000]) {
+  test("Strong second partials do not double a dyad at " + rate, () => {
+    for (const notes of [
+      [61, 64],
+      [71, 75],
+    ]) {
+      const tracker = new Tracker(rate);
+      const samples = strings(rate, notes, [0.02, 0.1, 0.01, 0.04]);
+      tracker.analyze(samples);
+      const keys = tracker.analyze(samples).map((p) => Math.round(p.midi));
+      assert.deepEqual(
+        keys.sort((a, b) => a - b),
+        notes,
+      );
+    }
+  });
   test(
     "Separate chord tones without triggering their overtones at " + rate,
     () => {
